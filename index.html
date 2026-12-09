@@ -1116,7 +1116,7 @@
     }
   };
 
-  // 마스터 모드(1231) 토글
+  // 마스터 모드(*****) 토글
   function toggleMasterMode() {
     if (isMaster) {
       isMaster = false;
@@ -1152,7 +1152,7 @@
   function updateMasterUI() {
     const btn = document.getElementById("master-btn");
     btn.classList.toggle("active", isMaster);
-    btn.textContent = isMaster ? "🔓 마스터 모드 ON (해제하려면 클릭)" : "🔐 마스터 잠금해제 (1231)";
+    btn.textContent = isMaster ? "🔓 마스터 모드 ON (해제하려면 클릭)" : "🔐 마스터 잠금해제 (*****)";
 
     for (let i = 0; i < 4; i++) {
       const navEl = document.getElementById(`step-nav-${i}`);
