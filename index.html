@@ -3,320 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>❄️ 겨울방학 안전교육 프로그램</title>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <title>겨울방학 안전교육 프로그램</title>
   <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #ea580c;
+      --warning-soft: #ffedd5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe4f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
     }
 
     body {
-      font-family: 'Pretendard', 'Malgun Gothic', '맑은 고딕', sans-serif;
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(#e8eef5 1px, transparent 1px),
-        linear-gradient(90deg, #e8eef5 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: #1e293b;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      padding: 20px 16px 64px;
     }
 
-    /* 우측 상단 마스터 버튼 */
-    .top-utility {
-      max-width: 900px;
-      margin: 0 auto 10px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .master-btn {
-      background: #ffffff;
-      color: #475569;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-
-    .master-btn:hover {
-      border-color: #2563eb;
-      color: #2563eb;
-    }
-
-    .master-btn.active {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #f59e0b;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 18px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      padding: 28px;
-    }
-
+    /* 상단 헤더 & 마스터 모드 */
     header {
-      text-align: center;
-      border-bottom: 2px dashed #dbeafe;
-      padding-bottom: 18px;
-      margin-bottom: 22px;
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
-    header h1 {
-      font-size: 1.8rem;
-      color: #1e3a8a;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      color: #475569;
-      font-size: 0.96rem;
-    }
-
-    /* 상단 단계 표시 바 */
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .step-item {
-      text-align: center;
-      padding: 10px 6px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      color: #64748b;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: 1px solid #e2e8f0;
-      transition: all 0.2s;
-      user-select: none;
-    }
-
-    .step-item.master-clickable {
-      cursor: pointer;
-    }
-
-    .step-item.master-clickable:hover {
-      border-color: #f59e0b;
-      transform: translateY(-1px);
-    }
-
-    .step-item.active {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #1d4ed8;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-    }
-
-    .step-item.done {
-      background: #dcfce7;
-      color: #166534;
-      border-color: #86efac;
-    }
-
-    /* 영상 영역 */
-    .stage-top-bar {
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 28px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .master-controls {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    .stage-badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .duration-pill {
+    .master-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
-
-    .stage-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .stage-title {
-      font-size: 1.32rem;
-      color: #0f172a;
-    }
-
-    .stage-time-side {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #2563eb;
-      background: #eff6ff;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid #bfdbfe;
-    }
-
-    .stage-desc {
-      color: #475569;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      background: #0f172a;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #cbd5e1;
-      margin-bottom: 12px;
-    }
-
-    .video-wrapper > div,
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .watch-bar-wrap {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-    }
-
-    .watch-bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #2563eb;
-      transition: width 0.3s ease, background-color 0.3s ease;
-    }
-
-    .progress-fill.ready {
-      background: #16a34a;
-    }
-
-    .video-help {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      font-size: 0.88rem;
-      color: #475569;
-    }
-
-    .yt-link-btn {
-      text-decoration: none;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-weight: 700;
+      gap: 6px;
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
     }
 
-    .yt-link-btn:hover {
-      background: #fecaca;
+    .master-badge.unlocked {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fcd34d;
     }
 
     .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 13px 22px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.2s, opacity 0.2s;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: #2563eb;
-      color: #ffffff;
-      width: 100%;
+      background: var(--primary);
+      color: #fff;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: #1d4ed8;
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
     }
 
     .btn-success {
-      background: #16a34a;
-      color: #ffffff;
+      background: var(--success);
+      color: #fff;
     }
 
     .btn-success:hover:not(:disabled) {
@@ -324,1442 +154,2305 @@
     }
 
     .btn-warning {
-      background: #d97706;
-      color: #ffffff;
+      background: #f59e0b;
+      color: #fff;
     }
 
     .btn-warning:hover:not(:disabled) {
-      background: #b45309;
+      background: #d97706;
     }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: #cbd5e1;
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
     }
 
-    .quiz-notice-below {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #dc2626;
-      min-height: 22px;
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
     }
 
-    .quiz-notice-below.unlocked {
-      color: #15803d;
+    /* 단계 네비게이션 */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
     }
 
-    /* 퀴즈 영역 */
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .quiz-progress {
-      font-weight: 700;
-      color: #2563eb;
-      font-size: 0.95rem;
+    @media (max-width: 760px) {
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    .score-pill {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .nonsense-tag {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fcd34d;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .quiz-card {
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
+    .step-tab {
+      background: #ffffff;
+      border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .quiz-question {
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.55;
+    .step-tab.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #f8fafc;
+    }
+
+    .step-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+
+    .step-tab.completed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .step-tab-title {
+      font-size: 0.95rem;
+      font-weight: 800;
       color: #0f172a;
+    }
+
+    .step-tab-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .step-status-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* 공통 카드 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
 
-    .options-grid {
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* 학습 카드 그리드 */
+    .learn-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .learn-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .learn-item-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .learn-item-top span {
+      font-size: 1.5rem;
+    }
+
+    .learn-item-top h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .learn-item p {
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      color: #78350f;
+    }
+
+    /* 안전 퀴즈 */
+    .quiz-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-size: 1.03rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
-    .options-grid.ox-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
     .option-btn {
-      padding: 15px 18px;
       background: #ffffff;
       border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
+      transition: all 0.14s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: #2563eb;
-      background: #eff6ff;
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    .option-btn:disabled {
-      cursor: default;
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: #1e3a8a;
     }
 
     .option-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
+      border-color: var(--success);
+      background: var(--success-soft);
       color: #14532d;
     }
 
     .option-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
+      border-color: var(--danger);
+      background: var(--danger-soft);
       color: #7f1d1d;
     }
 
-    .feedback-box {
-      border-radius: 12px;
+    /* 넌센스 퀴즈 (주관식 기본 -> 힌트 클릭 시 객관식 전환) */
+    .nonsense-card {
+      background: linear-gradient(135deg, #fdf4ff 0%, #f5f3ff 100%);
+      border: 2px solid #e9d5ff;
+      border-radius: 16px;
       padding: 18px;
-      margin-top: 16px;
-      line-height: 1.55;
-      animation: fadeIn 0.25s ease;
+      margin-bottom: 14px;
     }
 
-    .feedback-box.good {
-      background: #f0fdf4;
-      border: 2px solid #86efac;
+    .nonsense-tag {
+      display: inline-block;
+      background: #9333ea;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .nonsense-q {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #3b0764;
+      margin-bottom: 12px;
+    }
+
+    .subjective-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .subjective-input {
+      flex: 1;
+      min-width: 190px;
+      padding: 11px 14px;
+      border: 2px solid #d8b4fe;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .subjective-input:focus {
+      border-color: #9333ea;
+    }
+
+    .nonsense-mc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .nonsense-mc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nonsense-mc-btn {
+      background: #ffffff;
+      border: 2px solid #d8b4fe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #3b0764;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .nonsense-mc-btn:hover {
+      background: #f3e8ff;
+      border-color: #9333ea;
+    }
+
+    .nonsense-mc-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
       color: #14532d;
     }
 
-    .feedback-box.bad {
-      background: #fef2f2;
-      border: 2px solid #fca5a5;
+    .nonsense-mc-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
       color: #7f1d1d;
     }
 
-    .feedback-title {
-      font-size: 1.1rem;
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .feedback-msg.ok {
+      color: var(--success);
+    }
+
+    .feedback-msg.err {
+      color: var(--danger);
+    }
+
+    /* 4단계 안전표어 제작 */
+    .poster-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .poster-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
       font-weight: 800;
       margin-bottom: 6px;
+      color: #1e293b;
     }
 
-    /* 단계 퀴즈 결과 요약 카드 */
-    .result-card {
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .result-card.pass {
-      background: #f0fdf4;
-      border-color: #86efac;
-    }
-
-    .result-card.fail {
-      background: #fffbeb;
-      border-color: #fcd34d;
-    }
-
-    .result-score {
-      font-size: 2.2rem;
-      font-weight: 900;
-      margin: 10px 0;
-      color: #0f172a;
-    }
-
-    .result-msg {
-      font-size: 1.02rem;
-      line-height: 1.6;
-      color: #334155;
-      margin-bottom: 20px;
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 표어 만들기 영역 */
-    .slogan-controls {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .control-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .two-line-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .three-selects {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    input[type="text"], select {
+    .form-control {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.98rem;
-      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
       background: #ffffff;
     }
 
-    input[type="text"]:focus, select:focus {
+    .form-control:focus {
       outline: none;
-      border-color: #2563eb;
+      border-color: var(--primary);
     }
 
-    .bg-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
-    .bg-thumb {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 3px solid transparent;
+    .chip-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
+      color: #334155;
+    }
+
+    .chip-btn:hover {
       background: #e2e8f0;
-      transition: transform 0.15s, border-color 0.15s;
     }
 
-    .bg-thumb:hover {
-      transform: scale(1.03);
-    }
-
-    .bg-thumb.selected {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px #93c5fd;
-    }
-
-    .bg-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .bg-thumb span {
-      position: absolute;
-      bottom: 3px;
-      right: 5px;
-      background: rgba(15, 23, 42, 0.72);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
-
-    /* 포스터 캔버스 */
-    .preview-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    #poster-card {
-      position: relative;
-      width: 100%;
-      max-width: 720px;
-      aspect-ratio: 16 / 10;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid #94a3b8;
-      background-color: #e0f2fe;
-    }
-
-    #poster-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    /* 왼쪽 위 끝: 나의 겨울방학 안전약속 */
-    .poster-top-left {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 3;
-      background: rgba(15, 23, 42, 0.78);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      letter-spacing: 0.3px;
-    }
-
-    /* 오른쪽 아래: 학년 반 이름 작은 이름표 */
-    .poster-bottom-right {
-      position: absolute;
-      bottom: 12px;
-      right: 14px;
-      z-index: 3;
-      background: rgba(255, 255, 255, 0.9);
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(15, 23, 42, 0.25);
-    }
-
-    /* 문구 레이어 - 가운데 모아 배치 */
-    .poster-lines-center {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      padding: 54px 36px;
-      text-align: center;
-    }
-
-    /* 문구 레이어 - 위·아래 분리 배치 */
-    .poster-lines-split {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 54px 36px 48px;
-      text-align: center;
-    }
-
-    .poster-line-box {
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 900;
-      line-height: 1.35;
-      word-break: keep-all;
-      max-width: 92%;
-    }
-
-    /* 글자 박스 테마 */
-    .poster-line-box.theme-light {
-      background: rgba(255, 255, 255, 0.85);
-      color: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-    }
-
-    .poster-line-box.theme-dark {
-      background: rgba(15, 23, 42, 0.8);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .poster-line-box.theme-plain {
-      background: transparent;
-      color: #0f172a;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 2px 6px rgba(255, 255, 255, 0.9);
-    }
-
-    /* 문구 크기 3종류 */
-    .size-small .poster-line-box {
-      font-size: 1.15rem;
-    }
-
-    .size-medium .poster-line-box {
-      font-size: 1.55rem;
-    }
-
-    .size-large .poster-line-box {
-      font-size: 2.05rem;
-    }
-
-    .action-row {
+    .color-swatches {
       display: flex;
       gap: 10px;
-      justify-content: center;
       flex-wrap: wrap;
     }
 
-    @media (max-width: 680px) {
-      .stepper { grid-template-columns: repeat(2, 1fr); }
-      .two-line-inputs, .three-selects { grid-template-columns: 1fr; }
-      .size-small .poster-line-box { font-size: 0.95rem; }
-      .size-medium .poster-line-box { font-size: 1.22rem; }
-      .size-large .poster-line-box { font-size: 1.55rem; }
-      .poster-top-left { font-size: 0.75rem; top: 10px; left: 10px; padding: 4px 9px; }
-      .poster-bottom-right { font-size: 0.7rem; bottom: 10px; right: 10px; padding: 3px 8px; }
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #cbd5e1;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 3px var(--primary);
+      transform: scale(1.08);
+    }
+
+    .canvas-preview-wrap {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #posterCanvas {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+    }
+
+    .bonus-unlock-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 부록 미니게임 모달/영역 */
+    .game-section {
+      margin-top: 24px;
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.16);
+    }
+
+    .game-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e0f2fe;
+    }
+
+    .game-top-bar h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0369a1;
+    }
+
+    .game-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      .game-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .game-stage-wrap {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+    }
+
+    .hud-pill.ice {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .hud-pill.boots {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .hud-pill.cold {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #7dd3fc;
+      background: #e0f2fe;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .big-survival-time {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      line-height: 1.2;
+    }
+
+    /* 오른쪽 고정 교육 패널 (접기 없음, 상시 노출) */
+    .edu-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .edu-card {
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid #bae6fd;
+      background: #f8fafc;
+    }
+
+    .edu-card.ice-mode {
+      border-color: #38bdf8;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+    }
+
+    .edu-card.cold-mode {
+      border-color: #f87171;
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+    }
+
+    .edu-card h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+
+    .edu-list li {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-weight: 600;
+    }
+
+    .top10-card {
+      background: #ffffff;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .top10-card h3 {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top10-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+      font-size: 0.88rem;
+    }
+
+    .top10-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #fffbeb;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .top10-list li.top-rank {
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 900;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px solid #f1f5f9;
     }
   </style>
 </head>
 <body>
-
-<!-- 오른쪽 맨 위 비밀번호(1231) 마스터 버튼 -->
-<div class="top-utility">
-  <button type="button" class="master-btn" id="master-btn" onclick="toggleMasterMode()">
-    🔐 마스터 잠금해제 (*****)
-  </button>
-</div>
-
-<div class="container">
   <header>
-    <h1>❄️ 겨울방학 안전교육 프로그램 ⛄</h1>
-    <p>3개의 안전 영상을 80% 이상 시청하고 10문제 중 8문제 이상 맞히면 다음 단계로 넘어갈 수 있어요!</p>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">❄️</span>
+        <div>
+          <h1>겨울방학 안전교육 프로그램</h1>
+          <p>스스로 지키는 따뜻한 겨울방학 약속 (초등 3학년 맞춤)</p>
+        </div>
+      </div>
+
+      <div class="master-controls">
+        <span id="masterStatusBadge" class="master-badge">🔒 일반 학습 모드</span>
+        <button id="openMasterModalBtn" class="btn btn-secondary btn-sm">🔑 마스터 모드</button>
+        <button id="relockMasterBtn" class="btn btn-warning btn-sm hidden">🔒 다시 잠금</button>
+      </div>
+    </div>
   </header>
 
-  <!-- 상단 진행 단계 -->
-  <div class="stepper">
-    <div class="step-item active" id="step-nav-0" onclick="masterJumpStage(0)">1단계: 겨울 안전 Top6</div>
-    <div class="step-item" id="step-nav-1" onclick="masterJumpStage(1)">2단계: 눈·화상 안전</div>
-    <div class="step-item" id="step-nav-2" onclick="masterJumpStage(2)">3단계: 스마트폰·인터넷</div>
-    <div class="step-item" id="step-nav-3" onclick="masterJumpStage(3)">4단계: 안전 포스터</div>
+  <main class="container">
+    <!-- 4단계 상단 네비게이션 -->
+    <nav class="stepper" id="stepperNav">
+      <button class="step-tab active" data-step="1">
+        <div>
+          <div class="step-tab-title">1단계 · 한파와 빙판길</div>
+          <div class="step-tab-sub">안전 수칙 + 퀴즈 + 넌센스</div>
+        </div>
+        <span class="step-status-icon" id="stepIcon1">▶️</span>
+      </button>
+      <button class="step-tab locked" data-step="2">
+        <div>
+          <div class="step-tab-title">2단계 · 실내 난방·화재</div>
+          <div class="step-tab-sub">안전 수칙 + 퀴즈 + 넌센스</div>
+        </div>
+        <span class="step-status-icon" id="stepIcon2">🔒</span>
+      </button>
+      <button class="step-tab locked" data-step="3">
+        <div>
+          <div class="step-tab-title">3단계 · 겨울 놀이·감기</div>
+          <div class="step-tab-sub">안전 수칙 + 퀴즈 + 넌센스</div>
+        </div>
+        <span class="step-status-icon" id="stepIcon3">🔒</span>
+      </button>
+      <button class="step-tab locked" data-step="4">
+        <div>
+          <div class="step-tab-title">4단계 · 나만의 안전표어</div>
+          <div class="step-tab-sub">표어 제작 및 PNG 저장</div>
+        </div>
+        <span class="step-status-icon" id="stepIcon4">🔒</span>
+      </button>
+    </nav>
+
+    <!-- 1~3단계 동적 컨테이너 -->
+    <section id="learningStageContainer"></section>
+
+    <!-- 4단계 안전표어 제작 컨테이너 -->
+    <section id="posterStageContainer" class="hidden">
+      <div class="card">
+        <div class="section-header">
+          <h2>🎨 4단계: 나만의 겨울방학 안전표어 만들기</h2>
+          <span class="badge">PNG 저장 시 부록 게임 열림!</span>
+        </div>
+
+        <div class="poster-layout">
+          <div>
+            <div class="form-group">
+              <label for="posterStudentName">작성자 (학년/반/이름)</label>
+              <input type="text" id="posterStudentName" class="form-control" placeholder="예: 3학년 2반 김하늘" maxlength="20" />
+            </div>
+
+            <div class="form-group">
+              <label for="posterSloganInput">나만의 겨울방학 안전표어</label>
+              <input type="text" id="posterSloganInput" class="form-control" value="주머니에서 손 빼고 빙판길은 종종걸음!" maxlength="36" />
+              <div class="preset-chips">
+                <button type="button" class="chip-btn" data-slogan="주머니에서 손 빼고 빙판길은 종종걸음!">🧊 빙판길 안전</button>
+                <button type="button" class="chip-btn" data-slogan="문어발 콘센트 NO! 외출 전엔 코드 OFF!">🔌 전기·화재 예방</button>
+                <button type="button" class="chip-btn" data-slogan="얼음 눈덩이 금지! 안전하게 눈싸움해요!">⛄ 안전한 눈놀이</button>
+                <button type="button" class="chip-btn" data-slogan="손 씻고 기침 예절! 겨울 감기 물러가라!">🧼 감기 예방</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="posterSubInput">다짐 한마디</label>
+              <input type="text" id="posterSubInput" class="form-control" value="안전 수칙을 지켜 건강한 겨울방학을 보내겠습니다!" maxlength="42" />
+            </div>
+
+            <div class="form-group">
+              <label for="posterEmojiSelect">대표 아이콘 선택</label>
+              <select id="posterEmojiSelect" class="form-control">
+                <option value="⛄">⛄ 눈사람 (겨울 놀이 안전)</option>
+                <option value="🧤">🧤 장갑 (빙판길·한파 안전)</option>
+                <option value="🧯">🧯 소화기 (화재·난방 안전)</option>
+                <option value="😷">😷 마스크 (감기·건강 안전)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>포스터 배경 테마 색상</label>
+              <div class="color-swatches" id="themeSwatches">
+                <button type="button" class="swatch active" data-bg="#1d4ed8" data-accent="#dbeafe" style="background:#1d4ed8;" title="시원한 겨울 파랑"></button>
+                <button type="button" class="swatch" data-bg="#0f766e" data-accent="#ccfbf1" style="background:#0f766e;" title="따뜻한 청록"></button>
+                <button type="button" class="swatch" data-bg="#b45309" data-accent="#fef3c7" style="background:#b45309;" title="포근한 주황"></button>
+                <button type="button" class="swatch" data-bg="#6d28d9" data-accent="#ede9fe" style="background:#6d28d9;" title="밤하늘 보라"></button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+              <button type="button" id="downloadPosterBtn" class="btn btn-success">💾 사진 파일(PNG) 저장하기</button>
+              <button type="button" id="backToStep3Btn" class="btn btn-secondary">⬅️ 3단계로 돌아가기</button>
+            </div>
+          </div>
+
+          <div class="canvas-preview-wrap">
+            <canvas id="posterCanvas" width="540" height="680"></canvas>
+            <p style="font-size:0.85rem; color:var(--muted);">▲ 위 표어 카드를 PNG 사진으로 저장하면 아래에 부록 게임 버튼이 나타납니다.</p>
+          </div>
+        </div>
+
+        <!-- PNG 저장 완료 시 등장하는 부록 게임 버튼 영역 -->
+        <div id="bonusUnlockBanner" class="bonus-unlock-banner hidden">
+          <h3 style="font-size:1.2rem; font-weight:900; color:#0369a1; margin-bottom:6px;">🎉 안전표어 저장 완료! 겨울방학 안전교육 수료를 축하합니다!</h3>
+          <p style="font-size:0.95rem; color:#1e3a8a; margin-bottom:14px;">이제 배운 안전 수칙을 떠올리며 부록 미니게임에 도전해 보세요!</p>
+          <button type="button" id="launchBonusGameBtn" class="btn btn-primary" style="font-size:1.05rem; padding:12px 22px;">
+            ⛄ 부록: 위험한 눈싸움은 금지! 시작하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 부록 미니게임 섹션 (버튼 클릭 후 표시) -->
+    <section id="bonusGameSection" class="game-section hidden">
+      <div class="game-top-bar">
+        <div>
+          <h2>⛄ 부록: 위험한 눈싸움은 금지!</h2>
+          <p style="font-size:0.88rem; color:#475569;">방향키(← →) 또는 A / D 키로 이동해 날아오는 딱딱한 얼음 눈덩이를 피하세요!</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="startOrRestartGameBtn" class="btn btn-primary">▶️ 게임 시작</button>
+          <button type="button" id="closeBonusGameBtn" class="btn btn-secondary btn-sm">닫기</button>
+        </div>
+      </div>
+
+      <div class="game-split">
+        <!-- 왼쪽 무대 -->
+        <div class="game-stage-wrap">
+          <div class="hud-bar">
+            <span class="hud-pill">⏱️ 생존: <strong id="hudTime">0.0초</strong></span>
+            <span class="hud-pill ice" id="hudGround">🧊 바닥: 빙판길 (미끄러움!)</span>
+            <span class="hud-pill" id="hudStatus">❤️ 상태: 건강함</span>
+            <span class="hud-pill boots hidden" id="hudBoots">🥾 미끄럼 방지 신발: <strong id="hudBootsSec">50초</strong></span>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="gameCanvas" width="620" height="440"></canvas>
+
+            <div id="gameOverlay" class="game-overlay">
+              <div id="overlayTitle" style="font-size:1.45rem; font-weight:900;">⛄ 위험한 눈싸움은 금지!</div>
+              <div id="bigSurvivalDisplay" class="big-survival-time hidden">0.0초</div>
+              <p id="overlayDesc" style="font-size:0.95rem; max-width:440px; line-height:1.5;">
+                돌이나 얼음이 섞인 눈덩이를 피하세요!<br />
+                🎁 선물상자(미끄럼 방지 신발)와 💊 감기약을 챙기면 오래 버틸 수 있어요.
+              </p>
+              <button type="button" id="overlayActionBtn" class="btn btn-warning" style="font-size:1.05rem; padding:12px 24px;">
+                ▶️ 게임 시작하기
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.84rem; color:#334155; padding:0 4px;">
+            <span>🎮 조작: 키보드 <strong>← / →</strong> 또는 <strong>A / D</strong> (마우스/터치 좌우 클릭 가능)</span>
+            <span>🎁 20초마다(5초 유지) · 💊 10초마다(5초 유지)</span>
+          </div>
+        </div>
+
+        <!-- 오른쪽 고정 교육 패널 (접기 없음, 상시 노출) -->
+        <aside class="edu-side-panel">
+          <div id="eduDynamicCard" class="edu-card ice-mode">
+            <h3 id="eduCardTitle">🧊 빙판길 안전 주의사항</h3>
+            <ul class="edu-list" id="eduCardList">
+              <li><strong>1. 주머니에서 손 빼기:</strong> 미끄러질 때 손을 짚어야 큰 부상을 막을 수 있어요.</li>
+              <li><strong>2. 보폭을 줄여 종종걸음:</strong> 평소보다 천천히, 발바닥 전체를 디디며 걸어요.</li>
+              <li><strong>3. 미끄럼 방지 신발 신기:</strong> 바닥 홈이 깊은 겨울 신발을 신으면 훨씬 안전해요.</li>
+              <li><strong>4. 얼음 눈덩이 던지지 않기:</strong> 딱딱하게 뭉친 눈이나 얼음은 절대 던지면 안 돼요.</li>
+            </ul>
+          </div>
+
+          <div class="top10-card">
+            <h3>
+              <span>🏆 생존 시간 TOP 10</span>
+              <span style="font-size:0.78rem; color:#b45309; font-weight:700;">자동 기록</span>
+            </h3>
+            <ol class="top10-list" id="top10List"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 마스터 모드 비밀번호 모달 -->
+  <div id="masterModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>🔑 마스터 모드 잠금 해제</h3>
+      <p>선생님용 비밀번호를 입력하면 모든 단계를 자유롭게 이동할 수 있습니다.</p>
+      <div class="form-group">
+        <input
+          type="password"
+          id="masterPasswordInput"
+          class="form-control"
+          placeholder="비밀번호 입력 (****)"
+          maxlength="10"
+          autocomplete="off"
+        />
+        <div id="masterErrorMsg" class="feedback-msg err hidden">비밀번호가 올바르지 않습니다.</div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="cancelMasterBtn" class="btn btn-secondary btn-sm">취소</button>
+        <button type="button" id="confirmMasterBtn" class="btn btn-primary btn-sm">확인</button>
+      </div>
+    </div>
   </div>
 
-  <!-- 메인 콘텐츠 렌더링 영역 -->
-  <main id="app-content"></main>
-</div>
-
-<script>
-  // 1. 깃허브에 올린 배경 이미지 파일 목록 (1.png ~ 10.png)
-  const bgImages = [
-    "1.png", "2.png", "3.png", "4.png", "5.png",
-    "6.png", "7.png", "8.png", "9.png", "10.png"
-  ];
-
-  // 2. 3개 단계별 영상(총 소요 시간 포함) 및 10문제(안전 8 + 인기 넌센스 2)
-  const stages = [
-    {
-      badge: "1단계 영상 학습",
-      durationText: "총 7분 34초",
-      durationSec: 454,
-      title: "❄️ 겨울철 안전 Top6 + 겨울 안전송",
-      desc: "겨울철 교통, 빙판길, 겨울 놀이, 건강 관리, 화재 예방, 온라인 안전 수칙을 영상과 노래로 익혀봅시다.",
-      videoId: "rkS3tm2Lps0",
-      youtubeUrl: "https://youtu.be/rkS3tm2Lps0",
-      quizzes: [
-        {
-          type: "ox",
-          nonsense: false,
-          q: "횡단보도 신호등이 초록불로 바뀌면 차가 오고 있더라도 멈추지 않고 바로 뛰어가도 된다.",
-          options: ["O", "X"],
-          answer: 1,
-          explain: "겨울에는 길이 미끄럽고 차가 바로 멈추기 어렵습니다. 초록불이어도 차가 완전히 멈췄는지 꼭 확인하고 천천히 건너야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "눈길이나 얼음길에서는 보폭을 짧게 하고 발끝을 살짝 벌린 '펭귄 걸음'으로 걷는 것이 안전하다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "보폭을 줄이고 무게중심을 낮추어 펭귄처럼 걸으면 빙판길에서 미끄러질 위험을 크게 줄일 수 있습니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "운동장이나 놀이터에 얼음이 얼어 있으면 겉보기보다 훨씬 미끄러울 수 있으므로 올라가지 않는다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "얼음판 위에서는 중심을 잃고 크게 넘어질 수 있어 절대 올라가거나 장난치지 말아야 합니다."
-        },
-        {
-          type: "choice",
-          nonsense: true,
-          q: "😆 [인기 넌센스] 세상에서 가장 지루한 중학교는 어디일까요?",
-          options: ["로딩중", "겨울방학중", "눈사람중", "미끄럼중"],
-          answer: 0,
-          explain: "화면이 멈춘 채 계속 기다리게 만드는 '로딩중'입니다!"
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "썰매를 탈 때는 더 빠르게 내려가기 위해 얼굴을 앞으로 향하게 엎드려 타는 것이 좋다.",
-          options: ["O", "X"],
-          answer: 1,
-          explain: "얼굴을 앞으로 하고 엎드려 썰매를 타면 부딪혔을 때 머리나 얼굴을 크게 다칠 수 있어 매우 위험합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "눈싸움을 할 때 얼음덩어리나 돌이 섞인 눈을 던지면 친구가 다칠 수 있으므로 절대 던지지 않는다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "단단한 얼음이나 돌이 들어간 눈뭉치는 큰 부상으로 이어지므로 부드러운 눈만 사용해야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "손발이 너무 차가워지거나 몸이 떨릴 정도로 추울 때는 참지 말고 바로 따뜻한 곳으로 이동해야 한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "추위에 오래 노출되면 저체온증이나 동상이 올 수 있으므로 즉시 실내나 따뜻한 곳으로 들어가야 합니다."
-        },
-        {
-          type: "choice",
-          nonsense: true,
-          q: "😆 [인기 넌센스] 초등학생들이 가장 좋아하는 동네는 어디일까요?",
-          options: ["방학동", "눈꽃동", "썰매동", "온천동"],
-          answer: 0,
-          explain: "신나는 방학이 있는 '방학동'이죠! 정답입니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "멀티탭 하나에 난방기구와 여러 전기 코드를 한꺼번에 꽂아 사용하면 과열되어 화재가 날 수 있다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "문어발식 콘센트 사용은 과부하와 과열로 인한 겨울철 화재의 주요 원인이 됩니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "게임에서 아이템 결제가 필요할 때는 반드시 부모님께 먼저 허락을 받은 뒤 진행해야 한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "온라인 결제나 개인정보 입력 전에는 반드시 부모님과 상의하고 허락을 받아야 합니다."
-        }
-      ]
-    },
-    {
-      badge: "2단계 영상 학습",
-      durationText: "총 10분 22초",
-      durationSec: 622,
-      title: "☃️ 눈 오는 날 안전 & 화상 사고 예방 (아이쿠)",
-      desc: "아이쿠와 함께 눈 오는 날 미끄럼 사고 예방법과 난방기구·뜨거운 물에 의한 화상 대처법을 알아봅시다.",
-      videoId: "Omf1gpZc85A",
-      youtubeUrl: "https://youtu.be/Omf1gpZc85A",
-      quizzes: [
-        {
-          type: "ox",
-          nonsense: false,
-          q: "추운 날 빙판길을 걸을 때는 손을 따뜻하게 하기 위해 주머니에 손을 넣고 걷는 것이 좋다.",
-          options: ["O", "X"],
-          answer: 1,
-          explain: "주머니에 손을 넣고 걸으면 미끄러질 때 균형을 잡거나 땅을 짚지 못해 크게 다칩니다. 반드시 장갑을 끼고 손을 빼고 걸으세요."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "겨울철 미끄러운 길에서는 바닥에 홈이 파여 있어 미끄럼을 막아주는 신발을 신는 것이 도움이 된다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "바닥 홈이 깊고 미끄럼 방지 기능이 있는 신발을 신어야 눈길과 빙판길에서 안전합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "아무도 밟지 않고 눈이 소복이 쌓인 곳은 밑에 웅덩이나 위험물이 숨어 있을 수 있으므로 피해서 걷는다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "눈 아래에 패인 곳이나 물웅덩이, 얼음판이 가려져 있을 수 있으므로 안전한 길로 다녀야 합니다."
-        },
-        {
-          type: "choice",
-          nonsense: true,
-          q: "😆 [인기 넌센스] 눈사람의 반대말은 무엇일까요?",
-          options: ["일어선 사람", "물사람", "모래사람", "앉은 사람"],
-          answer: 0,
-          explain: "눈사람의 반대말은 '일어선 사람'입니다! 정말 유명하죠?"
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "눈은 하얗고 깨끗해 보이므로 목이 마를 때 입에 넣어 먹어도 괜찮다.",
-          options: ["O", "X"],
-          answer: 1,
-          explain: "하늘에서 내린 눈이라도 공기 중의 먼지와 나쁜 세균이 섞여 있으므로 절대 먹으면 안 됩니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "난방기구나 뜨거운 물체, 불꽃에 가까이 가거나 오래 머물면 가벼운 열기에도 화상을 입을 수 있다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "난로, 히터, 주전자 수증기, 뜨거운 물체는 직접 만지거나 오래 가까이 있지 않도록 조심해야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "전기장판은 따뜻하더라도 너무 높은 온도로 오래 켜두면 저온 화상의 위험이 있으므로 주의해야 한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "전기장판을 고온으로 장시간 사용하면 피부가 열에 손상되는 저온 화상과 화재 위험이 생깁니다."
-        },
-        {
-          type: "choice",
-          nonsense: true,
-          q: "😆 [인기 넌센스] 왕이 길을 걷다가 넘어지면 무엇이 될까요?",
-          options: ["킹콩", "왕자님", "눈물왕", "미끄럼왕"],
-          answer: 0,
-          explain: "왕(King)이 넘어지면(콩) '킹콩'이 됩니다!"
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "뜨거운 물이나 열기에 화상을 입었을 때는 가장 먼저 흐르는 차가운 물로 식혀 주어야 피부 손상을 줄일 수 있다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "화상을 입으면 즉시 흐르는 물로 열기를 식히고, 침착하게 어른께 도움을 요청해야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "화상을 입었을 때 물집이 잡히거나 상처가 심하면 혼자 연고만 바르지 말고 병원에서 치료를 받아야 한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "심한 화상은 흉터나 감염 위험이 있으므로 반드시 어른과 함께 병원에서 응급 처치와 치료를 받아야 합니다."
-        }
-      ]
-    },
-    {
-      badge: "3단계 영상 학습",
-      durationText: "총 10분 35초",
-      durationSec: 635,
-      title: "📱 인터넷·스마트폰 과의존 예방 교육",
-      desc: "동동이와 송송이의 이야기를 통해 방학 중 올바른 스마트폰 사용 규칙과 사이버 안전 수칙을 알아봅시다.",
-      videoId: "HWHZoVEe6t0",
-      youtubeUrl: "https://youtu.be/HWHZoVEe6t0",
-      quizzes: [
-        {
-          type: "ox",
-          nonsense: false,
-          q: "밥을 먹을 때나 길을 걸을 때, 잠자리에 누웠을 때는 스마트폰을 사용하지 않는 것이 좋다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "식사 중·보행 중·취침 전 스마트폰 사용은 안전사고와 수면 부족, 소화 불량의 원인이 됩니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "스마트폰을 약 20분 정도 사용했다면 5분 정도 눈과 몸에 쉬는 시간을 주는 것이 좋다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "장시간 연속 사용은 거북목 증후군, 손목 통증, 시력 저하, 안구건조증을 유발하므로 꼭 휴식해야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "스마트폰을 볼 때는 바닥에 엎드리거나 목을 거북이처럼 앞으로 쭉 빼고 보는 자세가 가장 편하고 좋다.",
-          options: ["O", "X"],
-          answer: 1,
-          explain: "엎드리거나 고개를 푹 숙이는 자세는 목과 척추에 큰 무리를 줍니다. 화면을 가슴 앞쪽에 두고 바른 자세로 보세요."
-        },
-        {
-          type: "choice",
-          nonsense: true,
-          q: "😆 [인기 넌센스] 도둑이 세상에서 가장 싫어하는 아이스크림은 무엇일까요?",
-          options: ["누가바", "메로나", "스크류바", "죠스바"],
-          answer: 0,
-          explain: "'누가 봐!' 하고 도둑이 깜짝 놀라는 '누가바'입니다!"
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "가족이나 친구와 함께 대화할 때는 상대방에게 집중하기 위해 스마트폰을 잠시 넣어 두는 예절이 필요하다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "함께 있는 사람 앞에서 계속 스마트폰만 보는 것은 예의에 어긋나므로 꼭 필요한 연락이 아니면 넣어 두어야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "'19세 미만 이용 불가' 표시가 있는 사이트나 콘텐츠라도 호기심에 잠깐 들어가 보는 것은 괜찮다.",
-          options: ["O", "X"],
-          answer: 1,
-          explain: "나이에 맞지 않는 유해 사이트나 19세 미만 이용 제한 콘텐츠는 호기심이라도 절대 접속하지 말아야 합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "보낸 사람이 불명확하거나 의심스러운 인터넷 주소(URL)가 섞인 문자·메일은 열지 않고 바로 삭제해야 한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "출처가 불분명한 링크를 누르면 악성코드 감염이나 해킹 피해를 입을 수 있으므로 즉시 삭제해야 합니다."
-        },
-        {
-          type: "choice",
-          nonsense: true,
-          q: "😆 [인기 넌센스] 세 사람만 탈 수 있는 차는 무엇일까요?",
-          options: ["인삼차", "녹차", "보리차", "홍차"],
-          answer: 0,
-          explain: "세 사람(人三)이 타는 차, 바로 '인삼차'입니다!"
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "인터넷에서는 내 얼굴이 보이지 않더라도 악플을 남기거나 영화·웹툰을 불법 다운로드하지 않고 예의를 지켜야 한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "온라인 공간에서도 타인을 존중하고 저작권을 지키는 인터넷 윤리와 책임감이 필요합니다."
-        },
-        {
-          type: "ox",
-          nonsense: false,
-          q: "방학 동안 스마트폰 사용 시간을 줄이기 위해 독서, 그림 그리기, 친구와 놀기 같은 건전한 취미 활동을 찾아 실천한다.",
-          options: ["O", "X"],
-          answer: 0,
-          explain: "스마트폰 외에 몸을 움직이거나 집중할 수 있는 즐거운 활동을 찾으면 훨씬 알찬 겨울방학을 보낼 수 있습니다."
-        }
-      ]
-    }
-  ];
-
-  // 상태 변수
-  let currentStage = 0; // 0, 1, 2: 영상+퀴즈 / 3: 포스터 만들기
-  let mode = "video";   // "video" | "quiz" | "result"
-  let currentQuizIdx = 0;
-  let correctCount = 0;
-  let quizAnswered = false;
-  let isMaster = false;
-
-  const PASS_SCORE = 8; // 10문제 중 8문제 이상 통과
-
-  // 단계별 시청 시간 누적(초) 및 잠금 해제 여부
-  const watchedSecondsByStage = [0, 0, 0];
-  const stageUnlockedByWatch = [false, false, false];
-  const REQUIRED_WATCH_RATIO = 0.8;
-
-  // YouTube IFrame Player 관련
-  let ytPlayer = null;
-  let ytApiReady = false;
-  let watchTimerId = null;
-  let lastTickTime = null;
-
-  // 포스터 설정 상태
-  let selectedBg = bgImages[0];
-  let posterTopText = "";
-  let posterBottomText = "";
-  let posterAuthorText = "";
-  let posterLayout = "center"; // "center" | "split"
-  let posterSize = "medium";   // "small" | "medium" | "large"
-  let posterTheme = "light";   // "light" | "dark" | "plain"
-
-  const appContent = document.getElementById("app-content");
-
-  // YouTube IFrame API 로드
-  (function loadYouTubeAPI() {
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(tag);
-  })();
-
-  window.onYouTubeIframeAPIReady = function () {
-    ytApiReady = true;
-    if (currentStage < 3 && mode === "video") {
-      initYTPlayer();
-    }
-  };
-
-  // 마스터 모드(*****) 토글
-  function toggleMasterMode() {
-    if (isMaster) {
-      isMaster = false;
-      updateMasterUI();
-      if (currentStage < 3 && mode === "video") {
-        refreshQuizButtonState();
-      } else if (currentStage < 3 && mode === "quiz") {
-        renderQuiz();
-      } else if (currentStage < 3 && mode === "result") {
-        renderStageResult();
-      }
-      return;
-    }
-
-    const input = prompt("마스터 비밀번호를 입력하세요 (4자리):");
-    if (input === null) return;
-    if (input.trim() === "1231") {
-      isMaster = true;
-      updateMasterUI();
-      alert("🔓 마스터 모드가 활성화되었습니다! 단계 이동, 80% 시청 잠금, 8문제 통과 조건이 해제됩니다.");
-      if (currentStage < 3 && mode === "video") {
-        refreshQuizButtonState();
-      } else if (currentStage < 3 && mode === "quiz") {
-        renderQuiz();
-      } else if (currentStage < 3 && mode === "result") {
-        renderStageResult();
-      }
-    } else {
-      alert("비밀번호가 일치하지 않습니다.");
-    }
-  }
-
-  function updateMasterUI() {
-    const btn = document.getElementById("master-btn");
-    btn.classList.toggle("active", isMaster);
-    btn.textContent = isMaster ? "🔓 마스터 모드 ON (해제하려면 클릭)" : "🔐 마스터 잠금해제 (*****)";
-
-    for (let i = 0; i < 4; i++) {
-      const navEl = document.getElementById(`step-nav-${i}`);
-      navEl.classList.toggle("master-clickable", isMaster);
-    }
-  }
-
-  // 마스터 모드에서 상단 단계 클릭 시 즉시 이동
-  function masterJumpStage(stageIndex) {
-    if (!isMaster) return;
-    clearWatchTimer();
-    currentStage = stageIndex;
-    if (currentStage < 3) {
-      mode = "video";
-      currentQuizIdx = 0;
-      correctCount = 0;
-      renderVideoStage();
-    } else {
-      renderSloganStage();
-    }
-  }
-
-  // 상단 단계 네비게이션 업데이트
-  function updateStepper() {
-    for (let i = 0; i < 4; i++) {
-      const el = document.getElementById(`step-nav-${i}`);
-      el.classList.remove("active", "done");
-      if (i < currentStage) el.classList.add("done");
-      else if (i === currentStage) el.classList.add("active");
-    }
-    updateMasterUI();
-  }
-
-  function clearWatchTimer() {
-    if (watchTimerId) {
-      clearInterval(watchTimerId);
-      watchTimerId = null;
-    }
-    lastTickTime = null;
-  }
-
-  // 현재 단계 시청률(%) 계산
-  function getWatchPercent(stageIdx) {
-    const total = stages[stageIdx].durationSec || 1;
-    return Math.min(100, Math.floor((watchedSecondsByStage[stageIdx] / total) * 100));
-  }
-
-  // 영상 시청 화면 렌더링
-  function renderVideoStage() {
-    clearWatchTimer();
-    updateStepper();
-    const stage = stages[currentStage];
-    const pct = getWatchPercent(currentStage);
-    if (pct >= REQUIRED_WATCH_RATIO * 100) {
-      stageUnlockedByWatch[currentStage] = true;
-    }
-    const canSolve = isMaster || stageUnlockedByWatch[currentStage] || (pct >= REQUIRED_WATCH_RATIO * 100);
-
-    appContent.innerHTML = `
-      <div>
-        <div class="stage-top-bar">
-          <span class="stage-badge">${stage.badge} (${currentStage + 1} / 3)</span>
-          <span class="duration-pill">⏱️ 총 소요 시간: ${stage.durationText}</span>
-        </div>
-
-        <div class="stage-title-row">
-          <h2 class="stage-title">${stage.title}</h2>
-          <span class="stage-time-side">🕒 영상 길이: ${stage.durationText}</span>
-        </div>
-        <p class="stage-desc">${stage.desc}</p>
-
-        <div class="video-wrapper">
-          <div id="yt-player-container"></div>
-        </div>
-
-        <div class="watch-bar-wrap">
-          <div class="watch-bar-top">
-            <span>시청 진행률 (80% 이상 시청 시 문제 풀기 활성화)</span>
-            <span id="watch-percent-text">${pct}%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill ${canSolve ? 'ready' : ''}" id="watch-progress-fill" style="width: ${pct}%;"></div>
-          </div>
-        </div>
-
-        <div class="video-help">
-          <span>💡 만약 학교 인터넷 환경에서 영상이 재생되지 않으면 오른쪽 버튼으로 시청하세요.</span>
-          <a href="${stage.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="yt-link-btn">
-            ▶ 유튜브 새 창으로 보기
-          </a>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="start-quiz-btn" ${canSolve ? "" : "disabled"} onclick="startQuiz()">
-          ✅ 영상 시청 완료! 10문제 퀴즈 풀기
-        </button>
-        <div class="quiz-notice-below ${canSolve ? 'unlocked' : ''}" id="quiz-lock-notice">
-          ${canSolve
-            ? (isMaster && pct < 80 ? "🔓 마스터 모드로 활성화됨 (현재 시청률 " + pct + "%)" : "🎉 80% 이상 시청 완료! 이제 문제 풀기를 시작할 수 있어요.")
-            : `🔒 영상을 80% 이상 시청해야 문제 풀기 버튼이 활성화됩니다! (현재 ${pct}% 시청 중)`}
-        </div>
-      </div>
-    `;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    if (ytApiReady && window.YT && window.YT.Player) {
-      initYTPlayer();
-    }
-  }
-
-  function initYTPlayer() {
-    const stage = stages[currentStage];
-    if (ytPlayer && typeof ytPlayer.destroy === "function") {
-      try { ytPlayer.destroy(); } catch (e) {}
-      ytPlayer = null;
-    }
-
-    ytPlayer = new YT.Player("yt-player-container", {
-      videoId: stage.videoId,
-      playerVars: {
-        rel: 0,
-        modestbranding: 1
+  <script>
+    /*************************************************************************
+     * 1. 전체 학습 데이터 및 넌센스 퀴즈 (초등 3학년 맞춤, 주관식 -> 객관식 힌트)
+     *************************************************************************/
+    const STAGES_DATA = {
+      1: {
+        step: 1,
+        title: "1단계: 한파와 빙판길 안전",
+        badge: "겨울철 외출 · 보행 안전",
+        tip: "💡 한파주의보가 내린 날에는 얇은 옷을 여러 겹 껴입고, 장갑과 목도리로 체온을 지켜요!",
+        learnItems: [
+          {
+            icon: "🧤",
+            title: "주머니에서 손 빼기",
+            desc: "추워도 주머니에 손을 넣고 걸으면 넘어질 때 얼굴이나 머리를 크게 다칠 수 있어요. 꼭 장갑을 껴요."
+          },
+          {
+            icon: "🐧",
+            title: "펭귄처럼 종종걸음",
+            desc: "얼어붙은 길이나 그늘진 골목길에서는 뛰지 말고 보폭을 평소보다 작게 줄여 천천히 걸어요."
+          },
+          {
+            icon: "🧣",
+            title: "목·손·귀 따뜻하게",
+            desc: "체온이 빠르게 빠져나가는 목, 손, 귀를 목도리·장갑·귀마개로 감싸면 저체온증과 동상을 예방할 수 있어요."
+          }
+        ],
+        safetyQuizzes: [
+          {
+            id: "s1_q1",
+            question: "Q1. 빙판길을 걸을 때 가장 올바른 행동은 무엇일까요?",
+            options: [
+              "빨리 지나가기 위해 전력 질주한다",
+              "주머니에서 손을 빼고 보폭을 줄여 천천히 걷는다",
+              "스마트폰을 보면서 걸어간다",
+              "친구와 장난치며 서로 밀면서 걷는다"
+            ],
+            answerIndex: 1
+          },
+          {
+            id: "s1_q2",
+            question: "Q2. 추운 겨울날 외출할 때 체온을 지키는 좋은 방법은?",
+            options: [
+              "두꺼운 옷 한 벌만 헐렁하게 입는다",
+              "장갑 대신 주머니에 손을 꼭 넣는다",
+              "얇은 옷을 여러 겹 껴입고 장갑·목도리를 착용한다",
+              "젖은 양말을 그대로 신고 다닌다"
+            ],
+            answerIndex: 2
+          }
+        ],
+        nonsenseQuizzes: [
+          {
+            id: "n1",
+            question: "넌센스 퀴즈 ① : 병아리가 잘 먹는 약은?",
+            answers: ["삐약", "삐약약", "삐약이"],
+            choices: ["삐약", "콕콕", "꼬꼬", "알약"]
+          },
+          {
+            id: "n2",
+            question: "넌센스 퀴즈 ② : 눈사람의 반대말은?",
+            answers: ["일어난사람", "일어선사람"],
+            choices: ["일어난사람", "불사람", "녹은사람", "앉은사람"]
+          }
+        ]
       },
-      events: {
-        onReady: function (event) {
-          const realDuration = event.target.getDuration();
-          if (realDuration && realDuration > 10) {
-            stages[currentStage].durationSec = realDuration;
+      2: {
+        step: 2,
+        title: "2단계: 실내 난방과 화재 예방",
+        badge: "전기 · 난방기구 안전",
+        tip: "💡 전기장판 위에 라텍스·두꺼운 이불을 겹쳐 깔면 열이 쌓여 화재 위험이 커져요!",
+        learnItems: [
+          {
+            icon: "🔌",
+            title: "문어발식 콘센트 금지",
+            desc: "하나의 멀티탭에 여러 난방기구를 한꺼번에 꽂으면 과열되어 불이 날 수 있어요. 쓰지 않는 플러그는 뽑아 두어요."
+          },
+          {
+            icon: "🔥",
+            title: "난로 주변 가연물 치우기",
+            desc: "전기난로 가까이에는 이불, 종이, 빨래, 인형 등 불이 붙기 쉬운 물건을 절대 두지 않아요."
+          },
+          {
+            icon: "🧯",
+            title: "불이 났을 때 대피 요령",
+            desc: "‘불이야!’라고 크게 외쳐 주변에 알리고, 젖은 수건으로 코와 입을 막은 채 자세를 낮추어 비상구로 대피해요."
           }
-          refreshQuizButtonState();
-        },
-        onStateChange: function (event) {
-          if (event.data === YT.PlayerState.PLAYING) {
-            startWatchTimer();
-          } else {
-            pauseWatchTimer();
+        ],
+        safetyQuizzes: [
+          {
+            id: "s2_q1",
+            question: "Q1. 겨울철 전기 난방기구를 안전하게 사용하는 방법은?",
+            options: [
+              "멀티탭 구멍마다 난방기구를 가득 꽂는다",
+              "난로 바로 앞에 젖은 옷을 널어 말린다",
+              "사용하지 않을 때는 전원을 끄고 플러그를 뽑는다",
+              "전기장판을 켠 채로 이불을 여러 겹 덮어둔다"
+            ],
+            answerIndex: 2
+          },
+          {
+            id: "s2_q2",
+            question: "Q2. 건물 안에서 불이 나서 연기가 날 때 올바른 대피 자세는?",
+            options: [
+              "엘리베이터를 타고 빠르게 내려간다",
+              "자세를 낮추고 젖은 수건으로 코와 입을 막으며 계단으로 대피한다",
+              "연기를 마시며 소지품을 챙기러 돌아간다",
+              "창문을 모두 닫고 침대 밑에 숨는다"
+            ],
+            answerIndex: 1
           }
+        ],
+        nonsenseQuizzes: [
+          {
+            id: "n3",
+            question: "넌센스 퀴즈 ③ : 김치가 삐지면?",
+            answers: ["김치", "삐진김치", "김치삐짐"],
+            choices: ["김치", "깍두기", "총각김치", "배추"]
+          },
+          {
+            id: "n4",
+            question: "넌센스 퀴즈 ④ : 무가 눈물을 흘리면?",
+            answers: ["무뚝뚝", "뚝뚝"],
+            choices: ["무뚝뚝", "무물", "무눈물", "짠무"]
+          }
+        ]
+      },
+      3: {
+        step: 3,
+        title: "3단계: 겨울 놀이와 감기 예방",
+        badge: "겨울 놀이 · 건강 생활",
+        tip: "💡 언 호수나 강 위는 얼음 두께가 일정하지 않아 언제든 깨질 수 있어요. 절대 올라가지 마세요!",
+        learnItems: [
+          {
+            icon: "⛄",
+            title: "위험한 눈싸움 금지",
+            desc: "돌이나 얼음이 섞인 단단한 눈덩이를 던지거나 얼굴을 향해 눈을 던지면 큰 부상을 입어요."
+          },
+          {
+            icon: "🛷",
+            title: "안전한 눈썰매장 이용",
+            desc: "차도 근처나 경사가 너무 가파른 언덕 대신 안전요원이 있는 눈썰매장에서 보호장구를 착용하고 타요."
+          },
+          {
+            icon: "🧼",
+            title: "손 씻기와 기침 예절",
+            desc: "외출 후 비누로 30초 이상 손을 씻고, 기침할 때는 휴지나 옷소매 위쪽으로 입과 코를 가려요."
+          }
+        ],
+        safetyQuizzes: [
+          {
+            id: "s3_q1",
+            question: "Q1. 친구들과 눈싸움을 할 때 꼭 지켜야 할 약속은?",
+            options: [
+              "얼음 조각을 넣어서 단단하게 뭉쳐 던진다",
+              "친구 얼굴을 정확히 맞히려고 노력한다",
+              "부드러운 눈만 사용하고 얼굴이나 위험한 곳은 피한다",
+              "차도가 바로 옆인 골목길에서 눈싸움한다"
+            ],
+            answerIndex: 2
+          },
+          {
+            id: "s3_q2",
+            question: "Q2. 겨울철 감기와 호흡기 감염병을 예방하는 올바른 습관은?",
+            options: [
+              "추우니까 실내 환기는 방학 내내 하지 않는다",
+              "외출 후 비누로 30초 이상 손을 깨끗이 씻는다",
+              "기침이 나올 때 손바닥으로만 막고 바로 물건을 만진다",
+              "물 대신 차가운 탄산음료만 마신다"
+            ],
+            answerIndex: 1
+          }
+        ],
+        nonsenseQuizzes: [
+          {
+            id: "n5",
+            question: "넌센스 퀴즈 ⑤ : 허수아비의 아들 이름은?",
+            answers: ["허수", "허수아들", "허수군"],
+            choices: ["허수", "허수아비", "짚단", "참새"]
+          },
+          {
+            id: "n6",
+            question: "넌센스 퀴즈 ⑥ : 펭귄이 다니는 학교의 이름은?",
+            answers: ["냉방중학교", "냉방중"],
+            choices: ["냉방중학교", "얼음중학교", "빙판중학교", "겨울중학교"]
+          }
+        ]
+      }
+    };
+
+    /*************************************************************************
+     * 2. 프로그램 상태 관리 (진행도, 마스터 모드, 퀴즈 풀이 상태)
+     *************************************************************************/
+    const state = {
+      currentStep: 1,
+      maxUnlockedStep: 1,
+      completedSteps: { 1: false, 2: false, 3: false, 4: false },
+      masterUnlocked: false,
+      posterSaved: false,
+      // 안전 퀴즈 선택 기록 { qId: selectedIndex }
+      safetyAnswers: {},
+      // 넌센스 퀴즈 기록 { nId: { solved: bool, hintUsed: bool, inputVal: string, selectedChoice: number|null } }
+      nonsenseState: {}
+    };
+
+    function normalizeText(str) {
+      return (str || "")
+        .toString()
+        .trim()
+        .replace(/[\s`~!@#$%^&*()\-_=+\[\]{};:'",.<>/?\\|！？。，]/g, "")
+        .toLowerCase();
+    }
+
+    function isStepAllSolved(stepNum) {
+      const data = STAGES_DATA[stepNum];
+      if (!data) return false;
+      const allSafetyOk = data.safetyQuizzes.every(
+        (q) => state.safetyAnswers[q.id] === q.answerIndex
+      );
+      const allNonsenseOk = data.nonsenseQuizzes.every(
+        (nq) => state.nonsenseState[nq.id] && state.nonsenseState[nq.id].solved
+      );
+      return allSafetyOk && allNonsenseOk;
+    }
+
+    function updateStepperUI() {
+      for (let s = 1; s <= 4; s++) {
+        const tab = document.querySelector(`.step-tab[data-step="${s}"]`);
+        const icon = document.getElementById(`stepIcon${s}`);
+        const accessible = state.masterUnlocked || s <= state.maxUnlockedStep;
+
+        tab.classList.toggle("locked", !accessible);
+        tab.classList.toggle("active", state.currentStep === s);
+        tab.classList.toggle("completed", !!state.completedSteps[s]);
+
+        if (state.completedSteps[s]) {
+          icon.textContent = "✅";
+        } else if (state.currentStep === s) {
+          icon.textContent = "▶️";
+        } else if (accessible) {
+          icon.textContent = "🔓";
+        } else {
+          icon.textContent = "🔒";
         }
       }
-    });
-  }
-
-  function startWatchTimer() {
-    if (watchTimerId) return;
-    lastTickTime = Date.now();
-    watchTimerId = setInterval(() => {
-      if (currentStage >= 3 || mode !== "video") {
-        clearWatchTimer();
-        return;
-      }
-      if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function") return;
-      if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
-        lastTickTime = Date.now();
-        return;
-      }
-
-      const now = Date.now();
-      const elapsedSec = Math.min(3, (now - (lastTickTime || now)) / 1000);
-      lastTickTime = now;
-
-      watchedSecondsByStage[currentStage] = Math.min(
-        stages[currentStage].durationSec,
-        watchedSecondsByStage[currentStage] + elapsedSec
-      );
-
-      refreshQuizButtonState();
-    }, 500);
-  }
-
-  function pauseWatchTimer() {
-    lastTickTime = null;
-  }
-
-  function refreshQuizButtonState() {
-    if (currentStage >= 3 || mode !== "video") return;
-    const pct = getWatchPercent(currentStage);
-    if (pct >= REQUIRED_WATCH_RATIO * 100) {
-      stageUnlockedByWatch[currentStage] = true;
     }
-    const canSolve = isMaster || stageUnlockedByWatch[currentStage];
 
-    const pctEl = document.getElementById("watch-percent-text");
-    const fillEl = document.getElementById("watch-progress-fill");
-    const btnEl = document.getElementById("start-quiz-btn");
-    const noticeEl = document.getElementById("quiz-lock-notice");
+    function goToStep(stepNum) {
+      const accessible = state.masterUnlocked || stepNum <= state.maxUnlockedStep;
+      if (!accessible) return;
 
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (fillEl) {
-      fillEl.style.width = `${pct}%`;
-      fillEl.classList.toggle("ready", canSolve);
-    }
-    if (btnEl) btnEl.disabled = !canSolve;
-    if (noticeEl) {
-      noticeEl.classList.toggle("unlocked", canSolve);
-      if (canSolve) {
-        noticeEl.textContent = (isMaster && pct < 80)
-          ? `🔓 마스터 모드로 활성화됨 (현재 시청률 ${pct}%)`
-          : "🎉 80% 이상 시청 완료! 이제 문제 풀기를 시작할 수 있어요.";
+      state.currentStep = stepNum;
+      updateStepperUI();
+
+      const learningSec = document.getElementById("learningStageContainer");
+      const posterSec = document.getElementById("posterStageContainer");
+
+      if (stepNum >= 1 && stepNum <= 3) {
+        learningSec.classList.remove("hidden");
+        posterSec.classList.add("hidden");
+        renderLearningStage(stepNum);
       } else {
-        noticeEl.textContent = `🔒 영상을 80% 이상 시청해야 문제 풀기 버튼이 활성화됩니다! (현재 ${pct}% 시청 중)`;
+        learningSec.classList.add("hidden");
+        posterSec.classList.remove("hidden");
+        drawPosterCanvas();
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }
 
-  // 퀴즈 시작 (1번 문제부터 초기화)
-  function startQuiz() {
-    clearWatchTimer();
-    mode = "quiz";
-    currentQuizIdx = 0;
-    correctCount = 0;
-    renderQuiz();
-  }
+    /*************************************************************************
+     * 3. 1~3단계 렌더링 및 퀴즈·넌센스 상호작용
+     *************************************************************************/
+    function renderLearningStage(stepNum) {
+      const data = STAGES_DATA[stepNum];
+      const container = document.getElementById("learningStageContainer");
 
-  // 퀴즈 화면 렌더링
-  function renderQuiz() {
-    updateStepper();
-    quizAnswered = false;
-    const stage = stages[currentStage];
-    const quiz = stage.quizzes[currentQuizIdx];
-    const isOX = quiz.type === "ox";
-
-    const optionsHtml = quiz.options.map((opt, idx) => `
-      <button type="button" class="option-btn" id="opt-${idx}" onclick="checkAnswer(${idx})">
-        ${isOX ? opt : `${idx + 1}. ${opt}`}
-      </button>
-    `).join("");
-
-    appContent.innerHTML = `
-      <div>
-        <div class="quiz-header">
-          <span class="quiz-progress">📝 ${currentStage + 1}단계 퀴즈 (${currentQuizIdx + 1} / ${stage.quizzes.length})</span>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="score-pill">현재 정답: ${correctCount}개 (통과 기준: ${PASS_SCORE}개)</span>
-            ${quiz.nonsense ? '<span class="nonsense-tag">😆 쉬어가는 넌센스!</span>' : '<span class="stage-badge" style="margin:0;">안전 수칙</span>'}
+      const learnCardsHTML = data.learnItems
+        .map(
+          (item) => `
+          <div class="learn-item">
+            <div class="learn-item-top">
+              <span>${item.icon}</span>
+              <h3>${item.title}</h3>
+            </div>
+            <p>${item.desc}</p>
           </div>
+        `
+        )
+        .join("");
+
+      const safetyQuizzesHTML = data.safetyQuizzes
+        .map((q) => {
+          const picked = state.safetyAnswers[q.id];
+          const isCorrect = picked === q.answerIndex;
+          const optsHTML = q.options
+            .map((opt, idx) => {
+              let cls = "option-btn";
+              if (picked !== undefined) {
+                if (idx === picked && idx === q.answerIndex) cls += " correct";
+                else if (idx === picked && idx !== q.answerIndex) cls += " wrong";
+              }
+              return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}">${idx + 1}. ${opt}</button>`;
+            })
+            .join("");
+
+          let fb = "";
+          if (picked !== undefined) {
+            fb = isCorrect
+              ? `<div class="feedback-msg ok">⭕ 정답입니다! 안전 수칙을 정확히 알고 있네요!</div>`
+              : `<div class="feedback-msg err">❌ 아쉬워요! 위의 안전 수칙 카드를 다시 살펴보고 골라보세요.</div>`;
+          }
+
+          return `
+            <div class="quiz-block">
+              <div class="quiz-q">${q.question}</div>
+              <div class="options-list">${optsHTML}</div>
+              ${fb}
+            </div>
+          `;
+        })
+        .join("");
+
+      const nonsenseHTML = data.nonsenseQuizzes
+        .map((nq) => {
+          if (!state.nonsenseState[nq.id]) {
+            state.nonsenseState[nq.id] = {
+              solved: false,
+              hintUsed: false,
+              inputVal: "",
+              selectedChoice: null,
+              lastWrongMsg: ""
+            };
+          }
+          const ns = state.nonsenseState[nq.id];
+
+          let bodyHTML = "";
+          if (!ns.hintUsed) {
+            bodyHTML = `
+              <div class="subjective-row">
+                <input
+                  type="text"
+                  class="subjective-input"
+                  id="input_${nq.id}"
+                  placeholder="정답을 직접 적어보세요!"
+                  value="${ns.inputVal.replace(/"/g, "&quot;")}"
+                  ${ns.solved ? "disabled" : ""}
+                />
+                <button type="button" class="btn btn-primary btn-sm check-subjective-btn" data-nid="${nq.id}" ${ns.solved ? "disabled" : ""}>
+                  정답 확인
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm show-hint-btn" data-nid="${nq.id}" ${ns.solved ? "disabled" : ""}>
+                  💡 힌트 보기 (객관식)
+                </button>
+              </div>
+            `;
+          } else {
+            const choicesHTML = nq.choices
+              .map((ch, idx) => {
+                let cls = "nonsense-mc-btn";
+                if (ns.selectedChoice === idx) {
+                  cls += ns.solved ? " correct" : " wrong";
+                }
+                return `<button type="button" class="${cls}" data-nid="${nq.id}" data-cidx="${idx}">${idx + 1}) ${ch}</button>`;
+              })
+              .join("");
+
+            bodyHTML = `
+              <div style="font-size:0.84rem; color:#6b21a8; font-weight:700; margin-bottom:4px;">
+                💡 힌트 모드(4지선다 객관식)로 전환되었습니다! 알맞은 보기를 골라보세요.
+              </div>
+              <div class="nonsense-mc-grid">${choicesHTML}</div>
+            `;
+          }
+
+          let feedbackHTML = "";
+          if (ns.solved) {
+            feedbackHTML = `<div class="feedback-msg ok">🎉 딩동댕! 정답은 「${nq.answers[0]}」입니다!</div>`;
+          } else if (ns.lastWrongMsg) {
+            feedbackHTML = `<div class="feedback-msg err">${ns.lastWrongMsg}</div>`;
+          }
+
+          return `
+            <div class="nonsense-card">
+              <span class="nonsense-tag">쉬어가는 말장난 · 주관식 우선</span>
+              <div class="nonsense-q">${nq.question}</div>
+              ${bodyHTML}
+              ${feedbackHTML}
+            </div>
+          `;
+        })
+        .join("");
+
+      const allPassed = isStepAllSolved(stepNum);
+      if (allPassed && !state.completedSteps[stepNum]) {
+        state.completedSteps[stepNum] = true;
+        if (state.maxUnlockedStep < stepNum + 1) {
+          state.maxUnlockedStep = stepNum + 1;
+        }
+        updateStepperUI();
+      }
+
+      const canProceed = state.masterUnlocked || allPassed;
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="section-header">
+            <h2>${data.title}</h2>
+            <span class="badge">${data.badge}</span>
+          </div>
+
+          <div class="learn-grid">${learnCardsHTML}</div>
+          <div class="tip-box">${data.tip}</div>
         </div>
 
-        <div class="quiz-card">
-          <div class="quiz-question">Q${currentQuizIdx + 1}. ${quiz.q}</div>
-          <div class="options-grid ${isOX ? 'ox-grid' : ''}">
-            ${optionsHtml}
+        <div class="card">
+          <div class="section-header">
+            <h2>📝 안전 수칙 확인 퀴즈</h2>
+            <span class="badge">2문제 모두 맞히기</span>
           </div>
-          <div id="feedback-area"></div>
+          ${safetyQuizzesHTML}
         </div>
-      </div>
-    `;
-  }
 
-  // 폭죽 효과 실행
-  function fireConfetti() {
-    if (typeof confetti === "function") {
-      confetti({
-        particleCount: 85,
-        spread: 70,
-        origin: { y: 0.65 }
+        <div class="card">
+          <div class="section-header">
+            <h2>😄 머리 식히는 넌센스 퀴즈</h2>
+            <span class="badge">주관식 입력 → 어려우면 힌트 클릭!</span>
+          </div>
+          ${nonsenseHTML}
+
+          <div class="step-footer">
+            <div>
+              ${
+                stepNum > 1
+                  ? `<button type="button" class="btn btn-secondary" id="prevStepBtn">⬅️ 이전 단계</button>`
+                  : `<span style="font-size:0.88rem; color:var(--muted);">안전 퀴즈 2문제 + 넌센스 2문제를 모두 풀면 다음 단계가 열립니다.</span>`
+              }
+            </div>
+            <button type="button" class="btn btn-primary" id="nextStepBtn" ${canProceed ? "" : "disabled"}>
+              ${stepNum < 3 ? `다음 단계(${stepNum + 1}단계)로 이동 ➡️` : "4단계: 안전표어 만들기로 이동 🎨"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // 안전 퀴즈 클릭 이벤트
+      container.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const idx = Number(btn.dataset.idx);
+          state.safetyAnswers[qid] = idx;
+          renderLearningStage(stepNum);
+        });
       });
-    }
-  }
 
-  // 정답 확인
-  function checkAnswer(selectedIdx) {
-    if (quizAnswered) return;
-    quizAnswered = true;
+      // 넌센스 주관식 확인 버튼 & 엔터키
+      container.querySelectorAll(".check-subjective-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          checkSubjectiveNonsense(stepNum, btn.dataset.nid);
+        });
+      });
 
-    const stage = stages[currentStage];
-    const quiz = stage.quizzes[currentQuizIdx];
-    const isCorrect = selectedIdx === quiz.answer;
-    if (isCorrect) {
-      correctCount++;
-    }
+      container.querySelectorAll(".subjective-input").forEach((inp) => {
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            const nid = inp.id.replace("input_", "");
+            checkSubjectiveNonsense(stepNum, nid);
+          }
+        });
+      });
 
-    quiz.options.forEach((_, idx) => {
-      const btn = document.getElementById(`opt-${idx}`);
-      btn.disabled = true;
-      if (idx === quiz.answer) {
-        btn.classList.add("correct");
-      } else if (idx === selectedIdx && !isCorrect) {
-        btn.classList.add("wrong");
+      // 넌센스 힌트 버튼 (객관식 전환)
+      container.querySelectorAll(".show-hint-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nid = btn.dataset.nid;
+          const inp = document.getElementById(`input_${nid}`);
+          if (inp) state.nonsenseState[nid].inputVal = inp.value;
+          state.nonsenseState[nid].hintUsed = true;
+          state.nonsenseState[nid].lastWrongMsg = "";
+          renderLearningStage(stepNum);
+        });
+      });
+
+      // 넌센스 객관식 보기 선택
+      container.querySelectorAll(".nonsense-mc-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nid = btn.dataset.nid;
+          const cidx = Number(btn.dataset.cidx);
+          const nq = data.nonsenseQuizzes.find((item) => item.id === nid);
+          const chosenText = nq.choices[cidx];
+          const normChosen = normalizeText(chosenText);
+          const matched = nq.answers.some((ans) => normalizeText(ans) === normChosen);
+
+          state.nonsenseState[nid].selectedChoice = cidx;
+          if (matched) {
+            state.nonsenseState[nid].solved = true;
+            state.nonsenseState[nid].lastWrongMsg = "";
+          } else {
+            state.nonsenseState[nid].lastWrongMsg = "😅 아쉽지만 다른 보기예요! 다시 한번 골라보세요.";
+          }
+          renderLearningStage(stepNum);
+        });
+      });
+
+      const prevBtn = document.getElementById("prevStepBtn");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => goToStep(stepNum - 1));
       }
+
+      const nextBtn = document.getElementById("nextStepBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => goToStep(stepNum + 1));
+      }
+    }
+
+    function checkSubjectiveNonsense(stepNum, nid) {
+      const data = STAGES_DATA[stepNum];
+      const nq = data.nonsenseQuizzes.find((item) => item.id === nid);
+      const inp = document.getElementById(`input_${nid}`);
+      const raw = inp ? inp.value : "";
+      const normUser = normalizeText(raw);
+
+      state.nonsenseState[nid].inputVal = raw;
+
+      if (!normUser) {
+        state.nonsenseState[nid].lastWrongMsg = "✏️ 답을 먼저 입력하거나 ‘힌트 보기’를 눌러보세요!";
+        renderLearningStage(stepNum);
+        return;
+      }
+
+      const matched = nq.answers.some((ans) => normalizeText(ans) === normUser);
+      if (matched) {
+        state.nonsenseState[nid].solved = true;
+        state.nonsenseState[nid].lastWrongMsg = "";
+      } else {
+        state.nonsenseState[nid].lastWrongMsg =
+          "🤔 아쉽지만 조금 달라요! 다시 적어보거나 ‘힌트 보기(객관식)’를 눌러보세요.";
+      }
+      renderLearningStage(stepNum);
+    }
+
+    /*************************************************************************
+     * 4. 마스터 모드 (비밀번호 1231, **** 표시, 재입력 없이 즉시 잠금 & 진행 유지)
+     *************************************************************************/
+    const masterModal = document.getElementById("masterModal");
+    const masterPasswordInput = document.getElementById("masterPasswordInput");
+    const masterErrorMsg = document.getElementById("masterErrorMsg");
+    const openMasterModalBtn = document.getElementById("openMasterModalBtn");
+    const relockMasterBtn = document.getElementById("relockMasterBtn");
+    const masterStatusBadge = document.getElementById("masterStatusBadge");
+
+    function updateMasterUI() {
+      if (state.masterUnlocked) {
+        masterStatusBadge.textContent = "🔓 마스터 모드 활성";
+        masterStatusBadge.classList.add("unlocked");
+        openMasterModalBtn.classList.add("hidden");
+        relockMasterBtn.classList.remove("hidden");
+      } else {
+        masterStatusBadge.textContent = "🔒 일반 학습 모드";
+        masterStatusBadge.classList.remove("unlocked");
+        openMasterModalBtn.classList.remove("hidden");
+        relockMasterBtn.classList.add("hidden");
+      }
+      updateStepperUI();
+      if (state.currentStep >= 1 && state.currentStep <= 3) {
+        renderLearningStage(state.currentStep);
+      }
+    }
+
+    openMasterModalBtn.addEventListener("click", () => {
+      masterPasswordInput.value = "";
+      masterErrorMsg.classList.add("hidden");
+      masterModal.classList.add("open");
+      setTimeout(() => masterPasswordInput.focus(), 50);
     });
 
-    const praises = [
-      "🎉 대단해요! 정확히 기억하고 있네요!",
-      "👏 정답입니다! 안전한 겨울방학을 보낼 준비가 되었어요!",
-      "🌟 최고예요! 핵심 안전 수칙을 완벽히 이해했어요!",
-      "🥳 딩동댕! 멋진 실력이에요!"
-    ];
-    const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+    document.getElementById("cancelMasterBtn").addEventListener("click", () => {
+      masterModal.classList.remove("open");
+    });
 
-    if (isCorrect) {
-      fireConfetti();
+    function submitMasterPassword() {
+      if (masterPasswordInput.value === "1231") {
+        state.masterUnlocked = true;
+        masterModal.classList.remove("open");
+        updateMasterUI();
+      } else {
+        masterErrorMsg.classList.remove("hidden");
+        masterPasswordInput.select();
+      }
     }
 
-    const isLastQuiz = currentQuizIdx === stage.quizzes.length - 1;
-    const nextBtnText = isLastQuiz ? "📊 10문제 결과 확인하기" : "다음 문제 풀기 ➡️";
+    document.getElementById("confirmMasterBtn").addEventListener("click", submitMasterPassword);
+    masterPasswordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitMasterPassword();
+    });
 
-    const feedbackArea = document.getElementById("feedback-area");
-    feedbackArea.innerHTML = `
-      <div class="feedback-box ${isCorrect ? 'good' : 'bad'}">
-        <div class="feedback-title">
-          ${isCorrect ? randomPraise : "😅 아쉽네요! 다시 한 번 안전 수칙을 확인해 볼까요?"}
-        </div>
-        <p><strong>💡 해설:</strong> ${quiz.explain}</p>
-        <div style="margin-top: 14px;">
-          <button type="button" class="btn ${isCorrect ? 'btn-success' : 'btn-primary'}" onclick="nextQuizStep()">
-            ${nextBtnText}
-          </button>
-        </div>
-      </div>
-    `;
-  }
+    // 잠금 버튼 클릭 시 비밀번호 재입력 없이 즉시 다시 잠금 + 지나간 단계 처리 유지
+    relockMasterBtn.addEventListener("click", () => {
+      state.masterUnlocked = false;
+      // 이미 이동했거나 완료한 단계까지의 접근 권한은 그대로 유지
+      if (state.currentStep > state.maxUnlockedStep) {
+        state.maxUnlockedStep = state.currentStep;
+      }
+      updateMasterUI();
+    });
 
-  // 다음 문제 또는 단계 퀴즈 결과 화면 이동
-  function nextQuizStep() {
-    const stage = stages[currentStage];
-    if (currentQuizIdx < stage.quizzes.length - 1) {
-      currentQuizIdx++;
-      renderQuiz();
-    } else {
-      mode = "result";
-      renderStageResult();
-    }
-  }
+    // 상단 스텝 탭 클릭
+    document.querySelectorAll(".step-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = Number(tab.dataset.step);
+        goToStep(target);
+      });
+    });
 
-  // 10문제 완료 후 통과(8개 이상) / 재도전(8개 미만) 결과 화면
-  function renderStageResult() {
-    updateStepper();
-    const stage = stages[currentStage];
-    const passed = isMaster || (correctCount >= PASS_SCORE);
+    /*************************************************************************
+     * 5. 4단계 안전표어 캔버스 제작 및 PNG 저장 -> 부록 게임 해금
+     *************************************************************************/
+    let selectedBgColor = "#1d4ed8";
+    let selectedAccentColor = "#dbeafe";
 
-    if (passed) {
-      fireConfetti();
-    }
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = text.split(" ");
+      const lines = [];
+      let currentLine = "";
 
-    const nextStageBtnLabel = currentStage < 2
-      ? `➡️ ${currentStage + 2}단계 영상 보러 가기`
-      : "🎨 마지막 단계: 안전 포스터 만들기";
-
-    appContent.innerHTML = `
-      <div class="result-card ${passed ? 'pass' : 'fail'}">
-        <span class="stage-badge">${stage.badge} 퀴즈 결과</span>
-        <div class="result-score">${correctCount} / ${stage.quizzes.length} 문제 정답</div>
-        <p class="result-msg">
-          ${passed
-            ? `🎉 축하합니다! ${PASS_SCORE}문제 이상을 맞혀 <strong>${currentStage + 1}단계</strong>를 멋지게 통과했어요!`
-            : `😅 아쉽지만 10문제 중 <strong>${PASS_SCORE}문제 이상</strong> 맞혀야 다음 단계로 넘어갈 수 있어요.<br/>해설을 떠올리며 <strong>1번 문제부터 다시 도전</strong>해 봅시다!`}
-        </p>
-
-        <div class="result-actions">
-          ${passed
-            ? `<button type="button" class="btn btn-success" onclick="goNextStage()">${nextStageBtnLabel}</button>`
-            : `<button type="button" class="btn btn-warning" onclick="retryCurrentStageQuiz()">🔄 재도전하기 (1번 문제부터)</button>`
+      for (let i = 0; i < words.length; i++) {
+        const testLine = currentLine ? currentLine + " " + words[i] : words[i];
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          if (currentLine) lines.push(currentLine);
+          // 한 단어가 너무 길 경우 글자 단위로 자르기
+          let word = words[i];
+          while (ctx.measureText(word).width > maxWidth && word.length > 1) {
+            let cut = word.length - 1;
+            while (ctx.measureText(word.slice(0, cut)).width > maxWidth && cut > 1) {
+              cut--;
+            }
+            lines.push(word.slice(0, cut));
+            word = word.slice(cut);
           }
-          ${(!passed && isMaster)
-            ? `<button type="button" class="btn btn-success" onclick="goNextStage()">🔓 마스터: 다음 단계로 이동</button>`
-            : ""
-          }
-          <button type="button" class="btn btn-secondary" onclick="backToStageVideo()">🎬 영상 다시 보기</button>
-        </div>
-      </div>
-    `;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  // 현재 단계 10문제 처음부터 재도전
-  function retryCurrentStageQuiz() {
-    mode = "quiz";
-    currentQuizIdx = 0;
-    correctCount = 0;
-    renderQuiz();
-  }
-
-  // 현재 단계 영상 화면으로 돌아가기
-  function backToStageVideo() {
-    mode = "video";
-    currentQuizIdx = 0;
-    correctCount = 0;
-    renderVideoStage();
-  }
-
-  // 다음 단계로 이동
-  function goNextStage() {
-    currentStage++;
-    currentQuizIdx = 0;
-    correctCount = 0;
-    if (currentStage < stages.length) {
-      mode = "video";
-      renderVideoStage();
-    } else {
-      renderSloganStage();
+          currentLine = word;
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      return lines.length ? lines : [""];
     }
-  }
 
-  // 마지막 단계: 겨울방학 안전 포스터 제작 화면
-  function renderSloganStage() {
-    updateStepper();
-    fireConfetti();
+    function drawPosterCanvas() {
+      const canvas = document.getElementById("posterCanvas");
+      const ctx = canvas.getContext("2d");
+      const nameVal = document.getElementById("posterStudentName").value.trim() || "멋진 어린이";
+      const sloganVal =
+        document.getElementById("posterSloganInput").value.trim() ||
+        "주머니에서 손 빼고 빙판길은 종종걸음!";
+      const subVal =
+        document.getElementById("posterSubInput").value.trim() ||
+        "안전 수칙을 지켜 건강한 겨울방학을 보내겠습니다!";
+      const emojiVal = document.getElementById("posterEmojiSelect").value || "⛄";
 
-    const thumbsHtml = bgImages.map((file, idx) => `
-      <div class="bg-thumb ${file === selectedBg ? 'selected' : ''}" id="thumb-${idx}" onclick="selectBg('${file}', ${idx})">
-        <img src="${file}" alt="배경 ${idx + 1}" />
-        <span>${idx + 1}번</span>
-      </div>
-    `).join("");
+      // 배경
+      ctx.fillStyle = selectedBgColor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    const layoutClass = posterLayout === "split" ? "poster-lines-split" : "poster-lines-center";
-    const sizeClass = `size-${posterSize}`;
+      // 눈송이 장식 점
+      ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+      const dots = [
+        [60, 70, 8],
+        [480, 90, 10],
+        [90, 610, 9],
+        [460, 600, 7],
+        [490, 320, 6],
+        [45, 340, 7]
+      ];
+      dots.forEach(([x, y, r]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
-    appContent.innerHTML = `
-      <div>
-        <span class="stage-badge">🎉 3단계 안전 교육 모두 완료!</span>
-        <h2 class="stage-title">🎨 나만의 겨울방학 안전 포스터 만들기</h2>
-        <p class="stage-desc">
-          윗줄과 아랫줄 문구를 입력하고 배치·크기·배경(1~10번)을 고른 뒤 PNG 이미지로 저장해 보세요!
-        </p>
+      // 안쪽 흰색 카드
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 34, 34, canvas.width - 68, canvas.height - 68, 26);
+      ctx.fill();
 
-        <div class="slogan-controls">
-          <div class="control-group">
-            <label>1. 포스터 문구 입력 (윗줄 / 아랫줄 두 줄로 표시)</label>
-            <div class="two-line-inputs">
-              <input type="text" id="top-line-input" maxlength="32"
-                value="${escapeAttr(posterTopText)}"
-                placeholder="윗줄 내용 (예: 빙판길엔 펭귄 걸음!)"
-                oninput="updatePosterPreview()" />
-              <input type="text" id="bottom-line-input" maxlength="32"
-                value="${escapeAttr(posterBottomText)}"
-                placeholder="아랫줄 내용 (예: 난방기구는 조심조심!)"
-                oninput="updatePosterPreview()" />
-            </div>
-          </div>
+      // 상단 배지
+      ctx.fillStyle = selectedAccentColor;
+      roundRect(ctx, 115, 66, 310, 44, 22);
+      ctx.fill();
 
-          <div class="three-selects">
-            <div class="control-group">
-              <label for="layout-select">2. 문구 배치 방식</label>
-              <select id="layout-select" onchange="updatePosterOptions()">
-                <option value="center" ${posterLayout === "center" ? "selected" : ""}>가운데 모아 배치</option>
-                <option value="split" ${posterLayout === "split" ? "selected" : ""}>위·아래 분리 배치 (일반 포스터)</option>
-              </select>
-            </div>
+      ctx.fillStyle = selectedBgColor;
+      ctx.font = "bold 20px 'Malgun Gothic', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("❄️ 겨울방학 안전 약속 표어 ❄️", canvas.width / 2, 95);
 
-            <div class="control-group">
-              <label for="size-select">3. 문구 크기 (3종류)</label>
-              <select id="size-select" onchange="updatePosterOptions()">
-                <option value="small" ${posterSize === "small" ? "selected" : ""}>작게</option>
-                <option value="medium" ${posterSize === "medium" ? "selected" : ""}>보통</option>
-                <option value="large" ${posterSize === "large" ? "selected" : ""}>크게</option>
-              </select>
-            </div>
+      // 아이콘 원형 배경
+      ctx.fillStyle = selectedAccentColor;
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, 200, 66, 0, Math.PI * 2);
+      ctx.fill();
 
-            <div class="control-group">
-              <label for="theme-select">4. 글자 박스 스타일</label>
-              <select id="theme-select" onchange="updatePosterOptions()">
-                <option value="light" ${posterTheme === "light" ? "selected" : ""}>밝은 반투명 박스</option>
-                <option value="dark" ${posterTheme === "dark" ? "selected" : ""}>어두운 반투명 박스</option>
-                <option value="plain" ${posterTheme === "plain" ? "selected" : ""}>박스 없이 글자만</option>
-              </select>
-            </div>
-          </div>
+      ctx.font = "74px sans-serif";
+      ctx.fillText(emojiVal, canvas.width / 2, 226);
 
-          <div class="control-group">
-            <label for="author-input">5. 학년 · 반 · 이름 (오른쪽 아래 작은 이름표)</label>
-            <input type="text" id="author-input" maxlength="20"
-              value="${escapeAttr(posterAuthorText)}"
-              placeholder="예: 3학년 2반 김안전"
-              oninput="updatePosterPreview()" />
-          </div>
+      // 표어 본문
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 32px 'Malgun Gothic', sans-serif";
+      const sloganLines = wrapCanvasText(ctx, sloganVal, 410);
+      let startY = sloganLines.length === 1 ? 345 : 325;
+      sloganLines.slice(0, 3).forEach((line, i) => {
+        ctx.fillText(line, canvas.width / 2, startY + i * 44);
+      });
 
-          <div class="control-group">
-            <label>6. 배경 디자인 선택 (1번 ~ 10번)</label>
-            <div class="bg-grid">
-              ${thumbsHtml}
-            </div>
-          </div>
-        </div>
+      // 구분선
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(90, 465);
+      ctx.lineTo(canvas.width - 90, 465);
+      ctx.stroke();
 
-        <!-- 저장될 포스터 캔버스 -->
-        <div class="preview-wrap">
-          <div id="poster-card" class="${sizeClass}">
-            <img id="poster-bg-img" src="${selectedBg}" alt="선택된 겨울 배경" />
-            <div class="poster-top-left">나의 겨울방학 안전약속</div>
+      // 다짐 문구
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 19px 'Malgun Gothic', sans-serif";
+      const subLines = wrapCanvasText(ctx, subVal, 410);
+      subLines.slice(0, 2).forEach((line, i) => {
+        ctx.fillText(line, canvas.width / 2, 505 + i * 28);
+      });
 
-            <div id="poster-lines-layer" class="${layoutClass}">
-              <div class="poster-line-box theme-${posterTheme}" id="poster-top-line">
-                ${escapeHtml(posterTopText || "빙판길엔 펭귄 걸음으로 조심조심!")}
-              </div>
-              <div class="poster-line-box theme-${posterTheme}" id="poster-bottom-line">
-                ${escapeHtml(posterBottomText || "난방기구 끄고 스마트폰 쉬어가며 놀아요!")}
-              </div>
-            </div>
+      // 하단 작성자 박스
+      ctx.fillStyle = selectedBgColor;
+      roundRect(ctx, 95, 568, 350, 48, 14);
+      ctx.fill();
 
-            <div class="poster-bottom-right" id="poster-author-tag">
-              ${escapeHtml(posterAuthorText || "3학년 O반 OOO")}
-            </div>
-          </div>
-        </div>
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 20px 'Malgun Gothic', sans-serif";
+      ctx.fillText(`지킴이 : ${nameVal}`, canvas.width / 2, 599);
+    }
 
-        <div class="action-row">
-          <button type="button" class="btn btn-success" onclick="downloadPosterImage()">
-            💾 안전 포스터(PNG)로 저장하기
-          </button>
-          <button type="button" class="btn btn-secondary" onclick="restartProgram()">
-            🔄 처음부터 다시 하기
-          </button>
-        </div>
-      </div>
-    `;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+    ["posterStudentName", "posterSloganInput", "posterSubInput", "posterEmojiSelect"].forEach(
+      (id) => {
+        document.getElementById(id).addEventListener("input", drawPosterCanvas);
+        document.getElementById(id).addEventListener("change", drawPosterCanvas);
+      }
+    );
 
-  function escapeAttr(str) {
-    return String(str).replace(/"/g, "&quot;");
-  }
-
-  // 배경 이미지 선택
-  function selectBg(fileName, idx) {
-    selectedBg = fileName;
-    const bgImg = document.getElementById("poster-bg-img");
-    if (bgImg) bgImg.src = fileName;
-
-    bgImages.forEach((_, i) => {
-      const el = document.getElementById(`thumb-${i}`);
-      if (el) el.classList.toggle("selected", i === idx);
+    document.querySelectorAll(".chip-btn").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("posterSloganInput").value = chip.dataset.slogan;
+        drawPosterCanvas();
+      });
     });
-  }
 
-  // 포스터 윗줄/아랫줄/이름표 실시간 반영
-  function updatePosterPreview() {
-    posterTopText = document.getElementById("top-line-input").value;
-    posterBottomText = document.getElementById("bottom-line-input").value;
-    posterAuthorText = document.getElementById("author-input").value;
-
-    document.getElementById("poster-top-line").textContent =
-      posterTopText.trim() || "빙판길엔 펭귄 걸음으로 조심조심!";
-    document.getElementById("poster-bottom-line").textContent =
-      posterBottomText.trim() || "난방기구 끄고 스마트폰 쉬어가며 놀아요!";
-    document.getElementById("poster-author-tag").textContent =
-      posterAuthorText.trim() || "3학년 O반 OOO";
-  }
-
-  // 포스터 배치·크기·스타일 즉시 적용
-  function updatePosterOptions() {
-    posterLayout = document.getElementById("layout-select").value;
-    posterSize = document.getElementById("size-select").value;
-    posterTheme = document.getElementById("theme-select").value;
-
-    const card = document.getElementById("poster-card");
-    card.classList.remove("size-small", "size-medium", "size-large");
-    card.classList.add(`size-${posterSize}`);
-
-    const linesLayer = document.getElementById("poster-lines-layer");
-    linesLayer.classList.remove("poster-lines-center", "poster-lines-split");
-    linesLayer.classList.add(posterLayout === "split" ? "poster-lines-split" : "poster-lines-center");
-
-    const topEl = document.getElementById("poster-top-line");
-    const bottomEl = document.getElementById("poster-bottom-line");
-    [topEl, bottomEl].forEach(el => {
-      el.classList.remove("theme-light", "theme-dark", "theme-plain");
-      el.classList.add(`theme-${posterTheme}`);
+    document.querySelectorAll("#themeSwatches .swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        document
+          .querySelectorAll("#themeSwatches .swatch")
+          .forEach((s) => s.classList.remove("active"));
+        sw.classList.add("active");
+        selectedBgColor = sw.dataset.bg;
+        selectedAccentColor = sw.dataset.accent;
+        drawPosterCanvas();
+      });
     });
-  }
 
-  // PNG 이미지 파일 다운로드
-  function downloadPosterImage() {
-    const target = document.getElementById("poster-card");
-    html2canvas(target, {
-      useCORS: true,
-      scale: 2
-    }).then(canvas => {
+    document.getElementById("backToStep3Btn").addEventListener("click", () => goToStep(3));
+
+    // PNG 저장 완료 시 부록 게임 버튼 등장
+    document.getElementById("downloadPosterBtn").addEventListener("click", () => {
+      drawPosterCanvas();
+      const canvas = document.getElementById("posterCanvas");
       const link = document.createElement("a");
-      link.download = "겨울방학_안전포스터.png";
+      link.download = "겨울방학_안전표어.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
-      fireConfetti();
-    }).catch(err => {
-      alert("이미지 저장 중 오류가 발생했습니다. GitHub Pages 등 웹 환경에서 실행 중인지 확인해 주세요.");
-      console.error(err);
+
+      state.posterSaved = true;
+      state.completedSteps[4] = true;
+      updateStepperUI();
+
+      const banner = document.getElementById("bonusUnlockBanner");
+      banner.classList.remove("hidden");
+      banner.scrollIntoView({ behavior: "smooth", block: "center" });
     });
-  }
 
-  // 처음부터 다시 시작
-  function restartProgram() {
-    if (!confirm("1단계부터 처음부터 다시 시작할까요?")) return;
-    clearWatchTimer();
-    currentStage = 0;
-    mode = "video";
-    currentQuizIdx = 0;
-    correctCount = 0;
-    watchedSecondsByStage[0] = 0;
-    watchedSecondsByStage[1] = 0;
-    watchedSecondsByStage[2] = 0;
-    stageUnlockedByWatch[0] = false;
-    stageUnlockedByWatch[1] = false;
-    stageUnlockedByWatch[2] = false;
-    renderVideoStage();
-  }
+    document.getElementById("launchBonusGameBtn").addEventListener("click", () => {
+      const gameSec = document.getElementById("bonusGameSection");
+      gameSec.classList.remove("hidden");
+      renderTop10();
+      drawIdleGameCanvas();
+      gameSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
-  // 초기 실행
-  renderVideoStage();
-</script>
+    document.getElementById("closeBonusGameBtn").addEventListener("click", () => {
+      stopGameLoop();
+      document.getElementById("bonusGameSection").classList.add("hidden");
+    });
 
+    /*************************************************************************
+     * 6. 부록 미니게임: ⛄ 부록: 위험한 눈싸움은 금지!
+     * - 왼쪽 무대 / 오른쪽 고정 교육 패널 (접기 없음, 상시 노출)
+     * - 0~30초 빙판 & 빙판 주의사항 패널
+     * - 20초마다 등장(5초 유지) 선물상자 -> 미끄럼 방지 신발 50초 지속(남은 시간 표기)
+     * - 1차 피격: 감기(속도 0.8배, 약 1.3초 짧은 무적, 감기 예방법 패널 전환)
+     * - 10초마다 등장(5초 유지) 감기약 -> 감기 회복
+     * - 2차 피격: 게임 오버 -> '다시 도전' 전까지 생존 시간 크게 표시 + 한쪽 TOP 10 기록
+     *************************************************************************/
+    const gameCanvas = document.getElementById("gameCanvas");
+    const gCtx = gameCanvas.getContext("2d");
+
+    const TOP10_STORAGE_KEY = "winter_safety_snowball_top10_v1";
+    let top10Records = [];
+
+    function loadTop10() {
+      try {
+        const raw = localStorage.getItem(TOP10_STORAGE_KEY);
+        top10Records = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        top10Records = [];
+      }
+    }
+
+    function saveTop10Record(sec) {
+      const val = Number(sec.toFixed(1));
+      if (val <= 0) return;
+      top10Records.push(val);
+      top10Records.sort((a, b) => b - a);
+      top10Records = top10Records.slice(0, 10);
+      try {
+        localStorage.setItem(TOP10_STORAGE_KEY, JSON.stringify(top10Records));
+      } catch (e) {}
+      renderTop10();
+    }
+
+    function renderTop10() {
+      const listEl = document.getElementById("top10List");
+      if (!listEl) return;
+      let html = "";
+      for (let i = 0; i < 10; i++) {
+        const score = top10Records[i];
+        const cls = i < 3 && score !== undefined ? "top-rank" : "";
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}위`;
+        html += `<li class="${cls}"><span>${medal}</span><span>${score !== undefined ? score.toFixed(1) + "초" : "-"}</span></li>`;
+      }
+      listEl.innerHTML = html;
+    }
+
+    const game = {
+      running: false,
+      gameOver: false,
+      elapsed: 0,
+      lastFrameTime: 0,
+      rafId: null,
+      player: {
+        x: 310,
+        y: 386,
+        vx: 0,
+        radius: 22
+      },
+      keys: { left: false, right: false },
+      pointerDir: 0,
+      snowballs: [],
+      spawnCooldown: 0,
+      // 아이템 (선물상자: 20초마다 5초 유지 / 감기약: 10초마다 5초 유지)
+      giftBox: null,
+      lastGiftCycle: 0,
+      medicine: null,
+      lastMedCycle: 0,
+      // 상태 이상 & 버프
+      bootsRemaining: 0, // 미끄럼 방지 신발 남은 시간 (최대 50초)
+      hasCold: false, // 1차 피격 감기 상태
+      invincibleRemaining: 0, // 피격 후 약 1.3초 짧은 무적
+      particles: []
+    };
+
+    function setEduPanelMode(mode) {
+      const card = document.getElementById("eduDynamicCard");
+      const title = document.getElementById("eduCardTitle");
+      const list = document.getElementById("eduCardList");
+
+      if (mode === "cold") {
+        card.className = "edu-card cold-mode";
+        title.textContent = "🤧 겨울철 감기 예방법";
+        list.innerHTML = `
+          <li><strong>1. 비누로 30초 손 씻기:</strong> 손바닥, 손등, 손가락 사이, 손톱 밑까지 꼼꼼히 씻어요.</li>
+          <li><strong>2. 기침 예절 지키기:</strong> 기침·재채기가 나올 땐 휴지나 옷소매로 입과 코를 가려요.</li>
+          <li><strong>3. 따뜻한 물 자주 마시기:</strong> 목이 건조하지 않게 수분을 충분히 보충해요.</li>
+          <li><strong>4. 실내 온·습도 유지 & 환기:</strong> 하루 2~3번 창문을 열어 신선한 공기로 바꿔 주세요.</li>
+        `;
+      } else {
+        card.className = "edu-card ice-mode";
+        title.textContent = "🧊 빙판길 안전 주의사항";
+        list.innerHTML = `
+          <li><strong>1. 주머니에서 손 빼기:</strong> 미끄러질 때 손을 짚어야 큰 부상을 막을 수 있어요.</li>
+          <li><strong>2. 보폭을 줄여 종종걸음:</strong> 평소보다 천천히, 발바닥 전체를 디디며 걸어요.</li>
+          <li><strong>3. 미끄럼 방지 신발 신기:</strong> 바닥 홈이 깊은 겨울 신발을 신으면 훨씬 안전해요.</li>
+          <li><strong>4. 얼음 눈덩이 던지지 않기:</strong> 딱딱하게 뭉친 눈이나 얼음은 절대 던지면 안 돼요.</li>
+        `;
+      }
+    }
+
+    function resetGame() {
+      game.running = true;
+      game.gameOver = false;
+      game.elapsed = 0;
+      game.lastFrameTime = performance.now();
+      game.player.x = gameCanvas.width / 2;
+      game.player.vx = 0;
+      game.snowballs = [];
+      game.spawnCooldown = 0.4;
+      game.giftBox = null;
+      game.lastGiftCycle = 0;
+      game.medicine = null;
+      game.lastMedCycle = 0;
+      game.bootsRemaining = 0;
+      game.hasCold = false;
+      game.invincibleRemaining = 0;
+      game.particles = [];
+
+      document.getElementById("gameOverlay").classList.add("hidden");
+      document.getElementById("bigSurvivalDisplay").classList.add("hidden");
+      document.getElementById("startOrRestartGameBtn").textContent = "🔄 다시 시작";
+      setEduPanelMode("ice");
+      updateGameHUD();
+    }
+
+    function stopGameLoop() {
+      game.running = false;
+      if (game.rafId) {
+        cancelAnimationFrame(game.rafId);
+        game.rafId = null;
+      }
+    }
+
+    function startGame() {
+      stopGameLoop();
+      resetGame();
+      game.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    function triggerGameOver() {
+      game.running = false;
+      game.gameOver = true;
+      saveTop10Record(game.elapsed);
+
+      const overlay = document.getElementById("gameOverlay");
+      const title = document.getElementById("overlayTitle");
+      const bigTime = document.getElementById("bigSurvivalDisplay");
+      const desc = document.getElementById("overlayDesc");
+      const actionBtn = document.getElementById("overlayActionBtn");
+
+      title.textContent = "💥 2차 피격! 게임 오버";
+      bigTime.textContent = `생존 시간 : ${game.elapsed.toFixed(1)}초`;
+      bigTime.classList.remove("hidden");
+      desc.innerHTML =
+        "딱딱한 얼음 눈덩이에 두 번 맞았어요!<br />빙판길 안전 수칙과 감기 예방법을 기억하고 다시 도전해 보세요.";
+      actionBtn.textContent = "🔄 다시 도전하기";
+      overlay.classList.remove("hidden");
+    }
+
+    function updateGameHUD() {
+      document.getElementById("hudTime").textContent = `${game.elapsed.toFixed(1)}초`;
+
+      const isIcePhase = game.elapsed < 30;
+      const groundEl = document.getElementById("hudGround");
+      if (game.bootsRemaining > 0) {
+        groundEl.textContent = "🥾 바닥: 미끄럼 방지 적용!";
+      } else if (isIcePhase) {
+        groundEl.textContent = "🧊 바닥: 빙판길 (미끄러움!)";
+      } else {
+        groundEl.textContent = "❄️ 바닥: 일반 눈길";
+      }
+
+      const statusEl = document.getElementById("hudStatus");
+      if (game.hasCold) {
+        statusEl.className = "hud-pill cold";
+        statusEl.textContent = "🤧 상태: 감기 걸림 (속도 0.8배)";
+      } else {
+        statusEl.className = "hud-pill";
+        statusEl.textContent = "❤️ 상태: 건강함";
+      }
+
+      const bootsEl = document.getElementById("hudBoots");
+      if (game.bootsRemaining > 0) {
+        bootsEl.classList.remove("hidden");
+        document.getElementById("hudBootsSec").textContent = `${Math.ceil(game.bootsRemaining)}초`;
+      } else {
+        bootsEl.classList.add("hidden");
+      }
+    }
+
+    function addBurstParticles(x, y, color) {
+      for (let i = 0; i < 12; i++) {
+        const ang = (Math.PI * 2 * i) / 12;
+        const spd = 60 + Math.random() * 110;
+        game.particles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0.45,
+          color
+        });
+      }
+    }
+
+    function gameLoop(now) {
+      if (!game.running) return;
+      const dt = Math.min(0.05, (now - game.lastFrameTime) / 1000);
+      game.lastFrameTime = now;
+
+      updateGame(dt);
+      renderGame();
+
+      if (game.running) {
+        game.rafId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function updateGame(dt) {
+      game.elapsed += dt;
+
+      // 버프 & 무적 타이머 감소
+      if (game.bootsRemaining > 0) {
+        game.bootsRemaining = Math.max(0, game.bootsRemaining - dt);
+      }
+      if (game.invincibleRemaining > 0) {
+        game.invincibleRemaining = Math.max(0, game.invincibleRemaining - dt);
+      }
+
+      // 20초마다 등장(5초 유지)하는 선물상자 (미끄럼 방지 신발)
+      const giftCycle = Math.floor(game.elapsed / 20);
+      if (giftCycle >= 1 && giftCycle > game.lastGiftCycle) {
+        game.lastGiftCycle = giftCycle;
+        game.giftBox = {
+          x: 60 + Math.random() * (gameCanvas.width - 120),
+          y: 382,
+          ttl: 5.0
+        };
+      }
+      if (game.giftBox) {
+        game.giftBox.ttl -= dt;
+        if (game.giftBox.ttl <= 0) {
+          game.giftBox = null;
+        } else if (Math.abs(game.player.x - game.giftBox.x) < 38) {
+          game.bootsRemaining = 50.0; // 미끄럼 방지 신발 50초 지속
+          addBurstParticles(game.giftBox.x, game.giftBox.y, "#22c55e");
+          game.giftBox = null;
+        }
+      }
+
+      // 10초마다 등장(5초 유지)하는 감기약
+      const medCycle = Math.floor(game.elapsed / 10);
+      if (medCycle >= 1 && medCycle > game.lastMedCycle) {
+        game.lastMedCycle = medCycle;
+        game.medicine = {
+          x: 60 + Math.random() * (gameCanvas.width - 120),
+          y: 382,
+          ttl: 5.0
+        };
+      }
+      if (game.medicine) {
+        game.medicine.ttl -= dt;
+        if (game.medicine.ttl <= 0) {
+          game.medicine = null;
+        } else if (Math.abs(game.player.x - game.medicine.x) < 38) {
+          if (game.hasCold) {
+            game.hasCold = false;
+            setEduPanelMode("ice");
+          }
+          addBurstParticles(game.medicine.x, game.medicine.y, "#f43f5e");
+          game.medicine = null;
+        }
+      }
+
+      // 플레이어 이동 물리 (0~30초 빙판 관성 / 미끄럼 방지 신발 착용 시 즉각 제어 / 감기 시 0.8배 속도)
+      let dir = 0;
+      if (game.keys.left || game.pointerDir < 0) dir -= 1;
+      if (game.keys.right || game.pointerDir > 0) dir += 1;
+
+      const baseMaxSpeed = 330;
+      const speedMult = game.hasCold ? 0.8 : 1.0;
+      const maxSpeed = baseMaxSpeed * speedMult;
+
+      const isSlipperyIce = game.elapsed < 30 && game.bootsRemaining <= 0;
+
+      if (isSlipperyIce) {
+        // 0~30초 빙판길: 미끄러지듯 가속·감속
+        const accel = 760 * speedMult;
+        const friction = 0.965;
+        if (dir !== 0) {
+          game.player.vx += dir * accel * dt;
+        } else {
+          game.player.vx *= Math.pow(friction, dt * 60);
+        }
+        if (game.player.vx > maxSpeed) game.player.vx = maxSpeed;
+        if (game.player.vx < -maxSpeed) game.player.vx = -maxSpeed;
+      } else {
+        // 일반 눈길 또는 미끄럼 방지 신발 착용 시 안정적 이동
+        game.player.vx = dir * maxSpeed;
+      }
+
+      game.player.x += game.player.vx * dt;
+      const minX = 28;
+      const maxX = gameCanvas.width - 28;
+      if (game.player.x < minX) {
+        game.player.x = minX;
+        game.player.vx = 0;
+      }
+      if (game.player.x > maxX) {
+        game.player.x = maxX;
+        game.player.vx = 0;
+      }
+
+      // 위험한 눈덩이 스폰 (시간이 지날수록 조금씩 빨라지고 촘촘해짐)
+      game.spawnCooldown -= dt;
+      if (game.spawnCooldown <= 0) {
+        const difficulty = Math.min(2.4, 1 + game.elapsed / 35);
+        const radius = 14 + Math.random() * 10;
+        const vy = (185 + Math.random() * 125) * difficulty;
+        const vx = (Math.random() - 0.5) * 90;
+        game.snowballs.push({
+          x: 25 + Math.random() * (gameCanvas.width - 50),
+          y: -25,
+          vx,
+          vy,
+          radius,
+          isIceRock: Math.random() < 0.45
+        });
+        game.spawnCooldown = Math.max(0.24, 0.72 / difficulty);
+      }
+
+      // 눈덩이 이동 & 충돌 판정
+      for (let i = game.snowballs.length - 1; i >= 0; i--) {
+        const sb = game.snowballs[i];
+        sb.x += sb.vx * dt;
+        sb.y += sb.vy * dt;
+
+        if (sb.x < sb.radius || sb.x > gameCanvas.width - sb.radius) {
+          sb.vx *= -1;
+        }
+
+        const dx = sb.x - game.player.x;
+        const dy = sb.y - game.player.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < sb.radius + game.player.radius - 4) {
+          game.snowballs.splice(i, 1);
+
+          if (game.invincibleRemaining <= 0) {
+            if (!game.hasCold) {
+              // 1차 피격: 감기 걸림 + 속도 0.8배 + 약 1.3초 짧은 무적 + 감기 예방법 패널 전환
+              game.hasCold = true;
+              game.invincibleRemaining = 1.3;
+              setEduPanelMode("cold");
+              addBurstParticles(game.player.x, game.player.y, "#ef4444");
+            } else {
+              // 2차 피격: 게임 오버
+              addBurstParticles(game.player.x, game.player.y, "#dc2626");
+              updateGameHUD();
+              renderGame();
+              triggerGameOver();
+              return;
+            }
+          }
+          continue;
+        }
+
+        if (sb.y > gameCanvas.height + 40) {
+          game.snowballs.splice(i, 1);
+        }
+      }
+
+      // 파티클 업데이트
+      for (let i = game.particles.length - 1; i >= 0; i--) {
+        const p = game.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) game.particles.splice(i, 1);
+      }
+
+      updateGameHUD();
+    }
+
+    function renderGame() {
+      const w = gameCanvas.width;
+      const h = gameCanvas.height;
+
+      // 하늘 배경
+      const skyGrad = gCtx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, "#bae6fd");
+      skyGrad.addColorStop(1, "#f0f9ff");
+      gCtx.fillStyle = skyGrad;
+      gCtx.fillRect(0, 0, w, h);
+
+      // 배경 눈사람 & 소나무 실루엣
+      gCtx.font = "38px sans-serif";
+      gCtx.textAlign = "center";
+      gCtx.fillText("🌲", 65, 392);
+      gCtx.fillText("🌲", w - 65, 392);
+
+      // 바닥 (0~30초 빙판길 강조 / 이후 일반 눈길)
+      const isIcePhase = game.elapsed < 30;
+      gCtx.fillStyle = isIcePhase ? "#7dd3fc" : "#ffffff";
+      gCtx.fillRect(0, 405, w, 35);
+
+      if (isIcePhase) {
+        // 빙판 반짝이 사선
+        gCtx.strokeStyle = "rgba(255,255,255,0.75)";
+        gCtx.lineWidth = 3;
+        for (let x = 20; x < w; x += 65) {
+          gCtx.beginPath();
+          gCtx.moveTo(x, 434);
+          gCtx.lineTo(x + 22, 410);
+          gCtx.stroke();
+        }
+        gCtx.fillStyle = "#0369a1";
+        gCtx.font = "bold 13px 'Malgun Gothic', sans-serif";
+        gCtx.fillText(
+          `🧊 빙판길 구간 (${Math.max(0, Math.ceil(30 - game.elapsed))}초 남음) - 미끄러움 주의!`,
+          w / 2,
+          427
+        );
+      } else {
+        gCtx.fillStyle = "#475569";
+        gCtx.font = "bold 13px 'Malgun Gothic', sans-serif";
+        gCtx.fillText("❄️ 일반 눈길 구간 - 방심하지 말고 얼음 눈덩이를 피하세요!", w / 2, 427);
+      }
+
+      // 아이템: 선물상자 🎁 (미끄럼 방지 신발)
+      if (game.giftBox) {
+        gCtx.font = "34px sans-serif";
+        gCtx.fillText("🎁", game.giftBox.x, game.giftBox.y + 8);
+        gCtx.fillStyle = "#15803d";
+        gCtx.font = "bold 12px 'Malgun Gothic', sans-serif";
+        gCtx.fillText(`신발 (${game.giftBox.ttl.toFixed(1)}s)`, game.giftBox.x, game.giftBox.y - 22);
+      }
+
+      // 아이템: 감기약 💊
+      if (game.medicine) {
+        gCtx.font = "34px sans-serif";
+        gCtx.fillText("💊", game.medicine.x, game.medicine.y + 8);
+        gCtx.fillStyle = "#be123c";
+        gCtx.font = "bold 12px 'Malgun Gothic', sans-serif";
+        gCtx.fillText(`감기약 (${game.medicine.ttl.toFixed(1)}s)`, game.medicine.x, game.medicine.y - 22);
+      }
+
+      // 플레이어 캐릭터 (짧은 무적 중 깜빡임)
+      const blinkHide =
+        game.invincibleRemaining > 0 && Math.floor(game.invincibleRemaining * 14) % 2 === 0;
+      if (!blinkHide) {
+        gCtx.font = "42px sans-serif";
+        const charEmoji = game.hasCold ? "🤧" : "🧒";
+        gCtx.fillText(charEmoji, game.player.x, game.player.y + 14);
+
+        if (game.bootsRemaining > 0) {
+          gCtx.font = "20px sans-serif";
+          gCtx.fillText("🥾", game.player.x + 22, game.player.y + 18);
+        }
+      }
+
+      // 날아오는 위험한 얼음·돌 눈덩이
+      game.snowballs.forEach((sb) => {
+        gCtx.beginPath();
+        gCtx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2);
+        gCtx.fillStyle = sb.isIceRock ? "#38bdf8" : "#ffffff";
+        gCtx.fill();
+        gCtx.lineWidth = 2.5;
+        gCtx.strokeStyle = sb.isIceRock ? "#0284c7" : "#94a3b8";
+        gCtx.stroke();
+
+        // 위험 표시 (얼음/돌 핵)
+        gCtx.fillStyle = sb.isIceRock ? "#e0f2fe" : "#64748b";
+        gCtx.beginPath();
+        gCtx.arc(sb.x - sb.radius * 0.25, sb.y - sb.radius * 0.2, sb.radius * 0.28, 0, Math.PI * 2);
+        gCtx.fill();
+      });
+
+      // 파티클
+      game.particles.forEach((p) => {
+        gCtx.fillStyle = p.color;
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        gCtx.fill();
+      });
+    }
+
+    function drawIdleGameCanvas() {
+      game.elapsed = 0;
+      game.player.x = gameCanvas.width / 2;
+      game.snowballs = [];
+      game.giftBox = null;
+      game.medicine = null;
+      renderGame();
+    }
+
+    // 키보드 & 마우스/터치 조작
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        game.keys.left = true;
+      }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        game.keys.right = true;
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        game.keys.left = false;
+      }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        game.keys.right = false;
+      }
+    });
+
+    gameCanvas.addEventListener("pointerdown", (e) => {
+      const rect = gameCanvas.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      game.pointerDir = relX < rect.width / 2 ? -1 : 1;
+    });
+
+    window.addEventListener("pointerup", () => {
+      game.pointerDir = 0;
+    });
+
+    document.getElementById("startOrRestartGameBtn").addEventListener("click", startGame);
+    document.getElementById("overlayActionBtn").addEventListener("click", startGame);
+
+    /*************************************************************************
+     * 7. 초기 실행
+     *************************************************************************/
+    loadTop10();
+    renderTop10();
+    updateStepperUI();
+    renderLearningStage(1);
+    drawPosterCanvas();
+  </script>
 </body>
 </html>
