@@ -947,6 +947,7 @@
       width: 100%;
       height: auto;
       touch-action: none;
+      cursor: crosshair;
     }
 
     .game-overlay-screen {
@@ -1198,8 +1199,8 @@
         <span class="mode-choice-sub">하늘에서 떨어지는 눈덩이를 좌우로 이동하며 피하는 방식</span>
       </button>
       <button type="button" class="mode-choice-btn" id="mode-btn-2" onclick="selectBonusGameType(2)">
-        🏓 유형 2: 바운드 눈 피하기 (사방 튕김·단계별 증가)
-        <span class="mode-choice-sub">우측 고정 안내판 제외 무대 사방에서 눈이 튀어나와 벽에 튕기고 단계마다 개수가 늘어요!</span>
+        🏓 유형 2: 바운드 눈 피하기 (전체 빙판·전방향 이동)
+        <span class="mode-choice-sub">우측 고정 안내판 제외 무대 전체 빙판에서 상하좌우 이동·사방 튕김·단계별 개수 증가!</span>
       </button>
     </div>
 
@@ -1220,7 +1221,7 @@
           <div id="game-overlay" class="game-overlay-screen">
             <div id="game-overlay-title" style="font-size:1.4rem; font-weight:900;">⛄ 위험한 눈싸움은 금지!</div>
             <div id="game-big-time" class="big-survival-text hidden">0.0초</div>
-            <p id="game-overlay-desc" style="font-size:0.92rem; max-width:410px; line-height:1.5;">
+            <p id="game-overlay-desc" style="font-size:0.92rem; max-width:420px; line-height:1.5;">
               딱딱한 눈덩이를 피하세요!<br />
               🎁 선물상자(20초마다 5초 유지) → 미끄럼 방지 신발 50초!<br />
               1차 피격 감기(0.8배속·짧은 무적) → 💊 감기약(10초마다 5초 유지)으로 회복!
@@ -1232,7 +1233,7 @@
         </div>
 
         <div class="game-ctrl-hint">
-          <span>🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (화면 좌·우 터치/클릭 가능)</span>
+          <span id="game-ctrl-text">🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (터치/클릭 가능)</span>
           <span id="game-type-caption">현재: 유형 1 (위에서 내려오는 눈 피하기)</span>
         </div>
       </div>
@@ -1298,10 +1299,6 @@
   }
 
   // 2. 3개 단계별 영상 및 10문제(안전 8문제 + 넌센스 2문제)
-  // - 1단계 넌센스 교체: '썰렁해', '무뚝뚝'
-  // - 2단계 넌센스 유지: '일어난사람', '김치'
-  // - 3단계 넌센스 교체: '허수', '냉방중학교'
-  // - 넌센스는 주관식 우선 입력 + '힌트 보기' 클릭 시 4지선다 객관식 전환
   const stages = [
     {
       badge: "1단계 영상 학습",
@@ -1585,9 +1582,9 @@
   ];
 
   // 상태 변수
-  let currentStage = 0;       // 0, 1, 2: 영상+퀴즈 / 3: 포스터 만들기
-  let highestReachedStage = 0; // 지나간 단계 유지용
-  let mode = "video";         // "video" | "quiz" | "result"
+  let currentStage = 0;
+  let highestReachedStage = 0;
+  let mode = "video";
   let currentQuizIdx = 0;
   let correctCount = 0;
   let quizAnswered = false;
@@ -1598,14 +1595,12 @@
   let isMaster = false;
   let posterSavedOnce = false;
 
-  const PASS_SCORE = 8; // 10문제 중 8문제 이상 통과
+  const PASS_SCORE = 8;
 
-  // 단계별 시청 시간 누적(초) 및 잠금 해제 여부
   const watchedSecondsByStage = [0, 0, 0];
   const stageUnlockedByWatch = [false, false, false];
   const REQUIRED_WATCH_RATIO = 0.8;
 
-  // YouTube IFrame Player 관련
   let ytPlayer = null;
   let ytApiReady = false;
   let watchTimerId = null;
@@ -1616,13 +1611,12 @@
   let posterTopText = "";
   let posterBottomText = "";
   let posterAuthorText = "";
-  let posterLayout = "center"; // "center" | "split"
-  let posterSize = "medium";   // "small" | "medium" | "large"
-  let posterTheme = "light";   // "light" | "dark" | "plain"
+  let posterLayout = "center";
+  let posterSize = "medium";
+  let posterTheme = "light";
 
   const appContent = document.getElementById("app-content");
 
-  // YouTube IFrame API 로드
   (function loadYouTubeAPI() {
     const tag = document.createElement("script");
     tag.src = "https://www.youtube.com/iframe_api";
@@ -1641,7 +1635,6 @@
    *************************************************************************/
   function handleMasterButtonClick() {
     if (isMaster) {
-      // 비밀번호 재입력 없이 즉시 다시 잠금 (지나간 단계/달성 기록은 유지)
       isMaster = false;
       updateMasterUI();
       refreshCurrentViewAfterMasterChange();
@@ -2419,7 +2412,6 @@
         revealBonusLauncherAfterSave();
       }).catch(err => {
         console.error(err);
-        // 로컬 파일 미리보기 환경 등 CORS 제한 시에도 부록 게임 버튼은 열어줌
         alert("이미지 파일 다운로드는 웹 서버(GitHub Pages 등)에서 원활히 동작합니다. 부록 미니게임 버튼을 바로 열어드릴게요!");
         revealBonusLauncherAfterSave();
       });
@@ -2452,19 +2444,15 @@
 
   /*************************************************************************
    * 5. 부록 미니게임: ⛄ 부록: 위험한 눈싸움은 금지!
-   * - 유형 1: 위에서 내려오는 눈 피하기
-   * - 유형 2: 바운드 눈 피하기 (우측 고정 안내판 제외 무대 사방에서 눈이 튀어나와
-   *           벽에 닿으면 튕기고, 단계별로 개수가 늘어남)
-   * - 공통 규칙:
-   *   1) 0~30초 빙판길 물리 (미끄럼 방지 신발 착용 시 제어 안정)
-   *   2) 20초마다(5초 유지) 선물상자 🎁 -> 미끄럼 방지 신발 50초 지속 및 타이머
-   *   3) 1차 피격 감기: 이동속도 0.8배, 짧은 무적(1.3초), 우측 고정 교육 패널 감기 예방법 전환
-   *   4) 10초마다(5초 유지) 감기약 💊 -> 감기 회복
-   *   5) 2차 피격 게임 오버: '다시 도전' 전까지 생존 시간 크게 표시 + 한쪽 TOP 10 기록
+   * - 유형 1: 위에서 내려오는 눈 피하기 (좌우 이동)
+   * - 유형 2: 바운드 눈 피하기
+   *   · 우측 고정 교육 안내판 제외 게임 무대 전체가 빙판길(0~30초)
+   *   · 캐릭터가 바닥이 아니라 무대 전체(상하좌우)를 자유롭게 이동
+   *   · 사방에서 눈이 튀어나와 벽에 닿으면 튕기고, 단계별로 개수가 늘어남
    *************************************************************************/
   const gameCanvas = document.getElementById("bonus-game-canvas");
   const gCtx = gameCanvas.getContext("2d");
-  const TOP10_KEY = "winter_safety_snowfight_top10_v2";
+  const TOP10_KEY = "winter_safety_snowfight_top10_v3";
   let top10Scores = [];
 
   function loadGameTop10() {
@@ -2502,7 +2490,7 @@
   }
 
   const bGame = {
-    gameType: 1, // 1: 위에서 내려오는 눈 피하기, 2: 바운드 눈 피하기
+    gameType: 1, // 1: 위에서 내려오는 눈 피하기, 2: 바운드 눈 피하기(전체 빙판·전방향 이동)
     running: false,
     gameOver: false,
     elapsed: 0,
@@ -2510,41 +2498,51 @@
     rafId: null,
     player: {
       x: 300,
-      y: 368,
+      y: 355,
       vx: 0,
-      radius: 20
+      vy: 0,
+      radius: 19
     },
-    keys: { left: false, right: false },
-    pointerDir: 0,
+    keys: { left: false, right: false, up: false, down: false },
+    pointerTarget: null, // 유형 2에서 마우스/터치 목표 좌표 { x, y }
+    pointerDirX: 0,      // 유형 1에서 좌우 터치/클릭 방향
     snowballs: [],
     fallSpawnTimer: 0,
-    giftItem: null,      // { x, y, ttl } - 20초마다 등장, 5초 유지
+    giftItem: null,
     lastGiftTrigger: 0,
-    medItem: null,       // { x, y, ttl } - 10초마다 등장, 5초 유지
+    medItem: null,
     lastMedTrigger: 0,
-    bootsLeft: 0,        // 미끄럼 방지 신발 남은 시간 (50초)
-    hasCold: false,      // 1차 피격 감기 상태
-    invulnLeft: 0,       // 짧은 무적 시간 (1.3초)
+    bootsLeft: 0,
+    hasCold: false,
+    invulnLeft: 0,
     particles: []
   };
 
   function getBounceStageInfo(elapsedSec) {
-    // 10초마다 단계 상승 (1단계~)
+    // 10초마다 단계 상승 (1단계, 2단계, 3단계...)
     const stageNum = Math.floor(elapsedSec / 10) + 1;
-    // 단계가 올라갈수록 화면 무대 위 동시 바운드 눈 개수가 늘어남
-    const targetCount = Math.min(18, 3 + (stageNum - 1) * 2);
+    // 단계가 올라갈수록 무대 위 바운드 눈 개수가 늘어남
+    const targetCount = Math.min(20, 3 + (stageNum - 1) * 2);
     return { stageNum, targetCount };
+  }
+
+  function updateControlCaptionByType() {
+    const ctrlText = document.getElementById("game-ctrl-text");
+    const caption = document.getElementById("game-type-caption");
+    if (bGame.gameType === 1) {
+      ctrlText.innerHTML = "🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (좌·우 클릭/터치 가능)";
+      caption.textContent = "현재: 유형 1 (위에서 내려오는 눈 피하기)";
+    } else {
+      ctrlText.innerHTML = "🎮 조작: <strong>↑ ↓ ← →</strong> 또는 <strong>W A S D</strong> (마우스/터치 이동 가능)";
+      caption.textContent = "현재: 유형 2 (전체 빙판 · 전방향 이동 · 바운드 눈)";
+    }
   }
 
   function selectBonusGameType(typeNum) {
     bGame.gameType = typeNum;
     document.getElementById("mode-btn-1").classList.toggle("active", typeNum === 1);
     document.getElementById("mode-btn-2").classList.toggle("active", typeNum === 2);
-
-    const caption = document.getElementById("game-type-caption");
-    caption.textContent = typeNum === 1
-      ? "현재: 유형 1 (위에서 내려오는 눈 피하기)"
-      : "현재: 유형 2 (바운드 눈 피하기 · 단계별 개수 증가)";
+    updateControlCaptionByType();
 
     if (bGame.running) {
       startBonusGame();
@@ -2558,6 +2556,7 @@
     sec.classList.remove("hidden");
     loadGameTop10();
     renderGameTop10();
+    updateControlCaptionByType();
     prepareIdleGameScreen();
     sec.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -2603,44 +2602,43 @@
 
   function spawnBouncingSnowball(fromEdge = true) {
     const w = gameCanvas.width;
-    const h = gameCanvas.height - 34; // 바닥 눈/빙판 윗부분까지 무대
-    const radius = 13 + Math.random() * 6;
-    const stageSpeedScale = 1 + Math.min(1.2, bGame.elapsed * 0.015);
-    const speed = (135 + Math.random() * 75) * stageSpeedScale;
+    const h = gameCanvas.height;
+    const radius = 13 + Math.random() * 5;
+    const stageSpeedScale = 1 + Math.min(1.15, bGame.elapsed * 0.015);
+    const speed = (130 + Math.random() * 75) * stageSpeedScale;
 
     let x, y, angle;
     if (fromEdge) {
-      // 사방(위, 왼쪽, 오른쪽, 바닥 위쪽)에서 튀어나오도록 배치
+      // 무대 사방(상·하·좌·우) 가장자리에서 안쪽으로 튀어나오도록 배치
       const side = Math.floor(Math.random() * 4);
       if (side === 0) {
-        // 위쪽
+        // 위쪽 가장자리
         x = radius + Math.random() * (w - radius * 2);
         y = radius + 2;
-        angle = Math.PI * 0.18 + Math.random() * (Math.PI * 0.64);
+        angle = Math.PI * 0.2 + Math.random() * (Math.PI * 0.6);
       } else if (side === 1) {
-        // 왼쪽
+        // 아래쪽 가장자리
+        x = radius + Math.random() * (w - radius * 2);
+        y = h - radius - 2;
+        angle = -Math.PI * 0.8 + Math.random() * (Math.PI * 0.6);
+      } else if (side === 2) {
+        // 왼쪽 가장자리
         x = radius + 2;
         y = radius + Math.random() * (h - radius * 2);
         angle = -Math.PI * 0.35 + Math.random() * (Math.PI * 0.7);
-      } else if (side === 2) {
-        // 오른쪽
+      } else {
+        // 오른쪽 가장자리
         x = w - radius - 2;
         y = radius + Math.random() * (h - radius * 2);
         angle = Math.PI * 0.65 + Math.random() * (Math.PI * 0.7);
-      } else {
-        // 바닥 쪽에서 위로 튀어오름
-        x = radius + Math.random() * (w - radius * 2);
-        y = h - radius - 2;
-        angle = -Math.PI * 0.82 + Math.random() * (Math.PI * 0.64);
       }
     } else {
-      x = 50 + Math.random() * (w - 100);
-      y = 40 + Math.random() * 140;
+      x = 70 + Math.random() * (w - 140);
+      y = 60 + Math.random() * (h - 140);
       angle = Math.random() * Math.PI * 2;
     }
 
-    // 거의 수평으로만 움직이는 눈덩이 방지
-    if (Math.abs(Math.sin(angle)) < 0.25) {
+    if (Math.abs(Math.sin(angle)) < 0.22) {
       angle += angle >= 0 ? 0.35 : -0.35;
     }
 
@@ -2654,11 +2652,19 @@
     });
   }
 
+  function resetPlayerPositionByType() {
+    bGame.player.x = gameCanvas.width / 2;
+    bGame.player.y = bGame.gameType === 2 ? gameCanvas.height / 2 : gameCanvas.height - 54;
+    bGame.player.vx = 0;
+    bGame.player.vy = 0;
+    bGame.pointerTarget = null;
+    bGame.pointerDirX = 0;
+  }
+
   function prepareIdleGameScreen() {
     bGame.elapsed = 0;
     bGame.gameOver = false;
-    bGame.player.x = gameCanvas.width / 2;
-    bGame.player.vx = 0;
+    resetPlayerPositionByType();
     bGame.snowballs = [];
     bGame.giftItem = null;
     bGame.medItem = null;
@@ -2677,8 +2683,7 @@
     bGame.gameOver = false;
     bGame.elapsed = 0;
     bGame.lastTs = performance.now();
-    bGame.player.x = gameCanvas.width / 2;
-    bGame.player.vx = 0;
+    resetPlayerPositionByType();
     bGame.snowballs = [];
     bGame.fallSpawnTimer = 0.35;
     bGame.giftItem = null;
@@ -2709,6 +2714,7 @@
   function triggerBonusGameOver() {
     stopBonusGameLoop();
     bGame.gameOver = true;
+    bGame.pointerTarget = null;
     recordGameTop10(bGame.elapsed);
 
     const overlay = document.getElementById("game-overlay");
@@ -2744,7 +2750,9 @@
       groundEl.textContent = "🥾 미끄럼 방지 적용!";
     } else if (bGame.elapsed < 30) {
       groundEl.className = "hud-tag ice";
-      groundEl.textContent = `🧊 빙판길 (${Math.max(0, Math.ceil(30 - bGame.elapsed))}초)`;
+      groundEl.textContent = bGame.gameType === 2
+        ? `🧊 전체 빙판 (${Math.max(0, Math.ceil(30 - bGame.elapsed))}초)`
+        : `🧊 0~30초 빙판 (${Math.max(0, Math.ceil(30 - bGame.elapsed))}초)`;
     } else {
       groundEl.className = "hud-tag";
       groundEl.textContent = "❄️ 일반 눈길";
@@ -2801,18 +2809,33 @@
     if (bGame.invulnLeft > 0) return;
 
     if (!bGame.hasCold) {
-      // 1차 피격: 감기 걸림 + 속도 0.8배 + 짧은 무적(1.3초) + 우측 고정 교육 패널 감기 예방법 전환
       bGame.hasCold = true;
       bGame.invulnLeft = 1.3;
       setGameEduPanel("cold");
       spawnGameBurst(bGame.player.x, bGame.player.y, "#ef4444");
     } else {
-      // 2차 피격: 게임 오버
       spawnGameBurst(bGame.player.x, bGame.player.y, "#dc2626");
       updateBonusGameHUD();
       renderBonusGame();
       triggerBonusGameOver();
     }
+  }
+
+  function randomItemPos() {
+    const w = gameCanvas.width;
+    const h = gameCanvas.height;
+    if (bGame.gameType === 2) {
+      return {
+        x: 60 + Math.random() * (w - 120),
+        y: 60 + Math.random() * (h - 120),
+        ttl: 5.0
+      };
+    }
+    return {
+      x: 55 + Math.random() * (w - 110),
+      y: h - 55,
+      ttl: 5.0
+    };
   }
 
   function updateBonusGame(dt) {
@@ -2825,42 +2848,36 @@
       bGame.invulnLeft = Math.max(0, bGame.invulnLeft - dt);
     }
 
-    // 20초마다 등장(5초 유지)하는 선물상자 -> 미끄럼 방지 신발 50초 지속
+    // 20초마다 등장(5초 유지) 선물상자 -> 미끄럼 방지 신발 50초
     const giftCycle = Math.floor(bGame.elapsed / 20);
     if (giftCycle >= 1 && giftCycle > bGame.lastGiftTrigger) {
       bGame.lastGiftTrigger = giftCycle;
-      bGame.giftItem = {
-        x: 55 + Math.random() * (gameCanvas.width - 110),
-        y: 365,
-        ttl: 5.0
-      };
+      const pos = randomItemPos();
+      bGame.giftItem = pos;
     }
     if (bGame.giftItem) {
       bGame.giftItem.ttl -= dt;
       if (bGame.giftItem.ttl <= 0) {
         bGame.giftItem = null;
-      } else if (Math.abs(bGame.player.x - bGame.giftItem.x) < 36) {
+      } else if (Math.hypot(bGame.player.x - bGame.giftItem.x, bGame.player.y - bGame.giftItem.y) < 38) {
         bGame.bootsLeft = 50.0;
         spawnGameBurst(bGame.giftItem.x, bGame.giftItem.y, "#16a34a");
         bGame.giftItem = null;
       }
     }
 
-    // 10초마다 등장(5초 유지)하는 감기약 -> 감기 회복
+    // 10초마다 등장(5초 유지) 감기약 -> 감기 회복
     const medCycle = Math.floor(bGame.elapsed / 10);
     if (medCycle >= 1 && medCycle > bGame.lastMedTrigger) {
       bGame.lastMedTrigger = medCycle;
-      bGame.medItem = {
-        x: 55 + Math.random() * (gameCanvas.width - 110),
-        y: 365,
-        ttl: 5.0
-      };
+      const pos = randomItemPos();
+      bGame.medItem = pos;
     }
     if (bGame.medItem) {
       bGame.medItem.ttl -= dt;
       if (bGame.medItem.ttl <= 0) {
         bGame.medItem = null;
-      } else if (Math.abs(bGame.player.x - bGame.medItem.x) < 36) {
+      } else if (Math.hypot(bGame.player.x - bGame.medItem.x, bGame.player.y - bGame.medItem.y) < 38) {
         if (bGame.hasCold) {
           bGame.hasCold = false;
           setGameEduPanel("ice");
@@ -2870,44 +2887,97 @@
       }
     }
 
-    // 플레이어 이동 (0~30초 빙판길 미끄럼 물리 / 신발 착용 시 안정 / 감기 시 0.8배 속도)
-    let dir = 0;
-    if (bGame.keys.left || bGame.pointerDir < 0) dir -= 1;
-    if (bGame.keys.right || bGame.pointerDir > 0) dir += 1;
-
+    // 이동 입력 계산
     const speedFactor = bGame.hasCold ? 0.8 : 1.0;
-    const maxSpeed = 325 * speedFactor;
+    const maxSpeed = 315 * speedFactor;
     const isSlipperyIce = bGame.elapsed < 30 && bGame.bootsLeft <= 0;
 
+    let moveX = 0;
+    let moveY = 0;
+
+    if (bGame.keys.left) moveX -= 1;
+    if (bGame.keys.right) moveX += 1;
+
+    if (bGame.gameType === 2) {
+      if (bGame.keys.up) moveY -= 1;
+      if (bGame.keys.down) moveY += 1;
+
+      if (moveX === 0 && moveY === 0 && bGame.pointerTarget) {
+        const dx = bGame.pointerTarget.x - bGame.player.x;
+        const dy = bGame.pointerTarget.y - bGame.player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 6) {
+          moveX = dx / dist;
+          moveY = dy / dist;
+        }
+      } else if (moveX !== 0 || moveY !== 0) {
+        const len = Math.hypot(moveX, moveY);
+        moveX /= len;
+        moveY /= len;
+      }
+    } else {
+      if (moveX === 0 && bGame.pointerDirX !== 0) {
+        moveX = bGame.pointerDirX;
+      }
+    }
+
     if (isSlipperyIce) {
-      const accel = 740 * speedFactor;
+      const accel = 720 * speedFactor;
       const friction = 0.965;
-      if (dir !== 0) {
-        bGame.player.vx += dir * accel * dt;
+      if (moveX !== 0) {
+        bGame.player.vx += moveX * accel * dt;
       } else {
         bGame.player.vx *= Math.pow(friction, dt * 60);
       }
-      if (bGame.player.vx > maxSpeed) bGame.player.vx = maxSpeed;
-      if (bGame.player.vx < -maxSpeed) bGame.player.vx = -maxSpeed;
+
+      if (bGame.gameType === 2) {
+        if (moveY !== 0) {
+          bGame.player.vy += moveY * accel * dt;
+        } else {
+          bGame.player.vy *= Math.pow(friction, dt * 60);
+        }
+      } else {
+        bGame.player.vy = 0;
+      }
+
+      const curSpeed = Math.hypot(bGame.player.vx, bGame.player.vy);
+      if (curSpeed > maxSpeed) {
+        bGame.player.vx = (bGame.player.vx / curSpeed) * maxSpeed;
+        bGame.player.vy = (bGame.player.vy / curSpeed) * maxSpeed;
+      }
     } else {
-      bGame.player.vx = dir * maxSpeed;
+      bGame.player.vx = moveX * maxSpeed;
+      bGame.player.vy = bGame.gameType === 2 ? moveY * maxSpeed : 0;
     }
 
     bGame.player.x += bGame.player.vx * dt;
-    const minX = 26;
-    const maxX = gameCanvas.width - 26;
-    if (bGame.player.x < minX) {
-      bGame.player.x = minX;
-      bGame.player.vx = 0;
+    bGame.player.y += bGame.player.vy * dt;
+
+    const padX = 24;
+    const padY = 24;
+    if (bGame.player.x < padX) {
+      bGame.player.x = padX;
+      if (bGame.player.vx < 0) bGame.player.vx = 0;
     }
-    if (bGame.player.x > maxX) {
-      bGame.player.x = maxX;
-      bGame.player.vx = 0;
+    if (bGame.player.x > gameCanvas.width - padX) {
+      bGame.player.x = gameCanvas.width - padX;
+      if (bGame.player.vx > 0) bGame.player.vx = 0;
     }
 
-    // 눈덩이 업데이트 (유형 1: 위에서 낙하 / 유형 2: 사방에서 튀어나와 벽에 닿으면 튕기고 단계별 증가)
-    const floorTopY = gameCanvas.height - 34;
+    if (bGame.gameType === 2) {
+      if (bGame.player.y < padY) {
+        bGame.player.y = padY;
+        if (bGame.player.vy < 0) bGame.player.vy = 0;
+      }
+      if (bGame.player.y > gameCanvas.height - padY) {
+        bGame.player.y = gameCanvas.height - padY;
+        if (bGame.player.vy > 0) bGame.player.vy = 0;
+      }
+    } else {
+      bGame.player.y = gameCanvas.height - 54;
+    }
 
+    // 눈덩이 업데이트
     if (bGame.gameType === 1) {
       bGame.fallSpawnTimer -= dt;
       if (bGame.fallSpawnTimer <= 0) {
@@ -2948,7 +3018,7 @@
         }
       }
     } else {
-      // 유형 2: 단계별 개수가 늘어나며 벽에 닿으면 튕김
+      // 유형 2: 단계별 개수가 늘어나며 사방 벽에 닿으면 튕김
       const info = getBounceStageInfo(bGame.elapsed);
       while (bGame.snowballs.length < info.targetCount) {
         spawnBouncingSnowball(true);
@@ -2959,7 +3029,6 @@
         sb.x += sb.vx * dt;
         sb.y += sb.vy * dt;
 
-        // 좌우 벽 반사
         if (sb.x - sb.radius < 0) {
           sb.x = sb.radius;
           sb.vx = Math.abs(sb.vx);
@@ -2968,15 +3037,11 @@
           sb.vx = -Math.abs(sb.vx);
         }
 
-        // 상단 벽 반사
         if (sb.y - sb.radius < 0) {
           sb.y = sb.radius;
           sb.vy = Math.abs(sb.vy);
-        }
-
-        // 바닥 눈/빙판 위 경계 반사
-        if (sb.y + sb.radius > floorTopY) {
-          sb.y = floorTopY - sb.radius;
+        } else if (sb.y + sb.radius > gameCanvas.height) {
+          sb.y = gameCanvas.height - sb.radius;
           sb.vy = -Math.abs(sb.vy);
         }
 
@@ -3002,69 +3067,115 @@
   function renderBonusGame() {
     const w = gameCanvas.width;
     const h = gameCanvas.height;
-    const floorTopY = h - 34;
-
-    const grad = gCtx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, "#bae6fd");
-    grad.addColorStop(1, "#f0f9ff");
-    gCtx.fillStyle = grad;
-    gCtx.fillRect(0, 0, w, h);
-
-    // 배경 나무
-    gCtx.font = "34px sans-serif";
-    gCtx.textAlign = "center";
-    gCtx.fillText("🌲", 56, floorTopY - 6);
-    gCtx.fillText("🌲", w - 56, floorTopY - 6);
-
-    // 바닥 (0~30초 빙판길 / 이후 일반 눈길)
     const isIcePhase = bGame.elapsed < 30;
-    gCtx.fillStyle = isIcePhase ? "#7dd3fc" : "#ffffff";
-    gCtx.fillRect(0, floorTopY, w, h - floorTopY);
 
-    if (isIcePhase) {
-      gCtx.strokeStyle = "rgba(255, 255, 255, 0.75)";
-      gCtx.lineWidth = 2.5;
-      for (let x = 20; x < w; x += 60) {
-        gCtx.beginPath();
-        gCtx.moveTo(x, h - 6);
-        gCtx.lineTo(x + 20, floorTopY + 5);
-        gCtx.stroke();
+    if (bGame.gameType === 2) {
+      // 유형 2: 무대 전체가 빙판길(0~30초) / 30초 이후 일반 눈길
+      if (isIcePhase) {
+        const iceGrad = gCtx.createLinearGradient(0, 0, w, h);
+        iceGrad.addColorStop(0, "#bae6fd");
+        iceGrad.addColorStop(0.5, "#e0f2fe");
+        iceGrad.addColorStop(1, "#7dd3fc");
+        gCtx.fillStyle = iceGrad;
+        gCtx.fillRect(0, 0, w, h);
+
+        // 전체 빙판 결 무늬
+        gCtx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        gCtx.lineWidth = 2;
+        for (let y = 30; y < h; y += 52) {
+          for (let x = 25; x < w; x += 80) {
+            gCtx.beginPath();
+            gCtx.moveTo(x, y);
+            gCtx.lineTo(x + 36, y + 18);
+            gCtx.stroke();
+          }
+        }
+
+        gCtx.fillStyle = "rgba(3, 105, 161, 0.72)";
+        gCtx.font = "bold 13px 'Malgun Gothic', sans-serif";
+        gCtx.textAlign = "center";
+        gCtx.fillText(
+          `🧊 전체 빙판길 (${Math.max(0, Math.ceil(30 - bGame.elapsed))}초 남음) - 미끄럼 주의!`,
+          w / 2,
+          22
+        );
+      } else {
+        const snowGrad = gCtx.createLinearGradient(0, 0, 0, h);
+        snowGrad.addColorStop(0, "#eff6ff");
+        snowGrad.addColorStop(1, "#ffffff");
+        gCtx.fillStyle = snowGrad;
+        gCtx.fillRect(0, 0, w, h);
+
+        gCtx.fillStyle = "rgba(51, 65, 85, 0.65)";
+        gCtx.font = "bold 13px 'Malgun Gothic', sans-serif";
+        gCtx.textAlign = "center";
+        gCtx.fillText("❄️ 일반 눈길 - 사방에서 튕기는 눈덩이를 피하세요!", w / 2, 22);
       }
-      gCtx.fillStyle = "#0369a1";
-      gCtx.font = "bold 12px 'Malgun Gothic', sans-serif";
-      gCtx.fillText(
-        `🧊 빙판길 (${Math.max(0, Math.ceil(30 - bGame.elapsed))}초 남음) - 미끄럼 주의!`,
-        w / 2,
-        h - 12
-      );
     } else {
-      gCtx.fillStyle = "#334155";
-      gCtx.font = "bold 12px 'Malgun Gothic', sans-serif";
-      gCtx.fillText("❄️ 일반 눈길 - 끝까지 안전하게 피하세요!", w / 2, h - 12);
+      // 유형 1: 하늘 + 아래 빙판/눈길 바닥
+      const floorTopY = h - 34;
+      const grad = gCtx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#bae6fd");
+      grad.addColorStop(1, "#f0f9ff");
+      gCtx.fillStyle = grad;
+      gCtx.fillRect(0, 0, w, h);
+
+      gCtx.font = "34px sans-serif";
+      gCtx.textAlign = "center";
+      gCtx.fillText("🌲", 56, floorTopY - 6);
+      gCtx.fillText("🌲", w - 56, floorTopY - 6);
+
+      gCtx.fillStyle = isIcePhase ? "#7dd3fc" : "#ffffff";
+      gCtx.fillRect(0, floorTopY, w, h - floorTopY);
+
+      if (isIcePhase) {
+        gCtx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+        gCtx.lineWidth = 2.5;
+        for (let x = 20; x < w; x += 60) {
+          gCtx.beginPath();
+          gCtx.moveTo(x, h - 6);
+          gCtx.lineTo(x + 20, floorTopY + 5);
+          gCtx.stroke();
+        }
+        gCtx.fillStyle = "#0369a1";
+        gCtx.font = "bold 12px 'Malgun Gothic', sans-serif";
+        gCtx.fillText(
+          `🧊 빙판길 (${Math.max(0, Math.ceil(30 - bGame.elapsed))}초 남음) - 미끄럼 주의!`,
+          w / 2,
+          h - 12
+        );
+      } else {
+        gCtx.fillStyle = "#334155";
+        gCtx.font = "bold 12px 'Malgun Gothic', sans-serif";
+        gCtx.fillText("❄️ 일반 눈길 - 끝까지 안전하게 피하세요!", w / 2, h - 12);
+      }
     }
 
-    // 선물상자 🎁 (20초마다 5초 유지)
+    // 선물상자 🎁
     if (bGame.giftItem) {
       gCtx.font = "32px sans-serif";
+      gCtx.textAlign = "center";
       gCtx.fillText("🎁", bGame.giftItem.x, bGame.giftItem.y + 8);
       gCtx.fillStyle = "#15803d";
       gCtx.font = "bold 11px 'Malgun Gothic', sans-serif";
       gCtx.fillText(`신발 ${bGame.giftItem.ttl.toFixed(1)}s`, bGame.giftItem.x, bGame.giftItem.y - 20);
     }
 
-    // 감기약 💊 (10초마다 5초 유지)
+    // 감기약 💊
     if (bGame.medItem) {
       gCtx.font = "32px sans-serif";
+      gCtx.textAlign = "center";
       gCtx.fillText("💊", bGame.medItem.x, bGame.medItem.y + 8);
       gCtx.fillStyle = "#be123c";
       gCtx.font = "bold 11px 'Malgun Gothic', sans-serif";
       gCtx.fillText(`감기약 ${bGame.medItem.ttl.toFixed(1)}s`, bGame.medItem.x, bGame.medItem.y - 20);
     }
 
-    // 플레이어 캐릭터 (짧은 무적 중 깜빡임)
+    // 플레이어 캐릭터
     const hideForBlink = bGame.invulnLeft > 0 && Math.floor(bGame.invulnLeft * 14) % 2 === 0;
     if (!hideForBlink) {
       gCtx.font = "38px sans-serif";
+      gCtx.textAlign = "center";
       gCtx.fillText(bGame.hasCold ? "🤧" : "🧒", bGame.player.x, bGame.player.y + 12);
       if (bGame.bootsLeft > 0) {
         gCtx.font = "18px sans-serif";
@@ -3097,33 +3208,61 @@
     });
   }
 
-  // 조작 이벤트 (게임이 실행 중일 때만 방향키 기본 스크롤 방지)
+  function updateCanvasPointerCoord(e) {
+    const rect = gameCanvas.getBoundingClientRect();
+    const scaleX = gameCanvas.width / rect.width;
+    const scaleY = gameCanvas.height / rect.height;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+      relX: e.clientX - rect.left,
+      width: rect.width
+    };
+  }
+
   window.addEventListener("keydown", (e) => {
-    if (bGame.running && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    const moveKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
+    if (bGame.running && moveKeys.includes(e.key)) {
       e.preventDefault();
     }
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") bGame.keys.left = true;
     if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") bGame.keys.right = true;
+    if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") bGame.keys.up = true;
+    if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") bGame.keys.down = true;
   });
 
   window.addEventListener("keyup", (e) => {
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") bGame.keys.left = false;
     if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") bGame.keys.right = false;
+    if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") bGame.keys.up = false;
+    if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") bGame.keys.down = false;
   });
 
   gameCanvas.addEventListener("pointerdown", (e) => {
-    const rect = gameCanvas.getBoundingClientRect();
-    const relX = e.clientX - rect.left;
-    bGame.pointerDir = relX < rect.width / 2 ? -1 : 1;
+    const pt = updateCanvasPointerCoord(e);
+    if (bGame.gameType === 2) {
+      bGame.pointerTarget = { x: pt.x, y: pt.y };
+    } else {
+      bGame.pointerDirX = pt.relX < pt.width / 2 ? -1 : 1;
+    }
+  });
+
+  gameCanvas.addEventListener("pointermove", (e) => {
+    if (bGame.gameType === 2 && bGame.pointerTarget) {
+      const pt = updateCanvasPointerCoord(e);
+      bGame.pointerTarget = { x: pt.x, y: pt.y };
+    }
   });
 
   window.addEventListener("pointerup", () => {
-    bGame.pointerDir = 0;
+    bGame.pointerDirX = 0;
+    bGame.pointerTarget = null;
   });
 
   // 초기 실행
   loadGameTop10();
   renderGameTop10();
+  updateControlCaptionByType();
   updateStepper();
   renderVideoStage();
 </script>
