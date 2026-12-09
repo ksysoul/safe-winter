@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❄️ 겨울방학 안전교육 프로그램</title>
+  <!-- 폭죽 효과 & 이미지 저장 라이브러리 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(#e8eef5 1px, transparent 1px),
+        linear-gradient(90deg, #e8eef5 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #222;
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      padding: 28px;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px dashed #dbeafe;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #475569;
+      font-size: 0.98rem;
+    }
+
+    /* 상단 단계 표시 바 */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step-item {
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .step-item.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .step-item.done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    /* 영상 영역 */
+    .stage-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      font-size: 1.35rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .stage-desc {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-help {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .yt-link-btn {
+      text-decoration: none;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .yt-link-btn:hover {
+      background: #fecaca;
+    }
+
+    /* 버튼 스타일 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* 퀴즈 영역 */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .quiz-progress {
+      font-weight: 700;
+      color: #2563eb;
+      font-size: 0.95rem;
+    }
+
+    .nonsense-tag {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .quiz-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .options-grid.ox-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .option-btn {
+      padding: 15px 18px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    /* 피드백 박스 */
+    .feedback-box {
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+      line-height: 1.55;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.good {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 표어 만들기 영역 */
+    .slogan-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .control-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    /* 10개 배경 썸네일 그리드 */
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .bg-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 3px solid transparent;
+      cursor: pointer;
+      background: #e2e8f0;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .bg-thumb:hover {
+      transform: scale(1.03);
+    }
+
+    .bg-thumb.selected {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px #93c5fd;
+    }
+
+    .bg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bg-thumb span {
+      position: absolute;
+      bottom: 3px;
+      right: 5px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* 표어 미리보기 캔버스 (이미지 저장 대상) */
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    #slogan-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #94a3b8;
+      background-color: #e0f2fe;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px;
+      text-align: center;
+    }
+
+    #slogan-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .slogan-overlay-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(3px);
+      padding: 22px 28px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      max-width: 90%;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .slogan-overlay-box.dark-box {
+      background: rgba(15, 23, 42, 0.78);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .slogan-overlay-box.no-box {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .slogan-header-tag {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    #slogan-display {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.4;
+      word-break: keep-all;
+      margin-bottom: 14px;
+    }
+
+    #author-display {
+      font-size: 1rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+      .bg-grid { grid-template-columns: repeat(5, 1fr); }
+      .control-row { grid-template-columns: 1fr; }
+      #slogan-display { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>❄️ 겨울방학 안전교육 프로그램 ⛄</h1>
+    <p>3개의 안전 영상을 시청하고 퀴즈를 모두 풀면 나만의 겨울방학 안전 표어를 만들 수 있어요!</p>
+  </header>
+
+  <!-- 상단 진행 단계 -->
+  <div class="stepper">
+    <div class="step-item active" id="step-nav-0">1단계: 겨울 안전 Top6</div>
+    <div class="step-item" id="step-nav-1">2단계: 눈·화상 안전</div>
+    <div class="step-item" id="step-nav-2">3단계: 스마트폰·인터넷</div>
+    <div class="step-item" id="step-nav-3">4단계: 안전 표어 제작</div>
+  </div>
+
+  <!-- 메인 콘텐츠 렌더링 영역 -->
+  <main id="app-content"></main>
+</div>
+
+<script>
+  // 1. 깃허브에 올린 배경 이미지 파일 목록 (1.png ~ 10.png)
+  const bgImages = [
+    "1.png", "2.png", "3.png", "4.png", "5.png",
+    "6.png", "7.png", "8.png", "9.png", "10.png"
+  ];
+
+  // 2. 3개 단계별 영상 및 10문제 데이터 (안전 8문제 + 넌센스 2문제)
+  const stages = [
+    {
+      badge: "1단계 영상 학습",
+      title: "❄️ 겨울철 안전 Top6 + 겨울 안전송",
+      desc: "겨울철 교통, 빙판길, 겨울 놀이, 건강 관리, 화재 예방, 온라인 안전 수칙을 영상과 노래로 익혀봅시다.",
+      videoId: "rkS3tm2Lps0",
+      youtubeUrl: "https://youtu.be/rkS3tm2Lps0",
+      quizzes: [
+        {
+          type: "ox",
+          nonsense: false,
+          q: "횡단보도 신호등이 초록불로 바뀌면 차가 오고 있더라도 멈추지 않고 바로 뛰어가도 된다.",
+          options: ["O", "X"],
+          answer: 1,
+          explain: "겨울에는 길이 미끄럽고 차가 바로 멈추기 어렵습니다. 초록불이어도 차가 완전히 멈췄는지 꼭 확인하고 천천히 건너야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "눈길이나 얼음길에서는 보폭을 짧게 하고 발끝을 살짝 벌린 '펭귄 걸음'으로 걷는 것이 안전하다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "보폭을 줄이고 무게중심을 낮추어 펭귄처럼 걸으면 빙판길에서 미끄러질 위험을 크게 줄일 수 있습니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "운동장이나 놀이터에 얼음이 얼어 있으면 겉보기보다 훨씬 미끄러울 수 있으므로 올라가지 않는다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "얼음판 위에서는 중심을 잃고 크게 넘어질 수 있어 절대 올라가거나 장난치지 말아야 합니다."
+        },
+        {
+          type: "choice",
+          nonsense: true,
+          q: "⛄ [넌센스 퀴즈] 겨울에 눈이 오면 가장 먼저 내리는 곳은 어디일까요?",
+          options: ["하늘", "운동장", "지붕 위", "냉장고"],
+          answer: 0,
+          explain: "눈은 땅에 닿기 전에 '하늘'에서 가장 먼저 내립니다! 웃으면서 다음 안전 문제도 풀어봅시다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "썰매를 탈 때는 더 빠르게 내려가기 위해 얼굴을 앞으로 향하게 엎드려 타는 것이 좋다.",
+          options: ["O", "X"],
+          answer: 1,
+          explain: "얼굴을 앞으로 하고 엎드려 썰매를 타면 부딪혔을 때 머리나 얼굴을 크게 다칠 수 있어 매우 위험합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "눈싸움을 할 때 얼음덩어리나 돌이 섞인 눈을 던지면 친구가 다칠 수 있으므로 절대 던지지 않는다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "단단한 얼음이나 돌이 들어간 눈뭉치는 큰 부상으로 이어지므로 부드러운 눈만 사용해야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "손발이 너무 차가워지거나 몸이 떨릴 정도로 추울 때는 참지 말고 바로 따뜻한 곳으로 이동해야 한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "추위에 오래 노출되면 저체온증이나 동상이 올 수 있으므로 즉시 실내나 따뜻한 곳으로 들어가야 합니다."
+        },
+        {
+          type: "choice",
+          nonsense: true,
+          q: "❄️ [넌센스 퀴즈] 눈사람이 화가 나서 울면 무엇이 될까요?",
+          options: ["눈물사람", "아이스크림", "솜사탕", "얼음과자"],
+          answer: 0,
+          explain: "눈사람이 눈물을 흘리면 '눈물사람'이 됩니다! 재치 만점이네요."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "멀티탭 하나에 난방기구와 여러 전기 코드를 한꺼번에 꽂아 사용하면 과열되어 화재가 날 수 있다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "문어발식 콘센트 사용은 과부하와 과열로 인한 겨울철 화재의 주요 원인이 됩니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "게임에서 아이템 결제가 필요할 때는 반드시 부모님께 먼저 허락을 받은 뒤 진행해야 한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "온라인 결제나 개인정보 입력 전에는 반드시 부모님과 상의하고 허락을 받아야 합니다."
+        }
+      ]
+    },
+    {
+      badge: "2단계 영상 학습",
+      title: "☃️ 눈 오는 날 안전 & 화상 사고 예방 (아이쿠)",
+      desc: "아이쿠와 함께 눈 오는 날 미끄럼 사고 예방법과 난방기구·뜨거운 물에 의한 화상 대처법을 알아봅시다.",
+      videoId: "Omf1gpZc85A",
+      youtubeUrl: "https://youtu.be/Omf1gpZc85A",
+      quizzes: [
+        {
+          type: "ox",
+          nonsense: false,
+          q: "추운 날 빙판길을 걸을 때는 손을 따뜻하게 하기 위해 주머니에 손을 넣고 걷는 것이 좋다.",
+          options: ["O", "X"],
+          answer: 1,
+          explain: "주머니에 손을 넣고 걸으면 미끄러질 때 균형을 잡거나 땅을 짚지 못해 크게 다칩니다. 반드시 장갑을 끼고 손을 빼고 걸으세요."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "겨울철 미끄러운 길에서는 바닥에 홈이 파여 있어 미끄럼을 막아주는 신발을 신는 것이 도움이 된다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "바닥 홈이 깊고 미끄럼 방지 기능이 있는 신발을 신어야 눈길과 빙판길에서 안전합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "아무도 밟지 않고 눈이 소복이 쌓인 곳은 밑에 웅덩이나 위험물이 숨어 있을 수 있으므로 피해서 걷는다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "눈 아래에 패인 곳이나 물웅덩이, 얼음판이 가려져 있을 수 있으므로 안전한 길로 다녀야 합니다."
+        },
+        {
+          type: "choice",
+          nonsense: true,
+          q: "🧊 [넌센스 퀴즈] 겨울에 쌓였던 눈이 봄이 되어 모두 녹으면 무엇이 될까요?",
+          options: ["봄", "눈물", "구름", "빙수"],
+          answer: 0,
+          explain: "겨울 눈이 녹으면 따뜻한 '봄'이 옵니다! 정답입니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "눈은 하얗고 깨끗해 보이므로 목이 마를 때 입에 넣어 먹어도 괜찮다.",
+          options: ["O", "X"],
+          answer: 1,
+          explain: "하늘에서 내린 눈이라도 공기 중의 먼지와 나쁜 세균이 섞여 있으므로 절대 먹으면 안 됩니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "난방기구나 뜨거운 물체, 불꽃에 가까이 가거나 오래 머물면 가벼운 열기에도 화상을 입을 수 있다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "난로, 히터, 주전자 수증기, 뜨거운 물체는 직접 만지거나 오래 가까이 있지 않도록 조심해야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "전기장판은 따뜻하더라도 너무 높은 온도로 오래 켜두면 저온 화상의 위험이 있으므로 주의해야 한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "전기장판을 고온으로 장시간 사용하면 피부가 열에 손상되는 저온 화상과 화재 위험이 생깁니다."
+        },
+        {
+          type: "choice",
+          nonsense: true,
+          q: "🌊 [넌센스 퀴즈] 세상에서 가장 춥고 오싹한 바다는 어디일까요?",
+          options: ["썰렁해", "동해", "서해", "남해"],
+          answer: 0,
+          explain: "너무 추워서 썰렁한 바다, 바로 '썰렁해'입니다!"
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "뜨거운 물이나 열기에 화상을 입었을 때는 가장 먼저 흐르는 차가운 물로 식혀 주어야 피부 손상을 줄일 수 있다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "화상을 입으면 즉시 흐르는 물로 열기를 식히고, 침착하게 어른께 도움을 요청해야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "화상을 입었을 때 물집이 잡히거나 상처가 심하면 혼자 연고만 바르지 말고 병원에서 치료를 받아야 한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "심한 화상은 흉터나 감염 위험이 있으므로 반드시 어른과 함께 병원에서 응급 처치와 치료를 받아야 합니다."
+        }
+      ]
+    },
+    {
+      badge: "3단계 영상 학습",
+      title: "📱 인터넷·스마트폰 과의존 예방 교육",
+      desc: "동동이와 송송이의 이야기를 통해 방학 중 올바른 스마트폰 사용 규칙과 사이버 안전 수칙을 알아봅시다.",
+      videoId: "HWHZoVEe6t0",
+      youtubeUrl: "https://youtu.be/HWHZoVEe6t0",
+      quizzes: [
+        {
+          type: "ox",
+          nonsense: false,
+          q: "밥을 먹을 때나 길을 걸을 때, 잠자리에 누웠을 때는 스마트폰을 사용하지 않는 것이 좋다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "식사 중·보행 중·취침 전 스마트폰 사용은 안전사고와 수면 부족, 소화 불량의 원인이 됩니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "스마트폰을 약 20분 정도 사용했다면 5분 정도 눈과 몸에 쉬는 시간을 주는 것이 좋다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "장시간 연속 사용은 거북목 증후군, 손목 통증, 시력 저하, 안구건조증을 유발하므로 꼭 휴식해야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "스마트폰을 볼 때는 바닥에 엎드리거나 목을 거북이처럼 앞으로 쭉 빼고 보는 자세가 가장 편하고 좋다.",
+          options: ["O", "X"],
+          answer: 1,
+          explain: "엎드리거나 고개를 푹 숙이는 자세는 목과 척추에 큰 무리를 줍니다. 화면을 가슴 앞쪽에 두고 바른 자세로 보세요."
+        },
+        {
+          type: "choice",
+          nonsense: true,
+          q: "📚 [넌센스 퀴즈] 스마트폰 대신 책을 읽을 때 가장 먼저 펴야 하는 것은 무엇일까요?",
+          options: ["책표지", "기지개", "우산", "이불"],
+          answer: 0,
+          explain: "책을 읽으려면 당연히 '책표지'부터 먼저 펴야겠죠? 훌륭합니다!"
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "가족이나 친구와 함께 대화할 때는 상대방에게 집중하기 위해 스마트폰을 잠시 넣어 두는 예절이 필요하다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "함께 있는 사람 앞에서 계속 스마트폰만 보는 것은 예의에 어긋나므로 꼭 필요한 연락이 아니면 넣어 두어야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "'19세 미만 이용 불가' 표시가 있는 사이트나 콘텐츠라도 호기심에 잠깐 들어가 보는 것은 괜찮다.",
+          options: ["O", "X"],
+          answer: 1,
+          explain: "나이에 맞지 않는 유해 사이트나 19세 미만 이용 제한 콘텐츠는 호기심이라도 절대 접속하지 말아야 합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "보낸 사람이 불명확하거나 의심스러운 인터넷 주소(URL)가 섞인 문자·메일은 열지 않고 바로 삭제해야 한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "출처가 불분명한 링크를 누르면 악성코드 감염이나 해킹 피해를 입을 수 있으므로 즉시 삭제해야 합니다."
+        },
+        {
+          type: "choice",
+          nonsense: true,
+          q: "📵 [넌센스 퀴즈] 세상에서 가장 가난하고 돈이 없는 핸드폰은 무엇일까요?",
+          options: ["공짜폰", "스마트폰", "폴더폰", "공중전화"],
+          answer: 0,
+          explain: "가격이 0원이라 돈이 하나도 없는 '공짜폰'입니다!"
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "인터넷에서는 내 얼굴이 보이지 않더라도 악플을 남기거나 영화·웹툰을 불법 다운로드하지 않고 예의를 지켜야 한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "온라인 공간에서도 타인을 존중하고 저작권을 지키는 인터넷 윤리와 책임감이 필요합니다."
+        },
+        {
+          type: "ox",
+          nonsense: false,
+          q: "방학 동안 스마트폰 사용 시간을 줄이기 위해 독서, 그림 그리기, 친구와 놀기 같은 건전한 취미 활동을 찾아 실천한다.",
+          options: ["O", "X"],
+          answer: 0,
+          explain: "스마트폰 외에 몸을 움직이거나 집중할 수 있는 즐거운 활동을 찾으면 훨씬 알찬 겨울방학을 보낼 수 있습니다."
+        }
+      ]
+    }
+  ];
+
+  // 상태 관리
+  let currentStage = 0; // 0, 1, 2: 영상+퀴즈 / 3: 표어 만들기
+  let mode = "video";   // "video" 또는 "quiz"
+  let currentQuizIdx = 0;
+  let quizAnswered = false;
+  let selectedBg = bgImages[0];
+
+  const appContent = document.getElementById("app-content");
+
+  // 상단 단계 네비게이션 업데이트
+  function updateStepper() {
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`step-nav-${i}`);
+      el.classList.remove("active", "done");
+      if (i < currentStage) el.classList.add("done");
+      else if (i === currentStage) el.classList.add("active");
+    }
+  }
+
+  // 영상 시청 화면 렌더링
+  function renderVideoStage() {
+    updateStepper();
+    const stage = stages[currentStage];
+    appContent.innerHTML = `
+      <div>
+        <span class="stage-badge">${stage.badge} (${currentStage + 1} / 3)</span>
+        <h2 class="stage-title">${stage.title}</h2>
+        <p class="stage-desc">${stage.desc}</p>
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/${stage.videoId}?rel=0"
+            title="${stage.title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-help">
+          <span>💡 만약 학교 인터넷 환경에서 영상이 재생되지 않으면 오른쪽 버튼으로 시청하세요.</span>
+          <a href="${stage.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="yt-link-btn">
+            ▶ 유튜브 새 창으로 보기
+          </a>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuiz()">
+          ✅ 영상 시청 완료! 10문제 퀴즈 풀기
+        </button>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // 퀴즈 시작
+  function startQuiz() {
+    mode = "quiz";
+    currentQuizIdx = 0;
+    renderQuiz();
+  }
+
+  // 퀴즈 화면 렌더링
+  function renderQuiz() {
+    updateStepper();
+    quizAnswered = false;
+    const stage = stages[currentStage];
+    const quiz = stage.quizzes[currentQuizIdx];
+    const isOX = quiz.type === "ox";
+
+    const optionsHtml = quiz.options.map((opt, idx) => `
+      <button class="option-btn" id="opt-${idx}" onclick="checkAnswer(${idx})">
+        ${isOX ? opt : `${idx + 1}. ${opt}`}
+      </button>
+    `).join("");
+
+    appContent.innerHTML = `
+      <div>
+        <div class="quiz-header">
+          <span class="quiz-progress">📝 ${currentStage + 1}단계 퀴즈 (${currentQuizIdx + 1} / ${stage.quizzes.length})</span>
+          ${quiz.nonsense ? '<span class="nonsense-tag">😆 쉬어가는 넌센스 문제!</span>' : '<span class="stage-badge" style="margin:0;">안전 수칙 확인</span>'}
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-question">Q${currentQuizIdx + 1}. ${quiz.q}</div>
+          <div class="options-grid ${isOX ? 'ox-grid' : ''}">
+            ${optionsHtml}
+          </div>
+          <div id="feedback-area"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 폭죽 효과 실행
+  function fireConfetti() {
+    if (typeof confetti === "function") {
+      confetti({
+        particleCount: 85,
+        spread: 70,
+        origin: { y: 0.65 }
+      });
+    }
+  }
+
+  // 정답 확인
+  function checkAnswer(selectedIdx) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+
+    const stage = stages[currentStage];
+    const quiz = stage.quizzes[currentQuizIdx];
+    const isCorrect = selectedIdx === quiz.answer;
+
+    // 모든 버튼 비활성화 및 색상 표시
+    quiz.options.forEach((_, idx) => {
+      const btn = document.getElementById(`opt-${idx}`);
+      btn.disabled = true;
+      if (idx === quiz.answer) {
+        btn.classList.add("correct");
+      } else if (idx === selectedIdx && !isCorrect) {
+        btn.classList.add("wrong");
+      }
+    });
+
+    const praises = [
+      "🎉 대단해요! 정확히 기억하고 있네요!",
+      "👏 정답입니다! 안전한 겨울방학을 보낼 준비가 되었어요!",
+      "🌟 최고예요! 핵심 안전 수칙을 완벽히 이해했어요!",
+      "🥳 딩동댕! 멋진 실력이에요!"
+    ];
+    const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+
+    if (isCorrect) {
+      fireConfetti();
+    }
+
+    const isLastQuiz = currentQuizIdx === stage.quizzes.length - 1;
+    const nextBtnText = isLastQuiz
+      ? (currentStage < 2 ? `➡️ ${currentStage + 2}단계 영상 보러 가기` : "🎨 마지막 단계: 안전 표어 만들기")
+      : "다음 문제 풀기 ➡️";
+
+    const feedbackArea = document.getElementById("feedback-area");
+    feedbackArea.innerHTML = `
+      <div class="feedback-box ${isCorrect ? 'good' : 'bad'}">
+        <div class="feedback-title">
+          ${isCorrect ? randomPraise : "😅 아쉽네요! 다시 한 번 안전 수칙을 확인해 볼까요?"}
+        </div>
+        <p><strong>💡 해설:</strong> ${quiz.explain}</p>
+        <div style="margin-top: 14px;">
+          <button class="btn ${isCorrect ? 'btn-success' : 'btn-primary'}" onclick="nextStep()">
+            ${nextBtnText}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // 다음 문제 또는 다음 단계 이동
+  function nextStep() {
+    const stage = stages[currentStage];
+    if (currentQuizIdx < stage.quizzes.length - 1) {
+      currentQuizIdx++;
+      renderQuiz();
+    } else {
+      currentStage++;
+      if (currentStage < stages.length) {
+        mode = "video";
+        renderVideoStage();
+      } else {
+        renderSloganStage();
+      }
+    }
+  }
+
+  // 마지막 단계: 겨울방학 안전 표어 제작 화면
+  function renderSloganStage() {
+    updateStepper();
+    fireConfetti();
+
+    const thumbsHtml = bgImages.map((file, idx) => `
+      <div class="bg-thumb ${file === selectedBg ? 'selected' : ''}" id="thumb-${idx}" onclick="selectBg('${file}', ${idx})">
+        <img src="${file}" alt="배경 ${idx + 1}" />
+        <span>${idx + 1}번</span>
+      </div>
+    `).join("");
+
+    appContent.innerHTML = `
+      <div>
+        <span class="stage-badge">🎉 모든 안전 퀴즈 완료!</span>
+        <h2 class="stage-title">🎨 나만의 겨울방학 안전 표어 만들기</h2>
+        <p class="stage-desc">
+          배운 내용을 떠올리며 나만의 안전 표어를 적고, 마음에 드는 배경 디자인(1~10번)을 골라 이미지로 저장해 보세요!
+        </p>
+
+        <div class="slogan-controls">
+          <div class="control-group">
+            <label for="slogan-input">1. 안전 표어 입력</label>
+            <input type="text" id="slogan-input" maxlength="45"
+              placeholder="예: 빙판길엔 펭귄 걸음! 난방기구는 조심조심!"
+              oninput="updateSloganPreview()" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="author-input">2. 학년 · 반 · 이름</label>
+              <input type="text" id="author-input" maxlength="20"
+                placeholder="예: 3학년 2반 김안전"
+                oninput="updateSloganPreview()" />
+            </div>
+            <div class="control-group">
+              <label for="box-style-select">3. 글자 배경 스타일</label>
+              <select id="box-style-select" onchange="updateBoxStyle()">
+                <option value="light">밝은 반투명 카드</option>
+                <option value="dark">어두운 반투명 카드</option>
+                <option value="none">배경 박스 없이 글자만</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>4. 배경 디자인 선택 (1번 ~ 10번)</label>
+            <div class="bg-grid">
+              ${thumbsHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- 저장될 표어 카드 영역 -->
+        <div class="preview-wrap">
+          <div id="slogan-card">
+            <img id="slogan-bg-img" src="${selectedBg}" alt="선택된 겨울 배경" />
+            <div class="slogan-overlay-box" id="slogan-overlay">
+              <div class="slogan-header-tag">❄️ 나의 겨울방학 안전 약속 ❄️</div>
+              <div id="slogan-display">빙판길엔 펭귄 걸음! 안전하고 즐거운 겨울방학!</div>
+              <div id="author-display">3학년 O반 OOO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-success" onclick="downloadSloganImage()">
+            💾 표어 이미지(PNG)로 저장하기
+          </button>
+          <button class="btn btn-secondary" onclick="restartProgram()">
+            🔄 처음부터 다시 하기
+          </button>
+        </div>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // 배경 이미지 선택
+  function selectBg(fileName, idx) {
+    selectedBg = fileName;
+    document.getElementById("slogan-bg-img").src = fileName;
+
+    bgImages.forEach((_, i) => {
+      const el = document.getElementById(`thumb-${i}`);
+      if (el) el.classList.toggle("selected", i === idx);
+    });
+  }
+
+  // 표어 텍스트 실시간 반영
+  function updateSloganPreview() {
+    const sloganVal = document.getElementById("slogan-input").value.trim();
+    const authorVal = document.getElementById("author-input").value.trim();
+
+    document.getElementById("slogan-display").textContent =
+      sloganVal || "빙판길엔 펭귄 걸음! 안전하고 즐거운 겨울방학!";
+    document.getElementById("author-display").textContent =
+      authorVal || "3학년 O반 OOO";
+  }
+
+  // 글자 박스 스타일 변경
+  function updateBoxStyle() {
+    const styleVal = document.getElementById("box-style-select").value;
+    const overlay = document.getElementById("slogan-overlay");
+    overlay.classList.remove("dark-box", "no-box");
+
+    if (styleVal === "dark") overlay.classList.add("dark-box");
+    else if (styleVal === "none") overlay.classList.add("no-box");
+  }
+
+  // PNG 이미지 파일 다운로드
+  function downloadSloganImage() {
+    const target = document.getElementById("slogan-card");
+    html2canvas(target, {
+      useCORS: true,
+      scale: 2
+    }).then(canvas => {
+      const link = document.createElement("a");
+      link.download = "겨울방학_안전표어.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      fireConfetti();
+    }).catch(err => {
+      alert("이미지 저장 중 오류가 발생했습니다. 웹 서버(GitHub Pages) 환경에서 실행 중인지 확인해 주세요.");
+      console.error(err);
+    });
+  }
+
+  // 처음부터 다시 시작
+  function restartProgram() {
+    if (!confirm("1단계부터 다시 시작할까요?")) return;
+    currentStage = 0;
+    mode = "video";
+    currentQuizIdx = 0;
+    renderVideoStage();
+  }
+
+  // 초기 실행
+  renderVideoStage();
+</script>
+
+</body>
+</html>
