@@ -953,7 +953,7 @@
     .game-overlay-screen {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.76);
+      background: rgba(15, 23, 42, 0.78);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -1014,7 +1014,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
 
     .edu-rule-list li {
@@ -1221,10 +1221,10 @@
           <div id="game-overlay" class="game-overlay-screen">
             <div id="game-overlay-title" style="font-size:1.4rem; font-weight:900;">⛄ 위험한 눈싸움은 금지!</div>
             <div id="game-big-time" class="big-survival-text hidden">0.0초</div>
-            <p id="game-overlay-desc" style="font-size:0.92rem; max-width:420px; line-height:1.5;">
+            <p id="game-overlay-desc" style="font-size:0.9rem; max-width:440px; line-height:1.55;">
               딱딱한 눈덩이를 피하세요!<br />
-              🎁 선물상자(20초마다 5초 유지) → 미끄럼 방지 신발 50초!<br />
-              1차 피격 감기(0.8배속·짧은 무적) → 💊 감기약(10초마다 5초 유지)으로 회복!
+              • <strong>0~30초 빙판길</strong> · 🎁 선물상자(20초마다 5초 유지) → 미끄럼 방지 신발 50초!<br />
+              • <strong>1차 피격 감기</strong>(0.8배속·짧은 무적) → 💊 감기약은 <strong>10초마다 주기가 1초씩 늘어나며 2초간 유지</strong>돼요!
             </p>
             <button type="button" class="btn btn-warning" id="game-overlay-btn" onclick="startBonusGame()">
               ▶️ 게임 시작하기
@@ -1233,7 +1233,7 @@
         </div>
 
         <div class="game-ctrl-hint">
-          <span id="game-ctrl-text">🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (터치/클릭 가능)</span>
+          <span id="game-ctrl-text">🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (좌·우 클릭/터치 가능)</span>
           <span id="game-type-caption">현재: 유형 1 (위에서 내려오는 눈 피하기)</span>
         </div>
       </div>
@@ -2445,15 +2445,15 @@
   /*************************************************************************
    * 5. 부록 미니게임: ⛄ 부록: 위험한 눈싸움은 금지!
    * - 유형 1: 위에서 내려오는 눈 피하기 (좌우 이동)
-   * - 유형 2: 바운드 눈 피하기
-   *   · 우측 고정 교육 안내판 제외 게임 무대 전체가 빙판길(0~30초)
-   *   · 캐릭터가 바닥이 아니라 무대 전체(상하좌우)를 자유롭게 이동
-   *   · 사방에서 눈이 튀어나와 벽에 닿으면 튕기고, 단계별로 개수가 늘어남
+   * - 유형 2: 바운드 눈 피하기 (전체 빙판 0~30초 · 전방향 이동 · 사방 튕김 · 단계별 개수 증가)
+   * - 감기약(💊): 10초마다 등장 주기가 1초씩 늘어나며, 화면에는 2초 동안 유지
    *************************************************************************/
   const gameCanvas = document.getElementById("bonus-game-canvas");
   const gCtx = gameCanvas.getContext("2d");
-  const TOP10_KEY = "winter_safety_snowfight_top10_v3";
+  const TOP10_KEY = "winter_safety_snowfight_top10_v4";
   let top10Scores = [];
+
+  const MED_LIFETIME_SEC = 2.0; // 감기약 유지 시간 2초
 
   function loadGameTop10() {
     try {
@@ -2489,8 +2489,15 @@
     listEl.innerHTML = html;
   }
 
+  // 현재 생존 시간(초) 기준 감기약 등장 주기 계산:
+  // 10초마다 주기가 1초씩 증가 (0~10초 미만: 10초, 10~20초 미만: 11초, 20~30초 미만: 12초...)
+  function getCurrentMedIntervalSec(elapsedSec) {
+    const tenSecSteps = Math.floor(Math.max(0, elapsedSec) / 10);
+    return 10 + tenSecSteps;
+  }
+
   const bGame = {
-    gameType: 1, // 1: 위에서 내려오는 눈 피하기, 2: 바운드 눈 피하기(전체 빙판·전방향 이동)
+    gameType: 1,
     running: false,
     gameOver: false,
     elapsed: 0,
@@ -2498,20 +2505,20 @@
     rafId: null,
     player: {
       x: 300,
-      y: 355,
+      y: 366,
       vx: 0,
       vy: 0,
       radius: 19
     },
     keys: { left: false, right: false, up: false, down: false },
-    pointerTarget: null, // 유형 2에서 마우스/터치 목표 좌표 { x, y }
-    pointerDirX: 0,      // 유형 1에서 좌우 터치/클릭 방향
+    pointerTarget: null,
+    pointerDirX: 0,
     snowballs: [],
     fallSpawnTimer: 0,
     giftItem: null,
     lastGiftTrigger: 0,
     medItem: null,
-    lastMedTrigger: 0,
+    medCooldown: 10, // 다음 감기약 등장까지 남은 시간(초)
     bootsLeft: 0,
     hasCold: false,
     invulnLeft: 0,
@@ -2519,9 +2526,7 @@
   };
 
   function getBounceStageInfo(elapsedSec) {
-    // 10초마다 단계 상승 (1단계, 2단계, 3단계...)
     const stageNum = Math.floor(elapsedSec / 10) + 1;
-    // 단계가 올라갈수록 무대 위 바운드 눈 개수가 늘어남
     const targetCount = Math.min(20, 3 + (stageNum - 1) * 2);
     return { stageNum, targetCount };
   }
@@ -2586,7 +2591,7 @@
         <li><strong>1. 비누로 30초 손 씻기:</strong> 손바닥·손등·손가락 사이를 꼼꼼히 씻어요.</li>
         <li><strong>2. 기침 예절 지키기:</strong> 휴지나 옷소매 안쪽으로 입과 코를 가려요.</li>
         <li><strong>3. 따뜻한 물 자주 마시기:</strong> 목이 마르지 않게 따뜻한 물을 마셔요.</li>
-        <li><strong>4. 감기약 챙기기:</strong> 10초마다 5초간 나타나는 💊 감기약을 먹으면 회복돼요!</li>
+        <li><strong>4. 감기약 규칙(10초마다 +1초 · 2초 유지):</strong> 시간이 10초 지날 때마다 💊 감기약 등장 간격이 1초씩 늘어나고, 화면엔 <strong>2초만</strong> 유지돼요!</li>
       `;
     } else {
       card.classList.remove("cold-mode");
@@ -2594,8 +2599,8 @@
       list.innerHTML = `
         <li><strong>1. 주머니에서 손 빼기:</strong> 넘어질 때 손을 짚어야 큰 부상을 막을 수 있어요.</li>
         <li><strong>2. 보폭을 줄여 종종걸음:</strong> 평소보다 천천히, 발바닥 전체로 디디며 걸어요.</li>
-        <li><strong>3. 미끄럼 방지 신발 착용:</strong> 🎁 선물상자를 먹으면 50초간 빙판에서도 미끄러지지 않아요.</li>
-        <li><strong>4. 얼음·돌 눈덩이 금지:</strong> 딱딱하게 뭉친 눈덩이는 절대 던지거나 맞지 않도록 피해요.</li>
+        <li><strong>3. 미끄럼 방지 신발 착용:</strong> 🎁 선물상자(20초마다 5초 유지)를 먹으면 50초간 미끄러지지 않아요.</li>
+        <li><strong>4. 감기약 규칙 안내:</strong> 💊 감기약은 10초마다 등장 주기가 1초씩 늘어나며 <strong>2초 동안</strong> 유지돼요.</li>
       `;
     }
   }
@@ -2609,28 +2614,23 @@
 
     let x, y, angle;
     if (fromEdge) {
-      // 무대 사방(상·하·좌·우) 가장자리에서 안쪽으로 튀어나오도록 배치
       const side = Math.floor(Math.random() * 4);
       if (side === 0) {
-        // 위쪽 가장자리
         x = radius + Math.random() * (w - radius * 2);
         y = radius + 2;
         angle = Math.PI * 0.2 + Math.random() * (Math.PI * 0.6);
       } else if (side === 1) {
-        // 아래쪽 가장자리
-        x = radius + Math.random() * (w - radius * 2);
-        y = h - radius - 2;
-        angle = -Math.PI * 0.8 + Math.random() * (Math.PI * 0.6);
-      } else if (side === 2) {
-        // 왼쪽 가장자리
         x = radius + 2;
         y = radius + Math.random() * (h - radius * 2);
         angle = -Math.PI * 0.35 + Math.random() * (Math.PI * 0.7);
-      } else {
-        // 오른쪽 가장자리
+      } else if (side === 2) {
         x = w - radius - 2;
         y = radius + Math.random() * (h - radius * 2);
         angle = Math.PI * 0.65 + Math.random() * (Math.PI * 0.7);
+      } else {
+        x = radius + Math.random() * (w - radius * 2);
+        y = h - radius - 2;
+        angle = -Math.PI * 0.8 + Math.random() * (Math.PI * 0.6);
       }
     } else {
       x = 70 + Math.random() * (w - 140);
@@ -2668,6 +2668,7 @@
     bGame.snowballs = [];
     bGame.giftItem = null;
     bGame.medItem = null;
+    bGame.medCooldown = getCurrentMedIntervalSec(0);
     bGame.bootsLeft = 0;
     bGame.hasCold = false;
     bGame.invulnLeft = 0;
@@ -2689,7 +2690,7 @@
     bGame.giftItem = null;
     bGame.lastGiftTrigger = 0;
     bGame.medItem = null;
-    bGame.lastMedTrigger = 0;
+    bGame.medCooldown = getCurrentMedIntervalSec(0);
     bGame.bootsLeft = 0;
     bGame.hasCold = false;
     bGame.invulnLeft = 0;
@@ -2759,12 +2760,13 @@
     }
 
     const healthEl = document.getElementById("hud-health");
+    const medInterval = getCurrentMedIntervalSec(bGame.elapsed);
     if (bGame.hasCold) {
       healthEl.className = "hud-tag cold";
-      healthEl.textContent = "🤧 감기 (0.8배속)";
+      healthEl.textContent = `🤧 감기 (0.8배·약주기 ${medInterval}초)`;
     } else {
       healthEl.className = "hud-tag";
-      healthEl.textContent = "❤️ 건강함";
+      healthEl.textContent = `❤️ 건강함 (약주기 ${medInterval}초)`;
     }
 
     const bootsEl = document.getElementById("hud-boots");
@@ -2828,13 +2830,13 @@
       return {
         x: 60 + Math.random() * (w - 120),
         y: 60 + Math.random() * (h - 120),
-        ttl: 5.0
+        ttl: MED_LIFETIME_SEC
       };
     }
     return {
       x: 55 + Math.random() * (w - 110),
       y: h - 55,
-      ttl: 5.0
+      ttl: MED_LIFETIME_SEC
     };
   }
 
@@ -2853,6 +2855,7 @@
     if (giftCycle >= 1 && giftCycle > bGame.lastGiftTrigger) {
       bGame.lastGiftTrigger = giftCycle;
       const pos = randomItemPos();
+      pos.ttl = 5.0;
       bGame.giftItem = pos;
     }
     if (bGame.giftItem) {
@@ -2866,13 +2869,7 @@
       }
     }
 
-    // 10초마다 등장(5초 유지) 감기약 -> 감기 회복
-    const medCycle = Math.floor(bGame.elapsed / 10);
-    if (medCycle >= 1 && medCycle > bGame.lastMedTrigger) {
-      bGame.lastMedTrigger = medCycle;
-      const pos = randomItemPos();
-      bGame.medItem = pos;
-    }
+    // 감기약(💊): 10초마다 등장 주기가 1초씩 늘어나고, 화면에는 2초 동안 유지
     if (bGame.medItem) {
       bGame.medItem.ttl -= dt;
       if (bGame.medItem.ttl <= 0) {
@@ -2884,6 +2881,14 @@
         }
         spawnGameBurst(bGame.medItem.x, bGame.medItem.y, "#f43f5e");
         bGame.medItem = null;
+      }
+    } else {
+      bGame.medCooldown -= dt;
+      if (bGame.medCooldown <= 0) {
+        const pos = randomItemPos();
+        pos.ttl = MED_LIFETIME_SEC;
+        bGame.medItem = pos;
+        bGame.medCooldown = getCurrentMedIntervalSec(bGame.elapsed);
       }
     }
 
@@ -3018,7 +3023,6 @@
         }
       }
     } else {
-      // 유형 2: 단계별 개수가 늘어나며 사방 벽에 닿으면 튕김
       const info = getBounceStageInfo(bGame.elapsed);
       while (bGame.snowballs.length < info.targetCount) {
         spawnBouncingSnowball(true);
@@ -3070,7 +3074,6 @@
     const isIcePhase = bGame.elapsed < 30;
 
     if (bGame.gameType === 2) {
-      // 유형 2: 무대 전체가 빙판길(0~30초) / 30초 이후 일반 눈길
       if (isIcePhase) {
         const iceGrad = gCtx.createLinearGradient(0, 0, w, h);
         iceGrad.addColorStop(0, "#bae6fd");
@@ -3079,7 +3082,6 @@
         gCtx.fillStyle = iceGrad;
         gCtx.fillRect(0, 0, w, h);
 
-        // 전체 빙판 결 무늬
         gCtx.strokeStyle = "rgba(255, 255, 255, 0.55)";
         gCtx.lineWidth = 2;
         for (let y = 30; y < h; y += 52) {
@@ -3112,7 +3114,6 @@
         gCtx.fillText("❄️ 일반 눈길 - 사방에서 튕기는 눈덩이를 피하세요!", w / 2, 22);
       }
     } else {
-      // 유형 1: 하늘 + 아래 빙판/눈길 바닥
       const floorTopY = h - 34;
       const grad = gCtx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, "#bae6fd");
@@ -3161,7 +3162,7 @@
       gCtx.fillText(`신발 ${bGame.giftItem.ttl.toFixed(1)}s`, bGame.giftItem.x, bGame.giftItem.y - 20);
     }
 
-    // 감기약 💊
+    // 감기약 💊 (2초 동안만 유지)
     if (bGame.medItem) {
       gCtx.font = "32px sans-serif";
       gCtx.textAlign = "center";
