@@ -1155,7 +1155,7 @@
     <div class="bonus-game-header">
       <div>
         <h2>⛄ 부록: 위험한 눈싸움은 금지!</h2>
-        <p style="font-size:0.86rem; color:#475569;">원하는 게임 유형을 고르고 딱딱한 눈덩이를 피하세요!</p>
+        <p style="font-size:0.86rem; color:#475569;">원하는 게임 유형을 고르고 딱딱한 눈덩이를 피하세요! (<strong>Space</strong>: 잠시 멈춤 / 계속)</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-primary btn-sm" id="top-game-start-btn" onclick="startBonusGame()">▶️ 게임 시작</button>
@@ -1167,11 +1167,11 @@
     <div class="mode-selector-bar">
       <button type="button" class="mode-choice-btn active" id="mode-btn-1" onclick="selectBonusGameType(1)">
         ❄️ 유형 1: 위에서 내려오는 눈 피하기
-        <span class="mode-choice-sub">하늘에서 떨어지는 눈덩이를 좌우로 이동하며 피하는 방식</span>
+        <span class="mode-choice-sub">하늘에서 떨어지는 눈덩이를 좌우 이동하며 피하는 방식 · Space 일시정지</span>
       </button>
       <button type="button" class="mode-choice-btn" id="mode-btn-2" onclick="selectBonusGameType(2)">
         🏓 유형 2: 바운드 눈 피하기 (전체 빙판·전방향 이동)
-        <span class="mode-choice-sub">우측 고정 안내판 제외 무대 전체 빙판에서 상하좌우 이동·사방 튕김·단계별 개수 증가!</span>
+        <span class="mode-choice-sub">상하좌우 이동·사방 튕김·단계별 증가 · Space 일시정지</span>
       </button>
     </div>
 
@@ -1192,19 +1192,20 @@
           <div id="game-overlay" class="game-overlay-screen">
             <div id="game-overlay-title" style="font-size:1.4rem; font-weight:900;">⛄ 위험한 눈싸움은 금지!</div>
             <div id="game-big-time" class="big-survival-text hidden">0.0초</div>
-            <p id="game-overlay-desc" style="font-size:0.9rem; max-width:440px; line-height:1.55;">
+            <p id="game-overlay-desc" style="font-size:0.9rem; max-width:450px; line-height:1.55;">
               딱딱한 눈덩이를 피하세요!<br />
-              • <strong>0~30초 빙판길</strong> · 🎁 선물상자(20초마다 5초 유지) → 미끄럼 방지 신발 50초!<br />
+              • <strong>Space</strong>: 잠시 멈춤 / 계속하기 · <strong>0~30초 빙판길</strong><br />
+              • 🎁 선물상자(20초마다 5초 유지) → 미끄럼 방지 신발 50초!<br />
               • <strong>1차 피격 감기</strong>(0.8배속·짧은 무적) → 💊 감기약은 <strong>10초마다 주기가 1초씩 늘어나며 2초간 유지</strong>돼요!
             </p>
-            <button type="button" class="btn btn-warning" id="game-overlay-btn" onclick="startBonusGame()">
+            <button type="button" class="btn btn-warning" id="game-overlay-btn" onclick="handleOverlayPrimaryAction()">
               ▶️ 게임 시작하기
             </button>
           </div>
         </div>
 
         <div class="game-ctrl-hint">
-          <span id="game-ctrl-text">🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (좌·우 클릭/터치 가능)</span>
+          <span id="game-ctrl-text">🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> · <strong>Space</strong>: 잠시 멈춤</span>
           <span id="game-type-caption">현재: 유형 1 (위에서 내려오는 눈 피하기)</span>
         </div>
       </div>
@@ -1217,7 +1218,7 @@
             <li><strong>1. 주머니에서 손 빼기:</strong> 넘어질 때 손을 짚어야 큰 부상을 막을 수 있어요.</li>
             <li><strong>2. 보폭을 줄여 종종걸음:</strong> 평소보다 천천히, 발바닥 전체로 디디며 걸어요.</li>
             <li><strong>3. 미끄럼 방지 신발 착용:</strong> 🎁 선물상자(20초마다 5초 유지)를 먹으면 50초간 미끄러지지 않아요.</li>
-            <li><strong>4. 감기약 규칙 안내:</strong> 💊 감기약은 10초마다 등장 주기가 1초씩 늘어나며 <strong>2초 동안</strong> 유지돼요.</li>
+            <li><strong>4. 조작 &amp; 감기약 규칙:</strong> <strong>Space</strong>로 잠시 멈출 수 있고, 💊 감기약은 10초마다 주기가 1초씩 늘어나며 <strong>2초 동안</strong> 유지돼요.</li>
           </ul>
         </div>
 
@@ -2407,8 +2408,8 @@
    * 5. 부록 미니게임: ⛄ 부록: 위험한 눈싸움은 금지!
    * - 캐릭터 이미지: snowman.png (왼쪽 절반 = 건강함, 오른쪽 절반 = 감기 마스크)
    *   외곽 흰색 배경은 자동 투명 처리(BFS Flood Fill)하여 눈사람 몸통 흰색은 보존!
-   * - 유형 1: 위에서 내려오는 눈 피하기 (좌우 이동)
-   * - 유형 2: 바운드 눈 피하기 (전체 빙판 0~30초 · 전방향 이동 · 사방 튕김 · 단계별 개수 증가)
+   * - 유형 1: 위에서 내려오는 눈 피하기 (좌우 이동) + Space 일시정지
+   * - 유형 2: 바운드 눈 피하기 (전체 빙판 0~30초 · 전방향 이동 · 사방 튕김 · 단계별 개수 증가) + Space 일시정지
    * - 감기약(💊): 10초마다 등장 주기가 1초씩 늘어나며, 화면에는 2초 동안 유지
    *************************************************************************/
   const gameCanvas = document.getElementById("bonus-game-canvas");
@@ -2418,7 +2419,6 @@
 
   const MED_LIFETIME_SEC = 2.0; // 감기약 유지 시간 2초
 
-  // snowman.png 좌/우 스프라이트 준비 (외곽 흰 배경 투명 처리 + 여백 크롭)
   const snowmanSprites = {
     ready: false,
     normalCanvas: null,
@@ -2439,7 +2439,6 @@
     const imgData = tCtx.getImageData(0, 0, w, h);
     const data = imgData.data;
 
-    // 바깥쪽 테두리에서 시작하는 흰색/거의 흰색 픽셀만 BFS로 투명화 (눈사람 안쪽 흰색 보호)
     const visited = new Uint8Array(w * h);
     const queue = new Int32Array(w * h);
     let qHead = 0;
@@ -2486,7 +2485,6 @@
       pushIfBg(cx, cy + 1);
     }
 
-    // 경계부 안티앨리어싱 부드럽게 정리
     for (let y = 1; y < h - 1; y++) {
       for (let x = 1; x < w - 1; x++) {
         const idx = y * w + x;
@@ -2510,7 +2508,6 @@
 
     tCtx.putImageData(imgData, 0, 0);
 
-    // 실제 캐릭터가 그려진 최소 바운딩 박스 계산 후 여백 제거
     let minX = w, minY = h, maxX = 0, maxY = 0;
     let found = false;
     for (let y = 0; y < h; y++) {
@@ -2590,8 +2587,6 @@
     listEl.innerHTML = html;
   }
 
-  // 현재 생존 시간(초) 기준 감기약 등장 주기 계산:
-  // 10초마다 주기가 1초씩 증가 (0~10초 미만: 10초, 10~20초 미만: 11초, 20~30초 미만: 12초...)
   function getCurrentMedIntervalSec(elapsedSec) {
     const tenSecSteps = Math.floor(Math.max(0, elapsedSec) / 10);
     return 10 + tenSecSteps;
@@ -2600,6 +2595,7 @@
   const bGame = {
     gameType: 1,
     running: false,
+    paused: false,
     gameOver: false,
     elapsed: 0,
     lastTs: 0,
@@ -2636,10 +2632,10 @@
     const ctrlText = document.getElementById("game-ctrl-text");
     const caption = document.getElementById("game-type-caption");
     if (bGame.gameType === 1) {
-      ctrlText.innerHTML = "🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> (좌·우 클릭/터치 가능)";
+      ctrlText.innerHTML = "🎮 조작: <strong>← / →</strong> 또는 <strong>A / D</strong> · <strong>Space</strong>: 잠시 멈춤";
       caption.textContent = "현재: 유형 1 (위에서 내려오는 눈 피하기)";
     } else {
-      ctrlText.innerHTML = "🎮 조작: <strong>↑ ↓ ← →</strong> 또는 <strong>W A S D</strong> (마우스/터치 이동 가능)";
+      ctrlText.innerHTML = "🎮 조작: <strong>↑ ↓ ← →</strong> 또는 <strong>W A S D</strong> · <strong>Space</strong>: 잠시 멈춤";
       caption.textContent = "현재: 유형 2 (전체 빙판 · 전방향 이동 · 바운드 눈)";
     }
   }
@@ -2650,7 +2646,7 @@
     document.getElementById("mode-btn-2").classList.toggle("active", typeNum === 2);
     updateControlCaptionByType();
 
-    if (bGame.running) {
+    if (bGame.running || bGame.paused) {
       startBonusGame();
     } else {
       prepareIdleGameScreen();
@@ -2669,6 +2665,7 @@
 
   function closeBonusGameSection() {
     stopBonusGameLoop();
+    bGame.paused = false;
     document.getElementById("bonus-game-section").classList.add("hidden");
   }
 
@@ -2677,6 +2674,49 @@
     if (bGame.rafId) {
       cancelAnimationFrame(bGame.rafId);
       bGame.rafId = null;
+    }
+  }
+
+  function togglePauseBonusGame() {
+    if (bGame.gameOver) return;
+    if (!bGame.running && !bGame.paused) return;
+
+    if (!bGame.paused) {
+      // 일시정지 진입
+      bGame.paused = true;
+      stopBonusGameLoop();
+      bGame.keys = { left: false, right: false, up: false, down: false };
+      bGame.pointerTarget = null;
+      bGame.pointerDirX = 0;
+
+      const overlay = document.getElementById("game-overlay");
+      const title = document.getElementById("game-overlay-title");
+      const bigTime = document.getElementById("game-big-time");
+      const desc = document.getElementById("game-overlay-desc");
+      const btn = document.getElementById("game-overlay-btn");
+
+      title.textContent = "⏸️ 잠시 멈춤 중";
+      bigTime.textContent = `생존 시간 : ${bGame.elapsed.toFixed(1)}초`;
+      bigTime.classList.remove("hidden");
+      desc.innerHTML =
+        "게임이 잠시 멈췄어요!<br /><strong>Space</strong> 키를 다시 누르거나 아래 버튼을 누르면 이어서 진행됩니다.";
+      btn.textContent = "▶️ 계속하기 (Space)";
+      overlay.classList.remove("hidden");
+    } else {
+      // 일시정지 해제 및 재개
+      bGame.paused = false;
+      bGame.running = true;
+      bGame.lastTs = performance.now();
+      document.getElementById("game-overlay").classList.add("hidden");
+      bGame.rafId = requestAnimationFrame(bonusGameLoop);
+    }
+  }
+
+  function handleOverlayPrimaryAction() {
+    if (bGame.paused && !bGame.gameOver) {
+      togglePauseBonusGame();
+    } else {
+      startBonusGame();
     }
   }
 
@@ -2692,7 +2732,7 @@
         <li><strong>1. 비누로 30초 손 씻기:</strong> 손바닥·손등·손가락 사이를 꼼꼼히 씻어요.</li>
         <li><strong>2. 기침 예절 지키기:</strong> 휴지나 옷소매 안쪽으로 입과 코를 가려요.</li>
         <li><strong>3. 따뜻한 물 자주 마시기:</strong> 목이 마르지 않게 따뜻한 물을 마셔요.</li>
-        <li><strong>4. 감기약 규칙(10초마다 +1초 · 2초 유지):</strong> 시간이 10초 지날 때마다 💊 감기약 등장 간격이 1초씩 늘어나고, 화면엔 <strong>2초만</strong> 유지돼요!</li>
+        <li><strong>4. 조작 &amp; 감기약 규칙:</strong> <strong>Space</strong>로 잠시 멈출 수 있고, 💊 감기약은 10초마다 주기가 1초씩 늘어나며 <strong>2초만</strong> 유지돼요!</li>
       `;
     } else {
       card.classList.remove("cold-mode");
@@ -2701,7 +2741,7 @@
         <li><strong>1. 주머니에서 손 빼기:</strong> 넘어질 때 손을 짚어야 큰 부상을 막을 수 있어요.</li>
         <li><strong>2. 보폭을 줄여 종종걸음:</strong> 평소보다 천천히, 발바닥 전체로 디디며 걸어요.</li>
         <li><strong>3. 미끄럼 방지 신발 착용:</strong> 🎁 선물상자(20초마다 5초 유지)를 먹으면 50초간 미끄러지지 않아요.</li>
-        <li><strong>4. 감기약 규칙 안내:</strong> 💊 감기약은 10초마다 등장 주기가 1초씩 늘어나며 <strong>2초 동안</strong> 유지돼요.</li>
+        <li><strong>4. 조작 &amp; 감기약 규칙:</strong> <strong>Space</strong>로 잠시 멈출 수 있고, 💊 감기약은 10초마다 주기가 1초씩 늘어나며 <strong>2초 동안</strong> 유지돼요.</li>
       `;
     }
   }
@@ -2763,6 +2803,7 @@
   }
 
   function prepareIdleGameScreen() {
+    bGame.paused = false;
     bGame.elapsed = 0;
     bGame.gameOver = false;
     resetPlayerPositionByType();
@@ -2781,6 +2822,7 @@
 
   function startBonusGame() {
     stopBonusGameLoop();
+    bGame.paused = false;
     bGame.running = true;
     bGame.gameOver = false;
     bGame.elapsed = 0;
@@ -2815,6 +2857,7 @@
 
   function triggerBonusGameOver() {
     stopBonusGameLoop();
+    bGame.paused = false;
     bGame.gameOver = true;
     bGame.pointerTarget = null;
     recordGameTop10(bGame.elapsed);
@@ -2895,14 +2938,14 @@
   }
 
   function bonusGameLoop(now) {
-    if (!bGame.running) return;
+    if (!bGame.running || bGame.paused) return;
     const dt = Math.min(0.05, (now - bGame.lastTs) / 1000);
     bGame.lastTs = now;
 
     updateBonusGame(dt);
     renderBonusGame();
 
-    if (bGame.running) {
+    if (bGame.running && !bGame.paused) {
       bGame.rafId = requestAnimationFrame(bonusGameLoop);
     }
   }
@@ -2951,7 +2994,6 @@
       bGame.invulnLeft = Math.max(0, bGame.invulnLeft - dt);
     }
 
-    // 20초마다 등장(5초 유지) 선물상자 -> 미끄럼 방지 신발 50초
     const giftCycle = Math.floor(bGame.elapsed / 20);
     if (giftCycle >= 1 && giftCycle > bGame.lastGiftTrigger) {
       bGame.lastGiftTrigger = giftCycle;
@@ -2970,7 +3012,6 @@
       }
     }
 
-    // 감기약(💊): 10초마다 등장 주기가 1초씩 늘어나고, 화면에는 2초 동안 유지
     if (bGame.medItem) {
       bGame.medItem.ttl -= dt;
       if (bGame.medItem.ttl <= 0) {
@@ -2993,7 +3034,6 @@
       }
     }
 
-    // 이동 입력 계산
     const speedFactor = bGame.hasCold ? 0.8 : 1.0;
     const maxSpeed = 315 * speedFactor;
     const isSlipperyIce = bGame.elapsed < 30 && bGame.bootsLeft <= 0;
@@ -3083,7 +3123,6 @@
       bGame.player.y = gameCanvas.height - 62;
     }
 
-    // 눈덩이 업데이트
     if (bGame.gameType === 1) {
       bGame.fallSpawnTimer -= dt;
       if (bGame.fallSpawnTimer <= 0) {
@@ -3173,7 +3212,6 @@
     const px = bGame.player.x;
     const py = bGame.player.y;
 
-    // 발밑 은은한 그림자
     gCtx.fillStyle = "rgba(15, 23, 42, 0.16)";
     gCtx.beginPath();
     gCtx.ellipse(px, py + 23, 18, 6, 0, 0, Math.PI * 2);
@@ -3288,7 +3326,6 @@
       }
     }
 
-    // 선물상자 🎁
     if (bGame.giftItem) {
       gCtx.font = "32px sans-serif";
       gCtx.textAlign = "center";
@@ -3298,7 +3335,6 @@
       gCtx.fillText(`신발 ${bGame.giftItem.ttl.toFixed(1)}s`, bGame.giftItem.x, bGame.giftItem.y - 20);
     }
 
-    // 감기약 💊 (2초 동안만 유지)
     if (bGame.medItem) {
       gCtx.font = "32px sans-serif";
       gCtx.textAlign = "center";
@@ -3308,13 +3344,11 @@
       gCtx.fillText(`감기약 ${bGame.medItem.ttl.toFixed(1)}s`, bGame.medItem.x, bGame.medItem.y - 20);
     }
 
-    // 눈사람 플레이어 캐릭터 (무적 점멸 포함)
     const hideForBlink = bGame.invulnLeft > 0 && Math.floor(bGame.invulnLeft * 14) % 2 === 0;
     if (!hideForBlink) {
       renderSnowmanCharacter();
     }
 
-    // 위험한 눈덩이
     bGame.snowballs.forEach((sb) => {
       gCtx.beginPath();
       gCtx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2);
@@ -3330,7 +3364,6 @@
       gCtx.fill();
     });
 
-    // 파티클
     bGame.particles.forEach((p) => {
       gCtx.fillStyle = p.color;
       gCtx.beginPath();
@@ -3352,8 +3385,22 @@
   }
 
   window.addEventListener("keydown", (e) => {
+    const gameSecVisible = !document.getElementById("bonus-game-section").classList.contains("hidden");
+    const modalOpen = document.getElementById("master-modal").classList.contains("open");
+
+    if (e.code === "Space" && gameSecVisible && !modalOpen) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+      if (tag !== "input" && tag !== "textarea" && tag !== "select") {
+        if (bGame.running || bGame.paused) {
+          e.preventDefault();
+          togglePauseBonusGame();
+          return;
+        }
+      }
+    }
+
     const moveKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
-    if (bGame.running && moveKeys.includes(e.key)) {
+    if (bGame.running && !bGame.paused && moveKeys.includes(e.key)) {
       e.preventDefault();
     }
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") bGame.keys.left = true;
@@ -3370,6 +3417,7 @@
   });
 
   gameCanvas.addEventListener("pointerdown", (e) => {
+    if (!bGame.running || bGame.paused) return;
     const pt = updateCanvasPointerCoord(e);
     if (bGame.gameType === 2) {
       bGame.pointerTarget = { x: pt.x, y: pt.y };
@@ -3379,6 +3427,7 @@
   });
 
   gameCanvas.addEventListener("pointermove", (e) => {
+    if (!bGame.running || bGame.paused) return;
     if (bGame.gameType === 2 && bGame.pointerTarget) {
       const pt = updateCanvasPointerCoord(e);
       bGame.pointerTarget = { x: pt.x, y: pt.y };
