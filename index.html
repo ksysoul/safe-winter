@@ -33,6 +33,7 @@
       justify-content: flex-end;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .master-btn {
@@ -892,7 +893,7 @@
     /* 좌측 무대 + 우측 고정 교육 안내판 분할 */
     .game-split-layout {
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
+      grid-template-columns: 1.25fr 1.05fr;
       gap: 16px;
       align-items: stretch;
     }
@@ -1040,43 +1041,69 @@
       line-height: 1.4;
     }
 
-    .top10-panel {
+    /* 좌·우 유형별 TOP 5 랭크 패널 */
+    .top5-dual-panel {
       background: #ffffff;
       border: 2px solid #fcd34d;
       border-radius: 14px;
       padding: 14px 16px;
     }
 
-    .top10-panel h3 {
+    .top5-panel-header {
       font-size: 0.98rem;
       font-weight: 900;
       color: #92400e;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .top10-grid {
-      list-style: none;
+    .top5-columns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 8px;
-      font-size: 0.84rem;
+      gap: 10px;
     }
 
-    .top10-grid li {
+    .top5-col {
+      background: #fffdf5;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .top5-col-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #78350f;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #fcd34d;
+      text-align: center;
+    }
+
+    .top5-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+    }
+
+    .top5-list li {
       display: flex;
       justify-content: space-between;
-      padding: 5px 9px;
-      border-radius: 8px;
-      background: #fffbeb;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid #fef3c7;
       color: #78350f;
       font-weight: 700;
     }
 
-    .top10-grid li.rank-top3 {
+    .top5-list li.rank-top3 {
       background: #fef3c7;
+      border-color: #fcd34d;
       color: #b45309;
       font-weight: 900;
     }
@@ -1152,7 +1179,7 @@
 
     @media (max-width: 680px) {
       .stepper { grid-template-columns: repeat(2, 1fr); }
-      .two-line-inputs, .four-selects, .options-grid.mc-4-grid, .grade-name-inputs { grid-template-columns: 1fr; }
+      .two-line-inputs, .four-selects, .options-grid.mc-4-grid, .grade-name-inputs, .top5-columns { grid-template-columns: 1fr; }
       .orientation-landscape.size-small .poster-line-box { font-size: 0.95rem; }
       .orientation-landscape.size-medium .poster-line-box { font-size: 1.22rem; }
       .orientation-landscape.size-large .poster-line-box { font-size: 1.55rem; }
@@ -1170,6 +1197,9 @@
 
 <!-- 우측 상단 마스터 잠금 / 즉시 재잠금 버튼 (비밀번호 직접 노출 없음) -->
 <div class="top-utility">
+  <button type="button" class="master-btn hidden" id="master-game-quick-btn" onclick="openBonusGameSection()">
+    ⛄ 마스터: 부록 게임 열기
+  </button>
   <button type="button" class="master-btn" id="master-btn" onclick="handleMasterButtonClick()">
     🔐 마스터 잠금해제
   </button>
@@ -1261,7 +1291,7 @@
         </div>
       </div>
 
-      <!-- 오른쪽 고정 교육 안내판 (접기 없음, 상시 노출) -->
+      <!-- 오른쪽 고정 교육 안내판 + 좌·우 유형별 TOP 5 랭크 -->
       <aside class="fixed-edu-panel">
         <div id="game-edu-card" class="edu-notice-card">
           <h3 id="game-edu-title">🧊 빙판길 안전 주의사항</h3>
@@ -1273,12 +1303,21 @@
           </ul>
         </div>
 
-        <div class="top10-panel">
-          <h3>
-            <span>🏆 생존 시간 TOP 10</span>
-            <span style="font-size:0.75rem; color:#b45309;">기록 저장</span>
-          </h3>
-          <ol class="top10-grid" id="game-top10-list"></ol>
+        <div class="top5-dual-panel">
+          <div class="top5-panel-header">
+            <span>🏆 유형별 생존 TOP 5</span>
+            <span style="font-size:0.75rem; color:#b45309;">각 1~5위 기록</span>
+          </div>
+          <div class="top5-columns">
+            <div class="top5-col">
+              <div class="top5-col-title">❄️ 유형 1 (1~5위)</div>
+              <ol class="top5-list" id="game-top5-type1"></ol>
+            </div>
+            <div class="top5-col">
+              <div class="top5-col-title">🏓 유형 2 (1~5위)</div>
+              <ol class="top5-list" id="game-top5-type2"></ol>
+            </div>
+          </div>
         </div>
       </aside>
     </div>
@@ -1657,11 +1696,17 @@
   };
 
   /*************************************************************************
-   * 마스터 모드 (비밀번호 직접 노출 없음, **** 마스킹, 즉시 재잠금 & 진행 유지)
+   * 마스터 모드 (비밀번호 직접 노출 없음, **** 마스킹, 즉시 재잠금 & 게임 잠금 연동)
    *************************************************************************/
   function handleMasterButtonClick() {
     if (isMaster) {
       isMaster = false;
+      if (!posterSavedOnce) {
+        stopBonusGameLoop();
+        bGame.paused = false;
+        document.getElementById("bonus-game-section").classList.add("hidden");
+        document.getElementById("bonus-launcher").classList.add("hidden");
+      }
       updateMasterUI();
       refreshCurrentViewAfterMasterChange();
       return;
@@ -1716,8 +1761,13 @@
 
   function updateMasterUI() {
     const btn = document.getElementById("master-btn");
+    const quickGameBtn = document.getElementById("master-game-quick-btn");
     btn.classList.toggle("active", isMaster);
     btn.textContent = isMaster ? "🔒 마스터 다시 잠금" : "🔐 마스터 잠금해제";
+
+    if (quickGameBtn) {
+      quickGameBtn.classList.toggle("hidden", !isMaster);
+    }
 
     for (let i = 0; i < 4; i++) {
       const navEl = document.getElementById(`step-nav-${i}`);
@@ -2379,9 +2429,6 @@
           <button type="button" class="btn btn-success" onclick="downloadPosterImage()">
             💾 안전 포스터(PNG)로 저장하기
           </button>
-          <button type="button" class="btn btn-secondary" onclick="restartProgram()">
-            🔄 처음부터 다시 하기
-          </button>
         </div>
       </div>
     `;
@@ -2534,35 +2581,15 @@
     }
   }
 
-  function restartProgram() {
-    if (!confirm("1단계부터 처음부터 다시 시작할까요?")) return;
-    clearWatchTimer();
-    stopBonusGameLoop();
-    currentStage = 0;
-    highestReachedStage = 0;
-    mode = "video";
-    currentQuizIdx = 0;
-    correctCount = 0;
-    posterSavedOnce = false;
-    resetQuizQuestionTempState();
-    watchedSecondsByStage[0] = 0;
-    watchedSecondsByStage[1] = 0;
-    watchedSecondsByStage[2] = 0;
-    stageUnlockedByWatch[0] = false;
-    stageUnlockedByWatch[1] = false;
-    stageUnlockedByWatch[2] = false;
-    document.getElementById("bonus-launcher").classList.add("hidden");
-    document.getElementById("bonus-game-section").classList.add("hidden");
-    renderVideoStage();
-  }
-
   /*************************************************************************
    * 5. 부록 미니게임: ⛄ 부록: 위험한 눈싸움은 금지!
    *************************************************************************/
   const gameCanvas = document.getElementById("bonus-game-canvas");
   const gCtx = gameCanvas.getContext("2d");
-  const TOP10_KEY = "winter_safety_snowfight_top10_v4";
-  let top10Scores = [];
+  const TOP5_TYPE1_KEY = "winter_safety_snowfight_type1_top5_v1";
+  const TOP5_TYPE2_KEY = "winter_safety_snowfight_type2_top5_v1";
+  let top5Type1Scores = [];
+  let top5Type2Scores = [];
 
   const MED_LIFETIME_SEC = 2.0;
 
@@ -2700,38 +2727,59 @@
     };
   })();
 
-  function loadGameTop10() {
+  function parseTop5Storage(key) {
     try {
-      const raw = localStorage.getItem(TOP10_KEY);
-      top10Scores = raw ? JSON.parse(raw) : [];
+      const raw = localStorage.getItem(key);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(0, 5) : [];
     } catch (e) {
-      top10Scores = [];
+      return [];
     }
   }
 
-  function recordGameTop10(seconds) {
+  function loadGameTop5() {
+    top5Type1Scores = parseTop5Storage(TOP5_TYPE1_KEY);
+    top5Type2Scores = parseTop5Storage(TOP5_TYPE2_KEY);
+  }
+
+  function recordGameTop5(gameType, seconds) {
     const val = Number(seconds.toFixed(1));
     if (val <= 0) return;
-    top10Scores.push(val);
-    top10Scores.sort((a, b) => b - a);
-    top10Scores = top10Scores.slice(0, 10);
-    try {
-      localStorage.setItem(TOP10_KEY, JSON.stringify(top10Scores));
-    } catch (e) {}
-    renderGameTop10();
+
+    if (gameType === 2) {
+      top5Type2Scores.push(val);
+      top5Type2Scores.sort((a, b) => b - a);
+      top5Type2Scores = top5Type2Scores.slice(0, 5);
+      try {
+        localStorage.setItem(TOP5_TYPE2_KEY, JSON.stringify(top5Type2Scores));
+      } catch (e) {}
+    } else {
+      top5Type1Scores.push(val);
+      top5Type1Scores.sort((a, b) => b - a);
+      top5Type1Scores = top5Type1Scores.slice(0, 5);
+      try {
+        localStorage.setItem(TOP5_TYPE1_KEY, JSON.stringify(top5Type1Scores));
+      } catch (e) {}
+    }
+    renderGameTop5();
   }
 
-  function renderGameTop10() {
-    const listEl = document.getElementById("game-top10-list");
-    if (!listEl) return;
+  function buildTop5ListHtml(scores) {
+    const medals = ["🥇", "🥈", "🥉", "4위", "5위"];
     let html = "";
-    for (let i = 0; i < 10; i++) {
-      const score = top10Scores[i];
+    for (let i = 0; i < 5; i++) {
+      const score = scores[i];
       const rankCls = i < 3 && score !== undefined ? "rank-top3" : "";
-      const label = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}위`;
-      html += `<li class="${rankCls}"><span>${label}</span><span>${score !== undefined ? `${score.toFixed(1)}초` : "-"}</span></li>`;
+      html += `<li class="${rankCls}"><span>${medals[i]}</span><span>${score !== undefined ? `${score.toFixed(1)}초` : "-"}</span></li>`;
     }
-    listEl.innerHTML = html;
+    return html;
+  }
+
+  function renderGameTop5() {
+    const el1 = document.getElementById("game-top5-type1");
+    const el2 = document.getElementById("game-top5-type2");
+    if (el1) el1.innerHTML = buildTop5ListHtml(top5Type1Scores);
+    if (el2) el2.innerHTML = buildTop5ListHtml(top5Type2Scores);
   }
 
   function getCurrentMedIntervalSec(elapsedSec) {
@@ -2801,10 +2849,11 @@
   }
 
   function openBonusGameSection() {
+    if (!isMaster && !posterSavedOnce) return;
     const sec = document.getElementById("bonus-game-section");
     sec.classList.remove("hidden");
-    loadGameTop10();
-    renderGameTop10();
+    loadGameTop5();
+    renderGameTop5();
     updateControlCaptionByType();
     prepareIdleGameScreen();
     sec.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3005,7 +3054,7 @@
     bGame.paused = false;
     bGame.gameOver = true;
     bGame.pointerTarget = null;
-    recordGameTop10(bGame.elapsed);
+    recordGameTop5(bGame.gameType, bGame.elapsed);
 
     const overlay = document.getElementById("game-overlay");
     const title = document.getElementById("game-overlay-title");
@@ -3585,8 +3634,8 @@
   });
 
   // 초기 실행
-  loadGameTop10();
-  renderGameTop10();
+  loadGameTop5();
+  renderGameTop5();
   updateControlCaptionByType();
   updateStepper();
   renderVideoStage();
