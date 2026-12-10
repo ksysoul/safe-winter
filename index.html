@@ -570,9 +570,9 @@
       gap: 10px;
     }
 
-    .three-selects {
+    .four-selects {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
 
@@ -619,13 +619,20 @@
 
     .bg-thumb {
       position: relative;
-      aspect-ratio: 16 / 10;
       border-radius: 8px;
       overflow: hidden;
       border: 3px solid transparent;
       cursor: pointer;
       background: #e2e8f0;
       transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .bg-thumb.landscape-thumb {
+      aspect-ratio: 16 / 10;
+    }
+
+    .bg-thumb.portrait-thumb {
+      aspect-ratio: 3 / 4;
     }
 
     .bg-thumb:hover {
@@ -666,12 +673,21 @@
     #poster-card {
       position: relative;
       width: 100%;
-      max-width: 720px;
-      aspect-ratio: 16 / 10;
       border-radius: 16px;
       overflow: hidden;
       border: 2px solid #94a3b8;
       background-color: #e0f2fe;
+      transition: max-width 0.2s ease;
+    }
+
+    #poster-card.orientation-landscape {
+      max-width: 720px;
+      aspect-ratio: 16 / 10;
+    }
+
+    #poster-card.orientation-portrait {
+      max-width: 480px;
+      aspect-ratio: 3 / 4;
     }
 
     #poster-bg-img {
@@ -721,7 +737,7 @@
       justify-content: center;
       align-items: center;
       gap: 10px;
-      padding: 52px 28px;
+      padding: 52px 24px;
       text-align: center;
     }
 
@@ -733,7 +749,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 52px 28px 44px;
+      padding: 56px 24px 48px;
       text-align: center;
     }
 
@@ -766,10 +782,15 @@
     }
 
     /* 글씨 크기 4단계: 작게 / 보통 / 크게 / 더 크게 */
-    .size-small .poster-line-box { font-size: 1.15rem; }
-    .size-medium .poster-line-box { font-size: 1.55rem; }
-    .size-large .poster-line-box { font-size: 2.05rem; }
-    .size-xlarge .poster-line-box { font-size: 2.65rem; padding: 10px 20px; }
+    .orientation-landscape.size-small .poster-line-box { font-size: 1.15rem; }
+    .orientation-landscape.size-medium .poster-line-box { font-size: 1.55rem; }
+    .orientation-landscape.size-large .poster-line-box { font-size: 2.05rem; }
+    .orientation-landscape.size-xlarge .poster-line-box { font-size: 2.65rem; padding: 10px 20px; }
+
+    .orientation-portrait.size-small .poster-line-box { font-size: 1.05rem; }
+    .orientation-portrait.size-medium .poster-line-box { font-size: 1.4rem; }
+    .orientation-portrait.size-large .poster-line-box { font-size: 1.8rem; }
+    .orientation-portrait.size-xlarge .poster-line-box { font-size: 2.25rem; padding: 9px 16px; }
 
     .action-row {
       display: flex;
@@ -1124,15 +1145,22 @@
       .mode-selector-bar {
         grid-template-columns: 1fr;
       }
+      .four-selects {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 680px) {
       .stepper { grid-template-columns: repeat(2, 1fr); }
-      .two-line-inputs, .three-selects, .options-grid.mc-4-grid, .grade-name-inputs { grid-template-columns: 1fr; }
-      .size-small .poster-line-box { font-size: 0.95rem; }
-      .size-medium .poster-line-box { font-size: 1.22rem; }
-      .size-large .poster-line-box { font-size: 1.55rem; }
-      .size-xlarge .poster-line-box { font-size: 1.95rem; }
+      .two-line-inputs, .four-selects, .options-grid.mc-4-grid, .grade-name-inputs { grid-template-columns: 1fr; }
+      .orientation-landscape.size-small .poster-line-box { font-size: 0.95rem; }
+      .orientation-landscape.size-medium .poster-line-box { font-size: 1.22rem; }
+      .orientation-landscape.size-large .poster-line-box { font-size: 1.55rem; }
+      .orientation-landscape.size-xlarge .poster-line-box { font-size: 1.95rem; }
+      .orientation-portrait.size-small .poster-line-box { font-size: 0.9rem; }
+      .orientation-portrait.size-medium .poster-line-box { font-size: 1.15rem; }
+      .orientation-portrait.size-large .poster-line-box { font-size: 1.45rem; }
+      .orientation-portrait.size-xlarge .poster-line-box { font-size: 1.8rem; }
       .poster-top-left { font-size: 0.75rem; top: 10px; left: 10px; padding: 4px 9px; }
       .poster-bottom-right { font-size: 0.7rem; bottom: 10px; right: 10px; padding: 3px 8px; }
     }
@@ -1278,10 +1306,15 @@
 </div>
 
 <script>
-  // 1. 깃허브에 올린 배경 이미지 파일 목록 (1.png ~ 10.png)
-  const bgImages = [
+  // 1. 깃허브에 올린 배경 이미지 파일 목록
+  // 가로형: 1.png ~ 10.png / 세로형: 11.png ~ 15.png
+  const landscapeBgImages = [
     "1.png", "2.png", "3.png", "4.png", "5.png",
     "6.png", "7.png", "8.png", "9.png", "10.png"
+  ];
+
+  const portraitBgImages = [
+    "11.png", "12.png", "13.png", "14.png", "15.png"
   ];
 
   // 넌센스 정답 정규화 도우미 (공백/기호 제거)
@@ -1599,7 +1632,8 @@
   let lastTickTime = null;
 
   // 포스터 설정 상태
-  let selectedBg = bgImages[0];
+  let posterOrientation = "landscape"; // "landscape" | "portrait"
+  let selectedBg = landscapeBgImages[0];
   let posterTopText = "";
   let posterBottomText = "";
   let posterGradeText = "";
@@ -1744,7 +1778,7 @@
   }
 
   /*************************************************************************
-   * 영상 시청 화면 렌더링 (유튜브 새 창 보기 버튼 제거)
+   * 영상 시청 화면 렌더링
    *************************************************************************/
   function renderVideoStage() {
     clearWatchTimer();
@@ -2200,6 +2234,10 @@
   /*************************************************************************
    * 4단계: 겨울방학 안전 포스터 제작 & PNG 저장 -> 부록 게임 해금
    *************************************************************************/
+  function getActiveBgList() {
+    return posterOrientation === "portrait" ? portraitBgImages : landscapeBgImages;
+  }
+
   function formatPosterAuthor() {
     const g = (posterGradeText || "").trim();
     const n = (posterNameText || "").trim();
@@ -2213,14 +2251,21 @@
     updateStepper();
     fireConfetti();
 
-    const thumbsHtml = bgImages.map((file, idx) => `
-      <div class="bg-thumb ${file === selectedBg ? 'selected' : ''}" id="thumb-${idx}" onclick="selectBg('${file}', ${idx})">
+    const activeBgs = getActiveBgList();
+    if (!activeBgs.includes(selectedBg)) {
+      selectedBg = activeBgs[0];
+    }
+
+    const thumbClass = posterOrientation === "portrait" ? "portrait-thumb" : "landscape-thumb";
+    const thumbsHtml = activeBgs.map((file, idx) => `
+      <div class="bg-thumb ${thumbClass} ${file === selectedBg ? 'selected' : ''}" id="thumb-${idx}" onclick="selectBg('${file}', ${idx})">
         <img src="${file}" alt="배경 ${idx + 1}" />
         <span>${idx + 1}번</span>
       </div>
     `).join("");
 
     const layoutClass = posterLayout === "split" ? "poster-lines-split" : "poster-lines-center";
+    const orientationClass = `orientation-${posterOrientation}`;
     const sizeClass = `size-${posterSize}`;
 
     appContent.innerHTML = `
@@ -2228,7 +2273,7 @@
         <span class="stage-badge">🎉 3단계 안전 교육 모두 완료!</span>
         <h2 class="stage-title">🎨 나만의 겨울방학 안전 포스터 만들기</h2>
         <p class="stage-desc">
-          윗줄과 아랫줄이 자연스럽게 이어지는 한 문장 표어를 적고, 배치·글씨 크기·배경(1~10번)을 골라 PNG로 저장해 보세요!
+          윗줄과 아랫줄이 자연스럽게 이어지는 한 문장 표어를 적고, 방향(가로/세로)·배치·글씨 크기·배경을 골라 PNG로 저장해 보세요!
         </p>
 
         <div class="slogan-controls">
@@ -2246,17 +2291,25 @@
             </div>
           </div>
 
-          <div class="three-selects">
+          <div class="four-selects">
             <div class="control-group">
-              <label for="layout-select">2. 문구 배치 방식</label>
-              <select id="layout-select" onchange="updatePosterOptions()">
-                <option value="center" ${posterLayout === "center" ? "selected" : ""}>가운데 모아 배치</option>
-                <option value="split" ${posterLayout === "split" ? "selected" : ""}>위·아래 분리 배치 (일반 포스터)</option>
+              <label for="orientation-select">2. 포스터 방향</label>
+              <select id="orientation-select" onchange="changePosterOrientation()">
+                <option value="landscape" ${posterOrientation === "landscape" ? "selected" : ""}>가로형 (1~10번)</option>
+                <option value="portrait" ${posterOrientation === "portrait" ? "selected" : ""}>세로형 (11~15번)</option>
               </select>
             </div>
 
             <div class="control-group">
-              <label for="size-select">3. 문구 크기 (4단계)</label>
+              <label for="layout-select">3. 문구 배치 방식</label>
+              <select id="layout-select" onchange="updatePosterOptions()">
+                <option value="center" ${posterLayout === "center" ? "selected" : ""}>가운데 모아 배치</option>
+                <option value="split" ${posterLayout === "split" ? "selected" : ""}>위·아래 분리 배치</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="size-select">4. 문구 크기 (4단계)</label>
               <select id="size-select" onchange="updatePosterOptions()">
                 <option value="small" ${posterSize === "small" ? "selected" : ""}>작게</option>
                 <option value="medium" ${posterSize === "medium" ? "selected" : ""}>보통</option>
@@ -2266,7 +2319,7 @@
             </div>
 
             <div class="control-group">
-              <label for="theme-select">4. 글자 박스 스타일</label>
+              <label for="theme-select">5. 글자 박스 스타일</label>
               <select id="theme-select" onchange="updatePosterOptions()">
                 <option value="light" ${posterTheme === "light" ? "selected" : ""}>밝은 반투명 박스</option>
                 <option value="dark" ${posterTheme === "dark" ? "selected" : ""}>어두운 반투명 박스</option>
@@ -2276,7 +2329,7 @@
           </div>
 
           <div class="control-group">
-            <label>5. 학년 · 이름 (오른쪽 아래 작은 이름표 · 학년은 숫자만)</label>
+            <label>6. 학년 · 이름 (오른쪽 아래 작은 이름표 · 학년은 숫자만)</label>
             <div class="grade-name-inputs">
               <div class="inline-field">
                 <input type="text" id="grade-input" maxlength="2" inputmode="numeric"
@@ -2295,8 +2348,8 @@
           </div>
 
           <div class="control-group">
-            <label>6. 배경 디자인 선택 (1번 ~ 10번)</label>
-            <div class="bg-grid">
+            <label id="bg-label">7. 배경 디자인 선택 (${posterOrientation === "portrait" ? "세로형 11번 ~ 15번" : "가로형 1번 ~ 10번"})</label>
+            <div class="bg-grid" id="bg-grid-container">
               ${thumbsHtml}
             </div>
           </div>
@@ -2304,7 +2357,7 @@
 
         <!-- 저장될 포스터 캔버스 -->
         <div class="preview-wrap">
-          <div id="poster-card" class="${sizeClass}">
+          <div id="poster-card" class="${orientationClass} ${sizeClass}">
             <img id="poster-bg-img" src="${selectedBg}" alt="선택된 겨울 배경" />
             <div class="poster-top-left">나의 겨울방학 안전약속</div>
 
@@ -2352,12 +2405,48 @@
     return String(str).replace(/"/g, "&quot;");
   }
 
+  function changePosterOrientation() {
+    const sel = document.getElementById("orientation-select");
+    posterOrientation = sel ? sel.value : "landscape";
+
+    const activeBgs = getActiveBgList();
+    selectedBg = activeBgs[0];
+
+    const card = document.getElementById("poster-card");
+    if (card) {
+      card.classList.remove("orientation-landscape", "orientation-portrait");
+      card.classList.add(`orientation-${posterOrientation}`);
+    }
+
+    const bgImg = document.getElementById("poster-bg-img");
+    if (bgImg) bgImg.src = selectedBg;
+
+    const bgLabel = document.getElementById("bg-label");
+    if (bgLabel) {
+      bgLabel.textContent = posterOrientation === "portrait"
+        ? "7. 배경 디자인 선택 (세로형 11번 ~ 15번)"
+        : "7. 배경 디자인 선택 (가로형 1번 ~ 10번)";
+    }
+
+    const gridEl = document.getElementById("bg-grid-container");
+    if (gridEl) {
+      const thumbClass = posterOrientation === "portrait" ? "portrait-thumb" : "landscape-thumb";
+      gridEl.innerHTML = activeBgs.map((file, idx) => `
+        <div class="bg-thumb ${thumbClass} ${file === selectedBg ? 'selected' : ''}" id="thumb-${idx}" onclick="selectBg('${file}', ${idx})">
+          <img src="${file}" alt="배경 ${idx + 1}" />
+          <span>${idx + 1}번</span>
+        </div>
+      `).join("");
+    }
+  }
+
   function selectBg(fileName, idx) {
     selectedBg = fileName;
     const bgImg = document.getElementById("poster-bg-img");
     if (bgImg) bgImg.src = fileName;
 
-    bgImages.forEach((_, i) => {
+    const activeBgs = getActiveBgList();
+    activeBgs.forEach((_, i) => {
       const el = document.getElementById(`thumb-${i}`);
       if (el) el.classList.toggle("selected", i === idx);
     });
@@ -2470,18 +2559,13 @@
 
   /*************************************************************************
    * 5. 부록 미니게임: ⛄ 부록: 위험한 눈싸움은 금지!
-   * - 캐릭터 이미지: snowman.png (왼쪽 절반 = 건강함, 오른쪽 절반 = 감기 마스크)
-   *   외곽 흰색 배경은 자동 투명 처리(BFS Flood Fill)하여 눈사람 몸통 흰색은 보존!
-   * - 유형 1: 위에서 내려오는 눈 피하기 (좌우 이동) + Space 일시정지
-   * - 유형 2: 바운드 눈 피하기 (전체 빙판 0~30초 · 전방향 이동 · 사방 튕김 · 단계별 개수 증가) + Space 일시정지
-   * - 감기약(💊): 10초마다 등장 주기가 1초씩 늘어나며, 화면에는 2초 동안 유지
    *************************************************************************/
   const gameCanvas = document.getElementById("bonus-game-canvas");
   const gCtx = gameCanvas.getContext("2d");
   const TOP10_KEY = "winter_safety_snowfight_top10_v4";
   let top10Scores = [];
 
-  const MED_LIFETIME_SEC = 2.0; // 감기약 유지 시간 2초
+  const MED_LIFETIME_SEC = 2.0;
 
   const snowmanSprites = {
     ready: false,
